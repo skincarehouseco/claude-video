@@ -27,3 +27,22 @@ python3 scripts/make_audio.py public/audio
 python3 scripts/build_captions.py
 npm run render   # -> out/final.mp4
 ```
+
+---
+
+# Tatagaltier Cherpaire Cleansing Balm — informative edit (`CherpaireEdit`)
+
+15.3 s, 1080x1920, 30 fps; same duration as the source. Malay-English captions from Whisper large-v3 word timings.
+
+- `src/cherpaire/CherpaireEdit.tsx`: speaker camera (gentle face-anchored zooms), audio mix, SFX cue list
+- `src/cherpaire/Cards.tsx`: top-band info cards (hook, YES, double-cleanse steps, balm texture pop-up, "Kenapa penting?")
+- `src/cherpaire/BrollWindow.tsx`: floating demo window (emulsify, then rinse) over a softly blurred speaker
+- `src/cherpaire/Captions.tsx` + `transcript.ts`: phrase captions with highlighter keywords
+- Graphics stay in the free band above the hijab (y 168–422) or on the shirt (captions at y≈1468); nothing covers the face.
+- Product facts only from tatagaltier.com; B-roll segments chosen to avoid the burned-in captions in the demo clip.
+
+```bash
+scripts/cherpaire/prep.sh <dir with main.mov broll1.mov broll2.mov web/img1.png>
+python3 scripts/cherpaire/make_audio.py public/cherpaire/audio   # original SFX + music bed
+npm run render:cherpaire                                         # -> out/cherpaire_final.mp4
+```
