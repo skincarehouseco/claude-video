@@ -11,3 +11,7 @@ public/subject/
 public/cherpaire/*.mp4
 public/cherpaire/*.wav
 public/cherpaire/audio/
+# v2 subject mattes (regenerate: scripts/cherpaire/matte.py, ~20 s/frame on CPU)
+public/cherpaire/matte_main/
+public/cherpaire/matte_demo/
+public/cherpaire/audio2/
