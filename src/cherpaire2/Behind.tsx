@@ -135,8 +135,8 @@ export const BehindText: React.FC = () => {
       <RisingWord text="EMULSIFY" start={7.7} end={9.42} top={172} size={300} color={C.white} pulseAt={8.86} pulseColor={C.butter} shadow={softShadow} stagger={0.03} />
 
       {/* 4) JERAWAT — comedic punch-in moment */}
-      <RisingWord text="JERAWAT" start={14.64} end={15.4} top={168} size={300} color={C.raspberry} slam stagger={0.025} shadow={`7px 7px 0 ${C.cocoa}, 0 14px 40px rgba(43,30,26,0.35)`} />
-      <Strike at={14.9} end={15.4} top={110} />
+      <RisingWord text="JERAWAT" start={14.64} end={15.4} top={268} size={300} color={C.raspberry} slam stagger={0.025} shadow={`7px 7px 0 ${C.cocoa}, 0 14px 40px rgba(43,30,26,0.35)`} />
+      <Strike at={14.9} end={15.4} top={212} />
     </AbsoluteFill>
   );
 };

@@ -409,8 +409,8 @@ const TinyBumps: React.FC = () => {
 
 const Jerawat: React.FC = () => (
   <>
-    <Sticker char="🙅‍♀️" start={14.74} end={15.4} x={800} y={720} size={170} rot={6} wobble={5} />
-    <HandText text="NOPE." start={14.95} end={15.4} x={60} y={700} size={92} color={C.butter} rot={-10} writeDur={0.18} />
+    <Sticker char="🙅‍♀️" start={14.74} end={15.4} x={36} y={860} size={170} rot={-6} wobble={5} />
+    <HandText text="NOPE." start={14.95} end={15.4} x={34} y={736} size={78} color={C.butter} rot={-12} writeDur={0.16} />
   </>
 );
 
