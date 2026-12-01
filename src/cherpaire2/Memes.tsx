@@ -21,15 +21,15 @@ const frameStyle: React.CSSProperties = {
   boxShadow: '0 14px 34px rgba(0,0,0,0.38)',
 };
 
-/** 1.25–1.98 s — "…before cleanser ke?" → Futurama Fry "not sure if…" squint (left of the head). */
+/** 1.25–1.98 s — "…before cleanser ke?" → Futurama Fry "not sure if…" squint (on the shirt, under the chin). */
 const FryMeme: React.FC = () => {
   const {frame, sp, ex, on} = useFramePop(1.25, 1.98);
   if (!on) return null;
   const bob = Math.sin((frame - f(1.25)) / 5) * 3;
   return (
-    <div style={{...frameStyle, left: 28, top: 650 + bob, width: 236, transform: `scale(${sp * (1 - ex * 0.4)}) rotate(${-6 + (1 - sp) * -10}deg)`, opacity: 1 - ex}}>
-      <Img src={staticFile('cherpaire/memes/fry.jpg')} style={{width: 220, height: 165, objectFit: 'cover', objectPosition: '62% 40%', display: 'block'}} />
-      <div style={{fontFamily: hand, fontWeight: 700, fontSize: 34, color: C.cocoa, textAlign: 'center', marginTop: 4, lineHeight: 1}}>not sure if...</div>
+    <div style={{...frameStyle, padding: 10, left: 572, top: 1100 + bob, width: 344, transform: `scale(${sp * (1 - ex * 0.4)}) rotate(${5 + (1 - sp) * 10}deg)`, transformOrigin: '50% 60%', opacity: 1 - ex}}>
+      <Img src={staticFile('cherpaire/memes/fry.jpg')} style={{width: 324, height: 232, objectFit: 'cover', objectPosition: '62% 40%', display: 'block'}} />
+      <div style={{fontFamily: hand, fontWeight: 700, fontSize: 46, color: C.cocoa, textAlign: 'center', marginTop: 2, lineHeight: 1}}>not sure if...</div>
     </div>
   );
 };
@@ -38,7 +38,7 @@ const FryMeme: React.FC = () => {
 const DrakeMeme: React.FC = () => {
   const {frame, sp, ex, on} = useFramePop(12.68, 14.52);
   if (!on) return null;
-  const size = 330;
+  const size = 415;
   const half = size / 2;
   const yes = interpolate(frame, [f(13.25), f(13.25) + 7], [0, 1], clamp);
   const cell: React.CSSProperties = {
@@ -50,16 +50,16 @@ const DrakeMeme: React.FC = () => {
     alignItems: 'center',
     justifyContent: 'center',
     textAlign: 'center',
-    padding: '0 12px',
+    padding: '0 14px',
     boxSizing: 'border-box',
     fontFamily: sans,
     fontWeight: 800,
-    fontSize: 27,
+    fontSize: 33,
     lineHeight: 1.12,
     color: '#111',
   };
   return (
-    <div style={{...frameStyle, left: 708, top: 168, width: size, height: size, transform: `scale(${sp * (1 - ex * 0.4)}) rotate(${4 + (1 - sp) * 10}deg)`, opacity: 1 - ex}}>
+    <div style={{...frameStyle, padding: 10, left: 640, top: 160, width: size, height: size, transform: `scale(${sp * (1 - ex * 0.4)}) rotate(${4 + (1 - sp) * 10}deg)`, opacity: 1 - ex}}>
       <div style={{position: 'relative', width: size, height: size, overflow: 'hidden'}}>
         <Img src={staticFile('cherpaire/memes/drake.jpg')} style={{width: size, height: size, display: 'block'}} />
         <div style={{...cell, top: 0}}>cuci muka sekali je</div>
