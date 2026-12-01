@@ -28,8 +28,8 @@ export const SHOTS: Shot[] = [
   {from: 1222, s0: 1.12, s1: 1.16, oy: 700, note: 'clean talking head: redness'},
   {from: 1292, s0: 1.0, s1: 1.04, note: 'ramai yang ingat...'},
   {from: 1376, s0: 1.18, oy: 680, note: 'after the Pablo cutaway: "kita je yang kena tahu"'},
-  {from: 1420, s0: 1.2, oy: 1900, note: 'recap: talent reframed high so the cheat sheet never covers her face'},
-  {from: 1486, s0: 1.22, s1: 1.24, oy: 1900, note: 'source cut, same high framing'},
+  {from: 1420, s0: 1.12, oy: 1900, note: 'recap: talent reframed high so the cheat sheet never covers her face'},
+  {from: 1486, s0: 1.13, s1: 1.15, oy: 1900, note: 'source cut, same high framing'},
   {from: 1560, s0: 1.06, s1: 1.08, note: 'CTA'},
   {from: 1579, s0: 1.0, s1: 1.1, note: 'follow + bye'},
 ];

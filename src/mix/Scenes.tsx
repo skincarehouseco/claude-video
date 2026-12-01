@@ -559,9 +559,9 @@ const RecapCard: React.FC = () => {
     ['no', <>Vit C <span style={{color: C.inkSoft, fontWeight: 600}}>pagi</span> · Retinol <span style={{color: C.inkSoft, fontWeight: 600}}>malam</span></>],
   ];
   return (
-    <Card at={1422} end={1560} y={1000} h={420} x={100} w={820}>
-      <div style={{padding: '24px 38px'}}>
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12}}>
+    <Card at={1422} end={1560} y={1032} h={390} x={100} w={820}>
+      <div style={{padding: '20px 38px'}}>
+        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8}}>
           <span style={{fontWeight: 900, fontSize: 44, letterSpacing: -0.5, textTransform: 'uppercase'}}>
             Boleh <span style={{color: C.pink}}>campur?</span>
           </span>
@@ -571,7 +571,7 @@ const RecapCard: React.FC = () => {
           const p = useIn(1428 + i * 5, 5);
           const icon = i === 4 ? null : <Tick ok={ok} size={40} />;
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, height: 62, borderTop: i ? '2px solid rgba(43,29,33,0.08)' : undefined, opacity: p, transform: `translateX(${(1 - p) * 26}px)`}}>
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, height: 56, borderTop: i ? '2px solid rgba(43,29,33,0.08)' : undefined, opacity: p, transform: `translateX(${(1 - p) * 26}px)`}}>
               {icon ?? (
                 <span style={{display: 'flex', gap: 2}}>
                   <Emoji name="sun" size={30} />
