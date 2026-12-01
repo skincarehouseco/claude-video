@@ -6,7 +6,8 @@
     "studio": "remotion studio",
     "render": "remotion render src/index.ts WhimsyEdit out/final.mp4 --codec h264 --crf 18 --audio-bitrate 192k --timeout 120000",
     "render:cherpaire": "bash scripts/cherpaire/finalize.sh",
-    "render:cherpaire-v2": "bash scripts/cherpaire/finalize_v2.sh"
+    "render:cherpaire-v2": "bash scripts/cherpaire/finalize_v2.sh",
+    "render:cherpaire-v3": "bash scripts/cherpaire/finalize_v3.sh"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

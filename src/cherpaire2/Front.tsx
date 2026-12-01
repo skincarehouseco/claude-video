@@ -2,6 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp, DrawArrow, Droplet, Flash, HandText, inE, OilDrop, out, Sticker, useWindow} from './Kit';
 import {FREEZE} from './Stage';
+import {useIsV3} from './variant';
+import {StepsCard as V1StepsCard} from '../cherpaire/Cards';
 import {C, condensed, dropShadow, emoji, f, hand, heavy, outlineShadow, sans, serif} from './theme';
 
 /* =================================================================== 0–2 s  hook extras */
@@ -415,17 +417,24 @@ const Jerawat: React.FC = () => (
 );
 
 /* =================================================================== */
-export const FrontLayer: React.FC = () => (
+export const FrontLayer: React.FC = () => {
+  const v3 = useIsV3();
+  return (
   <AbsoluteFill style={{pointerEvents: 'none'}}>
     <Hook />
     <Suspense />
     <YesExtras />
-    <Steps />
-    <FreezeMeme />
+    {v3 ? <V1StepsCard /> : (
+      <>
+        <Steps />
+        <FreezeMeme />
+      </>
+    )}
     <BalmOrOil />
     <Emulsify />
     <Dirt />
     <TinyBumps />
     <Jerawat />
   </AbsoluteFill>
-);
+  );
+};

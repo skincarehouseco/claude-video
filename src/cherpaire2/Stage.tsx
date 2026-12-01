@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo} from 'react';
 import {AbsoluteFill, continueRender, delayRender, Easing, Freeze, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import {C, demoMatte, f, hasMainMatte, mainMatte} from './theme';
+import {useIsV3} from './variant';
 
 /* ------------------------------------------------------------------ timeline of the base layer */
 export const DEMO_IN = 7.64; // full-bleed demo footage (emulsify)
@@ -140,9 +141,10 @@ const Halftone: React.FC = () => (
 /* ------------------------------------------------------------------ layers */
 export const BaseLayer: React.FC = () => {
   const frame = useCurrentFrame();
+  const v3 = useIsV3();
   const cam = useCamera();
   if (inYesBg(frame)) return <Sunburst />;
-  if (inFreeze(frame)) return <Halftone />;
+  if (!v3 && inFreeze(frame)) return <Halftone />;
   if (inDemo(frame)) {
     // whip-in to the demo: quick zoom settle + blur
     const p = interpolate(frame, [f(DEMO_IN), f(DEMO_IN) + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: out});
@@ -171,7 +173,7 @@ export const SubjectLayer: React.FC = () => {
   const cam = useCamera();
   const demo = inDemo(frame) && frame < f(RINSE_IN);
   const demoSrcFrame = f(EMULSIFY_SRC) + (frame - f(DEMO_IN));
-  const freeze = inFreeze(frame);
+  const freeze = !useIsV3() && inFreeze(frame);
   const mainFrame = freeze ? FREEZE_FRAME : frame;
   const src = demo
     ? demoSrcFrame >= 299 && demoSrcFrame <= 353

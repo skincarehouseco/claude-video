@@ -5,6 +5,7 @@ import {Captions2} from './Captions';
 import {FrontLayer} from './Front';
 import {BaseLayer, SubjectLayer} from './Stage';
 import {C, f} from './theme';
+import {Variant, VariantContext} from './variant';
 
 type Sfx = [number, 'pop' | 'whoosh' | 'shutter' | 'impact' | 'ding' | 'click' | 'scratch' | 'riser' | 'sparkle', number];
 
@@ -32,7 +33,13 @@ const SFX: Sfx[] = [
   [14.64, 'impact', 0.32],
 ];
 
-export const CherpaireV2: React.FC = () => (
+// V3: the freeze-frame shutter/whoosh go with the removed meme; a soft tap marks the
+// "setiap malam" chip exactly as in V1. Every other cue is identical to V2.
+const V3_TAP: Sfx = [4.9, 'click', 0.3];
+const SFX_V3: Sfx[] = [...SFX.filter(([s]) => s !== 4.95 && s !== 5.44), V3_TAP].sort((a, b) => a[0] - b[0]);
+
+export const CherpaireV2: React.FC<{variant?: Variant}> = ({variant = 'v2'}) => (
+  <VariantContext.Provider value={variant}>
   <AbsoluteFill style={{background: C.cocoa}}>
     <BaseLayer />
     <BehindText />
@@ -42,10 +49,11 @@ export const CherpaireV2: React.FC = () => (
 
     <Audio src={staticFile('cherpaire/voice.wav')} />
     <Audio src={staticFile('cherpaire/audio2/music.wav')} volume={0.06} />
-    {SFX.map(([s, name, vol], i) => (
+    {(variant === 'v3' ? SFX_V3 : SFX).map(([s, name, vol], i) => (
       <Sequence key={i} from={f(s)} durationInFrames={45} layout="none">
         <Audio src={staticFile(`cherpaire/audio2/${name}.wav`)} volume={vol} />
       </Sequence>
     ))}
   </AbsoluteFill>
+  </VariantContext.Provider>
 );
