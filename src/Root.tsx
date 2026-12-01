@@ -41,5 +41,14 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
     />
+    <Composition
+      id="CherpaireV4"
+      component={CherpaireV2}
+      defaultProps={{variant: 'v4' as const}}
+      durationInFrames={CH_DURATION}
+      fps={CH_FPS}
+      width={1080}
+      height={1920}
+    />
   </>
 );

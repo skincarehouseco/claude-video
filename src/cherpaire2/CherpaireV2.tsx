@@ -37,6 +37,12 @@ const SFX: Sfx[] = [
 // "setiap malam" chip exactly as in V1. Every other cue is identical to V2.
 const V3_TAP: Sfx = [4.9, 'click', 0.3];
 const SFX_V3: Sfx[] = [...SFX.filter(([s]) => s !== 4.95 && s !== 5.44), V3_TAP].sort((a, b) => a[0] - b[0]);
+// V4: memes reuse the existing pop at 1.3 (Fry replaces 🤔); Drake gets a pop + sparkle on the approve panel.
+const V4_EXTRA: Sfx[] = [
+  [12.68, 'pop', 0.38],
+  [13.25, 'sparkle', 0.28],
+];
+const SFX_V4: Sfx[] = [...SFX_V3, ...V4_EXTRA].sort((a, b) => a[0] - b[0]);
 
 export const CherpaireV2: React.FC<{variant?: Variant}> = ({variant = 'v2'}) => (
   <VariantContext.Provider value={variant}>
@@ -49,7 +55,7 @@ export const CherpaireV2: React.FC<{variant?: Variant}> = ({variant = 'v2'}) => 
 
     <Audio src={staticFile('cherpaire/voice.wav')} />
     <Audio src={staticFile('cherpaire/audio2/music.wav')} volume={0.06} />
-    {(variant === 'v3' ? SFX_V3 : SFX).map(([s, name, vol], i) => (
+    {(variant === 'v4' ? SFX_V4 : variant === 'v3' ? SFX_V3 : SFX).map(([s, name, vol], i) => (
       <Sequence key={i} from={f(s)} durationInFrames={45} layout="none">
         <Audio src={staticFile(`cherpaire/audio2/${name}.wav`)} volume={vol} />
       </Sequence>

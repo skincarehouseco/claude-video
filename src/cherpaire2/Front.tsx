@@ -2,17 +2,21 @@ import React from 'react';
 import {AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp, DrawArrow, Droplet, Flash, HandText, inE, OilDrop, out, Sticker, useWindow} from './Kit';
 import {FREEZE} from './Stage';
-import {useIsV3} from './variant';
+import {useHasMemes, useIsV3} from './variant';
+import {MemeLayer} from './Memes';
 import {StepsCard as V1StepsCard} from '../cherpaire/Cards';
 import {C, condensed, dropShadow, emoji, f, hand, heavy, outlineShadow, sans, serif} from './theme';
 
 /* =================================================================== 0–2 s  hook extras */
-const Hook: React.FC = () => (
+const Hook: React.FC = () => {
+  const memes = useHasMemes();
+  return (
   <>
     <HandText text={<>setiap malam ke? <span style={{fontFamily: emoji, fontSize: 52}}>🌙</span></>} start={0.82} end={1.98} x={712} y={672} size={62} rot={-6} />
-    <Sticker char="🤔" start={1.3} end={1.98} x={70} y={640} size={150} rot={-8} />
+    {!memes && <Sticker char="🤔" start={1.3} end={1.98} x={70} y={640} size={150} rot={-8} />}
   </>
-);
+  );
+};
 
 /* =================================================================== 2.06–2.8  suspense */
 const Suspense: React.FC = () => {
@@ -424,6 +428,7 @@ export const FrontLayer: React.FC = () => {
     <Hook />
     <Suspense />
     <YesExtras />
+    {useHasMemes() && <MemeLayer />}
     {v3 ? <V1StepsCard /> : (
       <>
         <Steps />
