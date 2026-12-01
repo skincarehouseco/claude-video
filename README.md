@@ -1,4 +1,26 @@
-# Whimsy skincare edit (Remotion)
+# Skincare TikTok edits (Remotion)
+
+## `MixEdit` — "Boleh mix?" skincare-ingredients video (latest)
+9:16 1080×1920 30 fps edit of the 54 s Malay/English talking-head on which skincare ingredients can or can't be mixed.
+See **`EDIT_TIMELINE.md`** for the frame-accurate edit decision list (every frame 0–1628).
+
+- `src/mix/MixEdit.tsx` – layer stack (footage → pagi/malam background → type *behind* talent → masked talent → front graphics → captions), freeze-frame, audio mix + SFX cue list
+- `src/mix/camera.ts` – shot list: hard reframes on sentence boundaries / source cuts, one slow eased drift per shot (no rapid zooms)
+- `src/mix/Scenes.tsx` – every headline, infographic, meme pop-up, stamp and CTA, keyed to word-level frames
+- `src/mix/kit.tsx` – shared motion + design primitives (word reveals, red-border photo cards, explainer captions, cards)
+- `src/mix/Captions.tsx` + `src/mix/captions.json` – word-timed captions (built by `scripts/mix/build_captions.py`)
+- `scripts/mix/prep.sh` – rebuilds all generated inputs from the source .mov (working copy, cleaned voice, transcript, RobustVideoMatting alpha, RGBA cut-out, 4K hook re-crop)
+- `public/mix/` – fonts (Montserrat, Anton – OFL), Twemoji (CC-BY), meme templates, SFX, music bed, cut-outs (`main.mp4` is regenerated, not committed)
+
+```bash
+npm install
+scripts/mix/prep.sh /path/to/source.mov     # only main.mp4 is missing from git; the rest is committed
+npm run render:mix                          # -> out/mix_final.mp4
+```
+
+---
+
+## `WhimsyEdit` — previous Cherpaire edit
 
 9:16 TikTok edit of the "don't mix these skincare ingredients" talking-head video.
 

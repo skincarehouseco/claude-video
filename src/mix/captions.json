@@ -1,0 +1,1412 @@
+[
+ {
+  "start": 0.0,
+  "end": 0.7,
+  "words": [
+   {
+    "text": "Korang",
+    "start": 0.0,
+    "end": 0.22,
+    "hl": ""
+   },
+   {
+    "text": "tahu",
+    "start": 0.22,
+    "end": 0.38,
+    "hl": ""
+   },
+   {
+    "text": "tak?",
+    "start": 0.38,
+    "end": 0.6,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 0.7,
+  "end": 1.52,
+  "words": [
+   {
+    "text": "Semua",
+    "start": 0.7,
+    "end": 1.18,
+    "hl": ""
+   },
+   {
+    "text": "ingredients",
+    "start": 1.18,
+    "end": 1.52,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 1.52,
+  "end": 2.74,
+  "words": [
+   {
+    "text": "boleh",
+    "start": 1.52,
+    "end": 1.94,
+    "hl": ""
+   },
+   {
+    "text": "mix",
+    "start": 1.94,
+    "end": 2.26,
+    "hl": ""
+   },
+   {
+    "text": "together?",
+    "start": 2.26,
+    "end": 2.56,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 2.74,
+  "end": 3.34,
+  "words": [
+   {
+    "text": "Hello",
+    "start": 2.74,
+    "end": 2.9,
+    "hl": ""
+   },
+   {
+    "text": "everyone,",
+    "start": 2.9,
+    "end": 3.22,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 3.34,
+  "end": 3.8,
+  "words": [
+   {
+    "text": "how",
+    "start": 3.34,
+    "end": 3.46,
+    "hl": ""
+   },
+   {
+    "text": "are",
+    "start": 3.46,
+    "end": 3.58,
+    "hl": ""
+   },
+   {
+    "text": "you?",
+    "start": 3.58,
+    "end": 3.8,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 3.8,
+  "end": 4.42,
+  "words": [
+   {
+    "text": "I'm",
+    "start": 3.8,
+    "end": 3.98,
+    "hl": ""
+   },
+   {
+    "text": "Aishah.",
+    "start": 3.98,
+    "end": 4.3,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 4.42,
+  "end": 5.42,
+  "words": [
+   {
+    "text": "Some",
+    "start": 4.42,
+    "end": 4.66,
+    "hl": ""
+   },
+   {
+    "text": "skincare",
+    "start": 4.66,
+    "end": 5.02,
+    "hl": ""
+   },
+   {
+    "text": "ingredients",
+    "start": 5.02,
+    "end": 5.42,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 5.42,
+  "end": 6.52,
+  "words": [
+   {
+    "text": "should",
+    "start": 5.42,
+    "end": 6.0,
+    "hl": ""
+   },
+   {
+    "text": "never",
+    "start": 6.0,
+    "end": 6.28,
+    "hl": "r"
+   },
+   {
+    "text": "be",
+    "start": 6.28,
+    "end": 6.52,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 6.52,
+  "end": 7.26,
+  "words": [
+   {
+    "text": "mixed",
+    "start": 6.52,
+    "end": 6.74,
+    "hl": ""
+   },
+   {
+    "text": "together.",
+    "start": 6.74,
+    "end": 7.0,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 7.26,
+  "end": 7.78,
+  "words": [
+   {
+    "text": "And",
+    "start": 7.26,
+    "end": 7.42,
+    "hl": ""
+   },
+   {
+    "text": "yes,",
+    "start": 7.42,
+    "end": 7.7,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 7.78,
+  "end": 8.74,
+  "words": [
+   {
+    "text": "even",
+    "start": 7.78,
+    "end": 7.96,
+    "hl": ""
+   },
+   {
+    "text": "good",
+    "start": 7.96,
+    "end": 8.24,
+    "hl": ""
+   },
+   {
+    "text": "ingredients",
+    "start": 8.24,
+    "end": 8.74,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 8.74,
+  "end": 9.34,
+  "words": [
+   {
+    "text": "pun",
+    "start": 8.74,
+    "end": 8.98,
+    "hl": ""
+   },
+   {
+    "text": "boleh",
+    "start": 8.98,
+    "end": 9.22,
+    "hl": ""
+   },
+   {
+    "text": "jadi",
+    "start": 9.22,
+    "end": 9.34,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 9.34,
+  "end": 10.3,
+  "words": [
+   {
+    "text": "masalah",
+    "start": 9.34,
+    "end": 9.76,
+    "hl": "r"
+   },
+   {
+    "text": "if",
+    "start": 9.76,
+    "end": 10.1,
+    "hl": ""
+   },
+   {
+    "text": "you",
+    "start": 10.1,
+    "end": 10.3,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 10.3,
+  "end": 11.04,
+  "words": [
+   {
+    "text": "layer",
+    "start": 10.3,
+    "end": 10.52,
+    "hl": ""
+   },
+   {
+    "text": "them",
+    "start": 10.52,
+    "end": 10.66,
+    "hl": ""
+   },
+   {
+    "text": "wrong.",
+    "start": 10.66,
+    "end": 10.94,
+    "hl": "r"
+   }
+  ]
+ },
+ {
+  "start": 11.04,
+  "end": 11.5,
+  "words": [
+   {
+    "text": "First,",
+    "start": 11.04,
+    "end": 11.26,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 11.5,
+  "end": 12.54,
+  "words": [
+   {
+    "text": "vitamin",
+    "start": 11.5,
+    "end": 12.0,
+    "hl": "y"
+   },
+   {
+    "text": "C",
+    "start": 12.0,
+    "end": 12.34,
+    "hl": "y"
+   },
+   {
+    "text": "and",
+    "start": 12.34,
+    "end": 12.54,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 12.54,
+  "end": 13.16,
+  "words": [
+   {
+    "text": "retinol.",
+    "start": 12.54,
+    "end": 12.98,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 13.16,
+  "end": 14.16,
+  "words": [
+   {
+    "text": "Boleh",
+    "start": 13.16,
+    "end": 13.64,
+    "hl": ""
+   },
+   {
+    "text": "jadi",
+    "start": 13.64,
+    "end": 13.82,
+    "hl": ""
+   },
+   {
+    "text": "sangat",
+    "start": 13.82,
+    "end": 14.16,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 14.16,
+  "end": 14.78,
+  "words": [
+   {
+    "text": "harsh",
+    "start": 14.16,
+    "end": 14.46,
+    "hl": "r"
+   },
+   {
+    "text": "for",
+    "start": 14.46,
+    "end": 14.62,
+    "hl": ""
+   },
+   {
+    "text": "some",
+    "start": 14.62,
+    "end": 14.78,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 14.78,
+  "end": 15.28,
+  "words": [
+   {
+    "text": "people.",
+    "start": 14.78,
+    "end": 15.1,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 15.28,
+  "end": 16.32,
+  "words": [
+   {
+    "text": "Jadi",
+    "start": 15.28,
+    "end": 15.56,
+    "hl": ""
+   },
+   {
+    "text": "to",
+    "start": 15.56,
+    "end": 15.74,
+    "hl": ""
+   },
+   {
+    "text": "solve,",
+    "start": 15.74,
+    "end": 16.22,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 16.32,
+  "end": 17.3,
+  "words": [
+   {
+    "text": "pakai",
+    "start": 16.32,
+    "end": 16.64,
+    "hl": ""
+   },
+   {
+    "text": "vitamin",
+    "start": 16.64,
+    "end": 16.98,
+    "hl": "y"
+   },
+   {
+    "text": "C",
+    "start": 16.98,
+    "end": 17.3,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 17.3,
+  "end": 18.12,
+  "words": [
+   {
+    "text": "pada",
+    "start": 17.3,
+    "end": 17.44,
+    "hl": ""
+   },
+   {
+    "text": "waktu",
+    "start": 17.44,
+    "end": 17.62,
+    "hl": ""
+   },
+   {
+    "text": "pagi",
+    "start": 17.62,
+    "end": 18.12,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 18.12,
+  "end": 19.24,
+  "words": [
+   {
+    "text": "and",
+    "start": 18.12,
+    "end": 18.3,
+    "hl": ""
+   },
+   {
+    "text": "retinol",
+    "start": 18.3,
+    "end": 18.94,
+    "hl": "y"
+   },
+   {
+    "text": "pakai",
+    "start": 18.94,
+    "end": 19.24,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 19.24,
+  "end": 20.53,
+  "words": [
+   {
+    "text": "pada",
+    "start": 19.24,
+    "end": 19.5,
+    "hl": ""
+   },
+   {
+    "text": "waktu",
+    "start": 19.5,
+    "end": 19.7,
+    "hl": ""
+   },
+   {
+    "text": "malam.",
+    "start": 19.7,
+    "end": 20.18,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 20.54,
+  "end": 21.18,
+  "words": [
+   {
+    "text": "Separately.",
+    "start": 20.54,
+    "end": 21.02,
+    "hl": "r"
+   }
+  ]
+ },
+ {
+  "start": 21.18,
+  "end": 22.28,
+  "words": [
+   {
+    "text": "So",
+    "start": 21.18,
+    "end": 21.4,
+    "hl": ""
+   },
+   {
+    "text": "kalau",
+    "start": 21.4,
+    "end": 21.58,
+    "hl": ""
+   },
+   {
+    "text": "vitamin",
+    "start": 21.58,
+    "end": 21.94,
+    "hl": "y"
+   },
+   {
+    "text": "C",
+    "start": 21.94,
+    "end": 22.28,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 22.28,
+  "end": 23.0,
+  "words": [
+   {
+    "text": "and",
+    "start": 22.28,
+    "end": 22.42,
+    "hl": ""
+   },
+   {
+    "text": "niacinamide,",
+    "start": 22.42,
+    "end": 22.96,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 23.0,
+  "end": 23.58,
+  "words": [
+   {
+    "text": "a",
+    "start": 23.0,
+    "end": 23.14,
+    "hl": ""
+   },
+   {
+    "text": "very",
+    "start": 23.14,
+    "end": 23.38,
+    "hl": ""
+   },
+   {
+    "text": "good",
+    "start": 23.38,
+    "end": 23.58,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 23.58,
+  "end": 24.06,
+  "words": [
+   {
+    "text": "combo.",
+    "start": 23.58,
+    "end": 23.84,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 24.06,
+  "end": 24.82,
+  "words": [
+   {
+    "text": "Can",
+    "start": 24.06,
+    "end": 24.26,
+    "hl": ""
+   },
+   {
+    "text": "brighten",
+    "start": 24.26,
+    "end": 24.58,
+    "hl": "y"
+   },
+   {
+    "text": "up",
+    "start": 24.58,
+    "end": 24.82,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 24.82,
+  "end": 26.1,
+  "words": [
+   {
+    "text": "dark",
+    "start": 24.82,
+    "end": 25.1,
+    "hl": "y"
+   },
+   {
+    "text": "spots",
+    "start": 25.1,
+    "end": 25.4,
+    "hl": "y"
+   },
+   {
+    "text": "and",
+    "start": 25.4,
+    "end": 26.1,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 26.1,
+  "end": 27.16,
+  "words": [
+   {
+    "text": "pudarkan",
+    "start": 26.1,
+    "end": 26.54,
+    "hl": "y"
+   },
+   {
+    "text": "parut",
+    "start": 26.54,
+    "end": 26.84,
+    "hl": "y"
+   },
+   {
+    "text": "jerawat",
+    "start": 26.84,
+    "end": 27.16,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 27.16,
+  "end": 27.76,
+  "words": [
+   {
+    "text": "dengan",
+    "start": 27.16,
+    "end": 27.4,
+    "hl": ""
+   },
+   {
+    "text": "cepat.",
+    "start": 27.4,
+    "end": 27.76,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 27.76,
+  "end": 29.04,
+  "words": [
+   {
+    "text": "Retinol",
+    "start": 27.76,
+    "end": 28.34,
+    "hl": "y"
+   },
+   {
+    "text": "and",
+    "start": 28.34,
+    "end": 28.44,
+    "hl": ""
+   },
+   {
+    "text": "BHA,",
+    "start": 28.44,
+    "end": 28.84,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 29.04,
+  "end": 30.06,
+  "words": [
+   {
+    "text": "kena",
+    "start": 29.04,
+    "end": 29.48,
+    "hl": ""
+   },
+   {
+    "text": "berjaga-jaga",
+    "start": 29.48,
+    "end": 30.06,
+    "hl": "r"
+   }
+  ]
+ },
+ {
+  "start": 30.06,
+  "end": 30.82,
+  "words": [
+   {
+    "text": "sebab",
+    "start": 30.06,
+    "end": 30.38,
+    "hl": ""
+   },
+   {
+    "text": "these",
+    "start": 30.38,
+    "end": 30.62,
+    "hl": ""
+   },
+   {
+    "text": "can",
+    "start": 30.62,
+    "end": 30.82,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 30.82,
+  "end": 31.78,
+  "words": [
+   {
+    "text": "over",
+    "start": 30.82,
+    "end": 31.04,
+    "hl": "r"
+   },
+   {
+    "text": "exfoliate",
+    "start": 31.04,
+    "end": 31.64,
+    "hl": "r"
+   },
+   {
+    "text": "your",
+    "start": 31.64,
+    "end": 31.78,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 31.78,
+  "end": 32.18,
+  "words": [
+   {
+    "text": "skin.",
+    "start": 31.78,
+    "end": 32.04,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 32.18,
+  "end": 33.42,
+  "words": [
+   {
+    "text": "Retinol",
+    "start": 32.18,
+    "end": 32.6,
+    "hl": "y"
+   },
+   {
+    "text": "and",
+    "start": 32.6,
+    "end": 32.7,
+    "hl": ""
+   },
+   {
+    "text": "niacinamide,",
+    "start": 32.7,
+    "end": 33.4,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 33.42,
+  "end": 33.8,
+  "words": [
+   {
+    "text": "yes.",
+    "start": 33.42,
+    "end": 33.72,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 33.8,
+  "end": 34.76,
+  "words": [
+   {
+    "text": "Sebab",
+    "start": 33.8,
+    "end": 34.24,
+    "hl": ""
+   },
+   {
+    "text": "niacinamide",
+    "start": 34.24,
+    "end": 34.76,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 34.76,
+  "end": 35.56,
+  "words": [
+   {
+    "text": "ni",
+    "start": 34.76,
+    "end": 34.9,
+    "hl": ""
+   },
+   {
+    "text": "boleh",
+    "start": 34.9,
+    "end": 35.14,
+    "hl": ""
+   },
+   {
+    "text": "calmkan",
+    "start": 35.14,
+    "end": 35.56,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 35.56,
+  "end": 36.56,
+  "words": [
+   {
+    "text": "irritation",
+    "start": 35.56,
+    "end": 35.84,
+    "hl": "r"
+   },
+   {
+    "text": "and",
+    "start": 35.84,
+    "end": 36.34,
+    "hl": ""
+   },
+   {
+    "text": "protect",
+    "start": 36.34,
+    "end": 36.56,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 36.56,
+  "end": 37.42,
+  "words": [
+   {
+    "text": "your",
+    "start": 36.56,
+    "end": 36.76,
+    "hl": ""
+   },
+   {
+    "text": "skin",
+    "start": 36.76,
+    "end": 36.96,
+    "hl": ""
+   },
+   {
+    "text": "barrier.",
+    "start": 36.96,
+    "end": 37.16,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 37.42,
+  "end": 38.06,
+  "words": [
+   {
+    "text": "And",
+    "start": 37.42,
+    "end": 37.68,
+    "hl": ""
+   },
+   {
+    "text": "last,",
+    "start": 37.68,
+    "end": 38.0,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 38.06,
+  "end": 39.1,
+  "words": [
+   {
+    "text": "hyaluronic",
+    "start": 38.06,
+    "end": 38.7,
+    "hl": "y"
+   },
+   {
+    "text": "acid.",
+    "start": 38.7,
+    "end": 38.92,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 39.1,
+  "end": 39.64,
+  "words": [
+   {
+    "text": "Yang",
+    "start": 39.1,
+    "end": 39.28,
+    "hl": ""
+   },
+   {
+    "text": "ni",
+    "start": 39.28,
+    "end": 39.52,
+    "hl": ""
+   },
+   {
+    "text": "you",
+    "start": 39.52,
+    "end": 39.64,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 39.64,
+  "end": 40.26,
+  "words": [
+   {
+    "text": "boleh",
+    "start": 39.64,
+    "end": 39.84,
+    "hl": ""
+   },
+   {
+    "text": "mix",
+    "start": 39.84,
+    "end": 40.1,
+    "hl": ""
+   },
+   {
+    "text": "with",
+    "start": 40.1,
+    "end": 40.26,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 40.26,
+  "end": 40.72,
+  "words": [
+   {
+    "text": "anything.",
+    "start": 40.26,
+    "end": 40.54,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 40.72,
+  "end": 41.28,
+  "words": [
+   {
+    "text": "It",
+    "start": 40.72,
+    "end": 40.86,
+    "hl": ""
+   },
+   {
+    "text": "can",
+    "start": 40.86,
+    "end": 40.98,
+    "hl": ""
+   },
+   {
+    "text": "balance",
+    "start": 40.98,
+    "end": 41.28,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 41.28,
+  "end": 42.16,
+  "words": [
+   {
+    "text": "out",
+    "start": 41.28,
+    "end": 41.5,
+    "hl": ""
+   },
+   {
+    "text": "redness",
+    "start": 41.5,
+    "end": 41.94,
+    "hl": "r"
+   },
+   {
+    "text": "and",
+    "start": 41.94,
+    "end": 42.16,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 42.16,
+  "end": 42.87,
+  "words": [
+   {
+    "text": "irritation.",
+    "start": 42.16,
+    "end": 42.52,
+    "hl": "r"
+   }
+  ]
+ },
+ {
+  "start": 42.94,
+  "end": 43.68,
+  "words": [
+   {
+    "text": "So",
+    "start": 42.94,
+    "end": 43.1,
+    "hl": ""
+   },
+   {
+    "text": "ramai",
+    "start": 43.1,
+    "end": 43.6,
+    "hl": ""
+   },
+   {
+    "text": "yang",
+    "start": 43.6,
+    "end": 43.68,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 43.68,
+  "end": 44.7,
+  "words": [
+   {
+    "text": "ingat",
+    "start": 43.68,
+    "end": 44.08,
+    "hl": ""
+   },
+   {
+    "text": "skincare",
+    "start": 44.08,
+    "end": 44.32,
+    "hl": ""
+   },
+   {
+    "text": "ni",
+    "start": 44.32,
+    "end": 44.7,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 44.7,
+  "end": 45.76,
+  "words": [
+   {
+    "text": "sebenarnya",
+    "start": 44.7,
+    "end": 45.12,
+    "hl": ""
+   },
+   {
+    "text": "tak",
+    "start": 45.12,
+    "end": 45.28,
+    "hl": "r"
+   },
+   {
+    "text": "berhasil.",
+    "start": 45.28,
+    "end": 45.76,
+    "hl": "r"
+   }
+  ]
+ },
+ {
+  "start": 45.76,
+  "end": 46.72,
+  "words": [
+   {
+    "text": "Tapi",
+    "start": 45.76,
+    "end": 46.06,
+    "hl": ""
+   },
+   {
+    "text": "sebenarnya",
+    "start": 46.06,
+    "end": 46.46,
+    "hl": ""
+   },
+   {
+    "text": "kita",
+    "start": 46.46,
+    "end": 46.72,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 46.72,
+  "end": 47.32,
+  "words": [
+   {
+    "text": "je",
+    "start": 46.72,
+    "end": 46.94,
+    "hl": ""
+   },
+   {
+    "text": "yang",
+    "start": 46.94,
+    "end": 47.1,
+    "hl": ""
+   },
+   {
+    "text": "kena",
+    "start": 47.1,
+    "end": 47.32,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 47.32,
+  "end": 48.12,
+  "words": [
+   {
+    "text": "tahu",
+    "start": 47.32,
+    "end": 47.58,
+    "hl": ""
+   },
+   {
+    "text": "tak",
+    "start": 47.58,
+    "end": 47.76,
+    "hl": ""
+   },
+   {
+    "text": "semua",
+    "start": 47.76,
+    "end": 48.12,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 48.12,
+  "end": 48.96,
+  "words": [
+   {
+    "text": "ingredients",
+    "start": 48.12,
+    "end": 48.5,
+    "hl": ""
+   },
+   {
+    "text": "boleh",
+    "start": 48.5,
+    "end": 48.96,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 48.96,
+  "end": 49.5,
+  "words": [
+   {
+    "text": "campur.",
+    "start": 48.96,
+    "end": 49.42,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 49.5,
+  "end": 50.38,
+  "words": [
+   {
+    "text": "So",
+    "start": 49.5,
+    "end": 49.84,
+    "hl": ""
+   },
+   {
+    "text": "kalau",
+    "start": 49.84,
+    "end": 50.08,
+    "hl": ""
+   },
+   {
+    "text": "korang",
+    "start": 50.08,
+    "end": 50.38,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 50.38,
+  "end": 50.88,
+  "words": [
+   {
+    "text": "nak",
+    "start": 50.38,
+    "end": 50.5,
+    "hl": ""
+   },
+   {
+    "text": "lagi",
+    "start": 50.5,
+    "end": 50.66,
+    "hl": ""
+   },
+   {
+    "text": "banyak",
+    "start": 50.66,
+    "end": 50.88,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 50.88,
+  "end": 51.72,
+  "words": [
+   {
+    "text": "skincare",
+    "start": 50.88,
+    "end": 51.16,
+    "hl": ""
+   },
+   {
+    "text": "tips",
+    "start": 51.16,
+    "end": 51.5,
+    "hl": "y"
+   },
+   {
+    "text": "and",
+    "start": 51.5,
+    "end": 51.72,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 51.72,
+  "end": 52.26,
+  "words": [
+   {
+    "text": "vouchers,",
+    "start": 51.72,
+    "end": 52.24,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 52.26,
+  "end": 53.02,
+  "words": [
+   {
+    "text": "boleh",
+    "start": 52.26,
+    "end": 52.56,
+    "hl": ""
+   },
+   {
+    "text": "tekan",
+    "start": 52.56,
+    "end": 52.82,
+    "hl": ""
+   },
+   {
+    "text": "button",
+    "start": 52.82,
+    "end": 53.02,
+    "hl": ""
+   }
+  ]
+ },
+ {
+  "start": 53.02,
+  "end": 53.48,
+  "words": [
+   {
+    "text": "follow.",
+    "start": 53.02,
+    "end": 53.32,
+    "hl": "y"
+   }
+  ]
+ },
+ {
+  "start": 53.48,
+  "end": 54.3,
+  "words": [
+   {
+    "text": "Bye!",
+    "start": 53.48,
+    "end": 53.9,
+    "hl": ""
+   }
+  ]
+ }
+]

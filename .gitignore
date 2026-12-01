@@ -7,3 +7,5 @@ public/audio/music.wav
 public/audio/voice.wav
 public/main_graded.mp4
 public/subject/
+# MixEdit large generated media (rebuild with scripts/mix/prep.sh)
+public/mix/main.mp4

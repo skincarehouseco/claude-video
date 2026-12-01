@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render src/index.ts WhimsyEdit out/final.mp4 --codec h264 --crf 18 --audio-bitrate 192k --timeout 120000"
+    "render": "remotion render src/index.ts WhimsyEdit out/final.mp4 --codec h264 --crf 18 --audio-bitrate 192k --timeout 120000",
+    "render:mix": "remotion render --browser-executable=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome src/index.ts MixEdit out/mix_final.mp4 --codec h264 --crf 17 --audio-codec aac --audio-bitrate 256k --timeout 120000",
+    "still:mix": "remotion still src/index.ts MixEdit"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",
