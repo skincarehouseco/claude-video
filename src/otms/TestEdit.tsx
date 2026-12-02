@@ -1,6 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import captions from '../yellow/captions.json';
+import {EMOJI, FONT} from './fonts';
 import {QCContext, Txt, Deco, useQC} from '../yellow/theme';
 
 /*
@@ -11,19 +12,6 @@ import {QCContext, Txt, Deco, useQC} from '../yellow/theme';
  *  - everything centred on X = 540 inside the TikTok safe zone (top 223, bottom 1581, rail x>852 from y 538)
  */
 
-const FONT = 'SHRubik';
-const EMOJI = '"Noto Color Emoji"';
-if (typeof window !== 'undefined' && 'FontFace' in window) {
-  const h = delayRender('rubik', {timeoutInMilliseconds: 60000});
-  Promise.all(
-    [
-      ['yellow/assets/Rubik-500.ttf', '500'],
-      ['yellow/assets/Rubik-800.ttf', '800'],
-    ].map(([f, w]) => new FontFace(FONT, `url(${staticFile(f)})`, {weight: w}).load().then((ff) => document.fonts.add(ff))),
-  )
-    .then(() => continueRender(h))
-    .catch(() => continueRender(h));
-}
 
 export const TEST_DURATION = 242; // 0.00-8.07 s: shot 1 + shot 2, untouched speech
 const CX = 540;

@@ -1,3 +1,5 @@
 Rubik-500.ttf, Rubik-800.ttf - Rubik by Hubert & Fischer, SIL Open Font License 1.1 (Google Fonts).
 water.jpg - "Glass of water ouside 2", Wikimedia Commons, CC0 1.0 (public domain dedication).
 Emoji are drawn with the system Noto Color Emoji font (SIL OFL 1.1).
+otms_cut.png (cut-out of OTMS.png), cynara_otms.png / cynara_otms_crop.jpg - official product images from yelloskincare.com (Yello Skincare / Meglina Group), used to promote their own product.
+aloe.jpg, yogurt.jpg, honey.jpg, serum.jpg, serum_crop.jpg - rawpixel.com public-domain (CC0) images, found via Openverse.

@@ -5,6 +5,7 @@ import {DURATION_IN_FRAMES, FPS} from './theme';
 import {YellowEdit} from './yellow/YellowEdit';
 import {DURATION as YELLOW_DURATION} from './yellow/theme';
 import {OtmsTest, TEST_DURATION} from './otms/TestEdit';
+import {OtmsEdit, OTMS_DURATION} from './otms/OtmsEdit';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -16,5 +17,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Reference-study system: 0-8 s test edit + QC */}
     <Composition id="OtmsTest" component={OtmsTest} durationInFrames={TEST_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
     <Composition id="OtmsTestQC" component={OtmsTest} durationInFrames={TEST_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+    {/* Full Yellow OTMS edit (benchmark system) + QC */}
+    <Composition id="OtmsEdit" component={OtmsEdit} durationInFrames={OTMS_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    <Composition id="OtmsEditQC" component={OtmsEdit} durationInFrames={OTMS_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
   </>
 );
