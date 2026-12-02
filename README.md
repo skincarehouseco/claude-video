@@ -32,12 +32,11 @@ npm run render   # -> out/final.mp4
 
 # Yellow OTMS edit (Dec 2026) — `YellowEdit` composition
 
-Malay Q&A: what to mix the Yellow OTMS mask with. Full 23.4 s kept, 1x speed. Sources live in `src/yellow/`, scripts in `scripts/yellow/`.
+Malay Q&A: what to mix the Yellow OTMS mask with. Full 23.4 s kept, 1x speed. **Same visual language as the approved WhimsyEdit**: original footage and background throughout, the approved camera (smooth per-shot zoom, emphasis push-ins, 6-frame dissolves on jump cuts), Pixelify hook title with a rose shadow, Playfair italic butter labels with twinkles, Fredoka 3D pills and white-outlined stickers, +/✕ operators, floating hearts, sparkle sweeps on cuts, Patrick Hand subtitles on a cocoa pill, and the same SFX and music palette.
 
-- **Layout rule:** every centred element is centred on the full canvas, X = 540. Safe zone measured from the supplied TikTok reference: top 223, bottom 1581, right rail x > 852 from y 538. So centred text is ≤ 900 px wide above y 538 and ≤ 600 px wide beside the rail.
-- Shots 1–2 (0–8.07 s): speaker cut-out (u2net_human_seg) on a clean cream/blush studio background, scaled from the frame side she touches so her head stays under the title zone. Shot 3: original store footage.
-- Text behind the head: `BehindText` is drawn between the background and the speaker cut-out.
-- Subtitles keep the approved edit's style (Patrick Hand, butter on a cocoa pill). Statements use Anton.
+- **Centring:** everything is centred on the full canvas, X = 540. Rows that build item by item re-centre as each item arrives.
+- **Safe zone** (measured from the supplied reference): top 223, bottom 1581, right rail x > 852 from y 538. So centred text is ≤ 900 px wide above y 538 and ≤ 600 px wide beside the rail.
+- **Behind-the-head titles** ("selain air", "elak acid!"): the speaker cut-out (u2net_human_seg) is laid over the footage with the same camera transform. The background is not changed.
 - **QC:** `YellowQC` renders only the essential text, white on black. `scripts/yellow/qc_safezone.py` checks every frame against the safe-zone mask and checks that each text band is centred.
 
 ## Rebuild
@@ -46,10 +45,9 @@ ffmpeg -i source.mov -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 -an public/yell
 ffmpeg -i source.mov -vn -af "highpass=f=80,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=9" -ar 48000 -ac 2 public/yellow/voice.wav
 ffmpeg -i public/yellow/main.mp4 frames/f_%04d.png
 # masks: rembg u2net_human_seg, only_mask=True -> masks/f_%04d.png
-python3 scripts/yellow/make_cutouts.py frames masks public/yellow/cut src/yellow/framing.json
-python3 scripts/yellow/edge_anchor.py masks src/yellow/framing.json
-python3 scripts/make_audio.py public/audio && python3 scripts/yellow/make_sfx.py public/audio
+python3 scripts/yellow/make_cutouts.py frames masks public/yellow/cut /tmp/framing.json
+python3 scripts/make_audio.py public/audio
 python3 scripts/yellow/build_captions.py
 npx remotion render src/index.ts YellowQC out/yellow_qc.mp4 --crf 12 && python3 scripts/yellow/qc_safezone.py out/yellow_qc.mp4
-npx remotion render src/index.ts YellowEdit out/yellow_otms_final.mp4 --codec h264 --crf 16 --audio-bitrate 256k
+npx remotion render src/index.ts YellowEdit out/yellow_otms_final_v2.mp4 --codec h264 --crf 16 --audio-bitrate 256k
 ```

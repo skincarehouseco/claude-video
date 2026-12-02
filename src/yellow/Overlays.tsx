@@ -1,479 +1,455 @@
+/*
+ * Yellow OTMS overlays — built in the SAME visual language as the approved edit (src/Overlays.tsx):
+ * Pixelify hook title with rose drop-shadow, Playfair italic butter labels with twinkles, Fredoka 3D pills
+ * with white borders, white-outlined stickers, +/✕ operators, floating hearts and sparkle sweeps on cuts.
+ * Difference: everything is centred on the FULL canvas (X = 540) and sized to the measured TikTok safe zone.
+ */
 import React from 'react';
-import {Easing, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Aloe, CheckBadge, Drop, Honey, Jar, Leaf, Sun, Twinkle, Yogurt} from './Icons';
-import {C, CX, Deco, display, round, sec, serif, Txt} from './theme';
+import {AbsoluteFill, Easing, interpolate, Sequence, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Check, Cross, Droplet, Heart, Plus, Sparkle} from '../Icons';
+import {C, pixelFont, roundFont, serifFont} from '../theme';
+import {Aloe, Bottle, Cup, HoneyPot} from './Icons';
+import {CX, Deco, sec, Txt} from './theme';
 
-/* ---------------- animation helpers ---------------- */
-const SOFT = {damping: 15, stiffness: 150, mass: 0.7};
-const SNAP = {damping: 12, stiffness: 220, mass: 0.55};
-export const useSpringAt = (atFrame: number, cfg = SOFT) => {
+/* ---------- animation helpers (same springs as the approved edit) ---------- */
+const SOFT = {damping: 16, stiffness: 140, mass: 0.8};
+const usePop = (delay = 0, cfg = SOFT) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
-  return spring({frame: f - atFrame, fps, config: cfg});
+  return spring({frame: f - delay, fps, config: cfg});
 };
-/** 1 -> 0 over the last `len` frames before `endFrame` */
-const useOut = (endFrame: number, len = 8) => {
+const useExit = (len = 10) => {
   const f = useCurrentFrame();
-  return interpolate(f, [endFrame - len, endFrame], [1, 0], {
+  const {durationInFrames} = useVideoConfig();
+  return interpolate(f, [durationInFrames - len, durationInFrames], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.cubic),
   });
 };
-
-/** Absolutely positioned block, horizontally centred on the full canvas (X = 540). */
-const Centered: React.FC<{top: number; width: number; children: React.ReactNode; style?: React.CSSProperties}> = ({
-  top,
-  width,
-  children,
-  style,
-}) => (
-  <div
-    style={{
-      position: 'absolute',
-      top,
-      left: CX - width / 2,
-      width,
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-type Seg = {text: string; color: string; stroke?: string};
-/**
- * Oversized Anton statement. Letters rise in one by one (staggered), with a soft settle.
- * Letters rise from below, so when this sits behind the speaker they appear to come up from behind her head.
- */
-const BigWord: React.FC<{
-  segs: Seg[];
-  size: number;
-  at: number;
-  out: number;
-  shadow?: string;
-  stagger?: number;
-  tracking?: number;
-}> = ({segs, size, at, out, shadow, stagger = 1.4, tracking = 1}) => {
+const useFloat = (amp = 4, period = 80, phase = 0) => {
   const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const o = useOut(out, 7);
-  const total = segs.reduce((a, s) => a + s.text.length, 0);
-  let k = 0;
+  return Math.sin((f + phase) / (period / (2 * Math.PI))) * amp;
+};
+/** frames since `s` (seconds, absolute) inside a Sequence that started at `start` */
+const at = (s: number, start: number) => sec(s) - sec(start);
+
+const headingShadow = '0 3px 0 rgba(91,70,54,0.75), 0 6px 22px rgba(40,25,30,0.5)';
+
+/* ---------- top zone: centred on X=540, starts under TikTok's top bar ---------- */
+const TOP_Y = 236;
+const TopZone: React.FC<{children: React.ReactNode; width?: number}> = ({children, width = 900}) => {
+  const ex = useExit();
   return (
-    // overflow hidden: letters rise out of their own line box, so no letter ever leaves it (safe-zone)
-    <Txt style={{display: 'flex', whiteSpace: 'pre', overflow: 'hidden', height: size, paddingLeft: 8, paddingRight: 8, opacity: o, transform: `translateY(${(1 - o) * -30}px)`}}>
-      {segs.map((s, si) => (
-        <span key={si} style={{display: 'inline-flex'}}>
-          {s.text.split('').map((ch) => {
-            const i = k++;
-            // reveal from the centre outwards so the word stays balanced on X=540 while animating
-            const order = Math.abs(i - (total - 1) / 2);
-            const p = spring({frame: f - at - order * stagger, fps, config: {damping: 14, stiffness: 170, mass: 0.6}});
-            return (
-              <span
-                key={i}
-                style={{
-                  fontFamily: display,
-                  fontSize: size,
-                  lineHeight: 1,
-                  letterSpacing: tracking,
-                  color: s.color,
-                  display: 'inline-block',
-                  WebkitTextStroke: s.stroke ? `${Math.round(size / 36)}px ${s.stroke}` : undefined,
-                  paintOrder: 'stroke fill',
-                  textShadow: shadow,
-                  transform: `translateY(${(1 - p) * size * 0.55}px)`,
-                  opacity: Math.min(1, p * 1.6),
-                }}
-              >
-                {ch}
-              </span>
-            );
-          })}
-        </span>
-      ))}
-    </Txt>
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div
+        style={{
+          position: 'absolute',
+          top: TOP_Y,
+          left: CX - width / 2,
+          width,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          opacity: ex,
+          transform: `scale(${0.92 + 0.08 * ex})`,
+          transformOrigin: '50% 0%',
+        }}
+      >
+        {children}
+      </div>
+    </AbsoluteFill>
   );
 };
 
-const Chip: React.FC<{text: string; size?: number; bg?: string; color?: string; at: number; tilt?: number; icon?: React.ReactNode}> = ({
-  text,
-  size = 36,
-  bg = C.white,
-  color = C.ink,
-  at,
-  tilt = 0,
-  icon,
-}) => {
-  const p = useSpringAt(at, SNAP);
+/* ---------- building blocks (approved style) ---------- */
+const Pill: React.FC<{text: string; bg: string; delay: number; size: number; icon?: React.ReactNode; tilt?: number}> = ({text, bg, delay, size, icon, tilt = 0}) => {
+  const p = usePop(delay);
+  const fl = useFloat(4, 80, delay * 9);
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 12,
-        transform: `translateY(${(1 - p) * 20}px) scale(${0.6 + 0.4 * p}) rotate(${tilt}deg)`,
-        opacity: Math.min(1, p * 1.5),
-      }}
-    >
-      {icon && <Deco>{icon}</Deco>}
+    <div style={{transform: `translateY(${(1 - p) * 30 + fl}px) scale(${0.6 + 0.4 * p}) rotate(${tilt * p}deg)`, opacity: Math.min(1, p * 1.4)}}>
       <Txt
         style={{
-          fontFamily: round,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          padding: `${size * 0.2}px ${size * 0.5}px ${size * 0.24}px`,
+          borderRadius: 999,
+          background: `linear-gradient(180deg, #ffffff 0%, ${bg} 55%)`,
+          border: '6px solid #fff',
+          boxShadow: `0 9px 0 ${bg}, 0 14px 30px rgba(40,20,40,0.28)`,
+          fontFamily: roundFont,
           fontWeight: 600,
           fontSize: size,
-          lineHeight: 1.1,
-          color,
-          background: bg,
-          padding: `${size * 0.22}px ${size * 0.55}px ${size * 0.26}px`,
-          borderRadius: 999,
-          border: `4px solid ${C.ink}`,
-          boxShadow: `0 6px 0 ${C.ink}`,
+          lineHeight: 1.05,
+          letterSpacing: 0.5,
+          color: C.plum,
           whiteSpace: 'nowrap',
         }}
       >
+        {icon && <Deco style={{display: 'flex'}}>{icon}</Deco>}
         {text}
       </Txt>
     </div>
   );
 };
 
-const POP_IN = (p: number, from = 0.4) => `scale(${from + (1 - from) * p})`;
-const softGlow = '0 0 26px rgba(255,248,239,0.85), 0 0 8px rgba(255,248,239,0.9)';
-
-/* ======================================================================
- * BEHIND-THE-HEAD typography (rendered between background and speaker)
- * ====================================================================== */
-export const BehindText: React.FC = () => {
-  const f = useCurrentFrame();
+const Operator: React.FC<{kind: 'bad' | 'good'; delay: number; size?: number}> = ({kind, delay, size = 76}) => {
+  const p = usePop(delay, {damping: 12, stiffness: 160, mass: 0.7});
   return (
-    <>
-      {/* HOOK: "YELLOW OTMS" — caps span y≈341-507, width 880 (<900, above the rail) */}
-      {f < sec(3.47) && (
-        <Centered top={330} width={900}>
-          <BigWord
-            at={2}
-            out={sec(3.47)}
-            size={170}
-            segs={[
-              {text: 'YELLOW ', color: C.ink},
-              {text: 'OTMS', color: C.yellow, stroke: C.ink},
-            ]}
-            shadow="0 10px 30px rgba(42,35,38,0.18)"
-          />
-        </Centered>
-      )}
-      {/* "SELAIN AIR" — width 742, caps y≈342-506 */}
-      {f >= sec(8.2) && f < sec(10.05) && (
-        <Centered top={331} width={900}>
-          <BigWord
-            at={sec(8.24)}
-            out={sec(10.05)}
-            size={190}
-            segs={[
-              {text: 'SELAIN ', color: C.ink},
-              {text: 'AIR', color: C.sky, stroke: C.ink},
-            ]}
-            shadow={softGlow}
-          />
-        </Centered>
-      )}
-      {/* "TONER ESSENCE" — width 845, caps y≈350-479 */}
-      {f >= sec(14.7) && f < sec(15.95) && (
-        <Centered top={340} width={900}>
-          <BigWord
-            at={sec(14.74)}
-            out={sec(15.95)}
-            size={150}
-            stagger={1}
-            segs={[
-              {text: 'TONER ', color: C.ink},
-              {text: 'ESSENCE', color: C.blush, stroke: C.ink},
-            ]}
-            shadow={softGlow}
-          />
-        </Centered>
-      )}
-      {/* "ACID" — width ≈420 (<600, so it may extend into the rail band), caps y≈304-519 */}
-      {f >= sec(21.0) && (
-        <Centered top={288} width={600}>
-          <BigWord at={sec(21.0)} out={9999} size={250} stagger={2} tracking={4} segs={[{text: 'ACID', color: C.red, stroke: C.white}]} shadow="0 12px 30px rgba(42,35,38,0.3)" />
-        </Centered>
-      )}
-    </>
+    <Deco style={{transform: `scale(${p}) rotate(${(1 - p) * -120}deg)`, flexShrink: 0, display: 'flex'}}>
+      {kind === 'bad' ? <Cross size={size} /> : <Plus size={size} />}
+    </Deco>
   );
 };
 
-/* ======================================================================
- * FRONT graphics
- * ====================================================================== */
-
-/* Hook sticker under the title: "+ AIR BIASA" (y≈470-538) */
-const HookSticker: React.FC = () => {
-  const o = useOut(sec(3.47), 6);
+const Label: React.FC<{text: string; delay?: number; size?: number}> = ({text, delay = 0, size = 68}) => {
+  const p = usePop(delay);
   return (
-    <Centered top={466} width={600} style={{opacity: o}}>
-      <Chip at={sec(1.66)} text="+ AIR BIASA" size={46} tilt={-3} bg={C.white} icon={<Drop size={64} />} />
-    </Centered>
+    <div style={{display: 'flex', alignItems: 'center', gap: 14, opacity: p, transform: `translateY(${(1 - p) * 16}px)`}}>
+      <Deco style={{display: 'flex'}}>
+        <Sparkle size={34} delay={delay} />
+      </Deco>
+      <Txt style={{fontFamily: serifFont, fontStyle: 'italic', fontSize: size, lineHeight: 1.12, color: C.butter, textShadow: headingShadow, transform: 'rotate(-3deg)', whiteSpace: 'nowrap'}}>
+        {text}
+      </Txt>
+      <Deco style={{display: 'flex'}}>
+        <Sparkle size={34} delay={delay + 13} speed={1.3} />
+      </Deco>
+    </div>
   );
 };
 
-/* Shot 2 infographic: [jar] + [water] = [paste OK]  — all above y=538 so it may use up to 900px */
-const MixInfographic: React.FC = () => {
-  const f = useCurrentFrame();
-  const o = useOut(sec(8.04), 8);
-  const jar = useSpringAt(sec(4.04), SNAP);
-  const plus = useSpringAt(sec(5.4), SNAP);
-  const drop = useSpringAt(sec(5.6), {damping: 9, stiffness: 120, mass: 0.6});
-  const eq = useSpringAt(sec(7.05), SNAP);
-  const ok = useSpringAt(sec(7.28), {damping: 10, stiffness: 200, mass: 0.6});
-  const bob = (ph: number) => Math.sin((f + ph) / 14) * 4;
-  // the row re-centres on X=540 as each part of the equation arrives (jar alone -> jar + water -> full row)
-  const stepB = useSpringAt(sec(5.3), SOFT);
-  const stepC = useSpringAt(sec(6.95), SOFT);
-  const shift = 325 - 162.5 * stepB - 162.5 * stepC;
-  const Item: React.FC<{x: number; children: React.ReactNode}> = ({x, children}) => (
-    <div style={{position: 'absolute', left: x - 150, width: 300, top: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>{children}</div>
+const Sticker: React.FC<{text: string; color: string; delay: number; size?: number; icon?: React.ReactNode; tilt?: number}> = ({text, color, delay, size = 48, icon, tilt = 0}) => {
+  const p = usePop(delay, {damping: 14, stiffness: 170, mass: 0.7});
+  return (
+    <div style={{transform: `scale(${0.5 + 0.5 * p}) rotate(${tilt * p}deg)`, opacity: Math.min(1, p * 1.5)}}>
+      <Txt
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          padding: '8px 26px 11px',
+          borderRadius: 26,
+          background: color,
+          border: '5px solid #fff',
+          boxShadow: '0 10px 26px rgba(40,20,40,0.28)',
+          fontFamily: roundFont,
+          fontWeight: 500,
+          fontSize: size,
+          lineHeight: 1.1,
+          color: C.plum,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {icon && <Deco style={{display: 'flex'}}>{icon}</Deco>}
+        {text}
+      </Txt>
+    </div>
   );
-  const op = (txt: string, x: number, p: number) => (
-    <Txt
-      style={{
-        position: 'absolute',
-        left: x - 40,
-        width: 80,
-        top: 30,
-        textAlign: 'center',
-        fontFamily: display,
-        fontSize: 84,
-        lineHeight: 1,
-        color: C.ink,
-        transform: `scale(${p}) rotate(${(1 - p) * -90}deg)`,
-        opacity: p,
-      }}
-    >
-      {txt}
+};
+
+/**
+ * A row that stays centred on X=540 while its items arrive one by one.
+ * `widths` are the measured item widths (px), `times` the frame each item appears.
+ */
+const CentredRow: React.FC<{widths: number[]; times: number[]; gap?: number; height: number; children: React.ReactNode[]}> = ({widths, times, gap = 10, height, children}) => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1);
+  // visible width = items whose time has come, eased by a spring each
+  let shift = 0;
+  for (let i = 1; i < widths.length; i++) {
+    const p = spring({frame: f - times[i] + 2, fps, config: SOFT});
+    shift += ((1 - p) * (widths[i] + gap)) / 2;
+  }
+  return (
+    <div style={{position: 'relative', width: total, height, transform: `translateX(${shift}px)`}}>
+      {children.map((c, i) => {
+        const left = widths.slice(0, i).reduce((a, b) => a + b + gap, 0);
+        return (
+          <div key={i} style={{position: 'absolute', left, width: widths[i], top: 0, height, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+            {c}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/* Pixel headline (approved hook style): letters drop in with a soft bounce, white with rose shadow */
+const PixelLine: React.FC<{text: string; delay: number; size: number; shadow?: string}> = ({text, delay, size, shadow = C.rose}) => {
+  const f = useCurrentFrame();
+  const n = text.length;
+  return (
+    <Txt style={{display: 'flex', justifyContent: 'center'}}>
+      {text.split('').map((ch, i) => {
+        // centre-out order keeps the word balanced on X=540 while it builds
+        const order = Math.abs(i - (n - 1) / 2);
+        const p = spring({frame: f - delay - order * 1.6, fps: 30, config: {damping: 13, stiffness: 160, mass: 0.6}});
+        const bob = Math.sin((f + i * 6) / 14) * 3;
+        return (
+          <span
+            key={i}
+            style={{
+              fontFamily: pixelFont,
+              fontSize: size,
+              lineHeight: 1,
+              color: '#fff',
+              display: 'inline-block',
+              whiteSpace: 'pre',
+              textShadow: `0 7px 0 ${shadow}, 0 12px 28px rgba(60,20,50,0.45)`,
+              // rise from below (never above the top safe line)
+              transform: `translateY(${(1 - p) * 40 + bob}px) scale(${0.5 + 0.5 * p})`,
+              opacity: Math.min(1, p * 1.5),
+            }}
+          >
+            {ch}
+          </span>
+        );
+      })}
     </Txt>
   );
-  return (
-    <div style={{position: 'absolute', left: 0, top: 250, width: 1080, height: 260, opacity: o, transform: `translate(${shift}px, ${(1 - o) * -20}px)`}}>
-      <Item x={215}>
-        <Deco style={{transform: `${POP_IN(jar)} translateY(${bob(0)}px)`, opacity: Math.min(1, jar * 1.5)}}>
-          <Jar size={130} />
-        </Deco>
-        <Chip at={sec(4.12)} text="YELLOW OTMS" size={34} bg={C.yellow} />
-      </Item>
-      {op('+', 378, plus)}
-      <Item x={540}>
-        <Deco style={{transform: `translateY(${(1 - drop) * -160 + bob(20)}px)`, opacity: Math.min(1, drop * 2)}}>
-          <Drop size={130} />
-        </Deco>
-        <Chip at={sec(5.94)} text="AIR KOSONG" size={34} bg={C.sky} />
-      </Item>
-      {op('=', 702, eq)}
-      <Item x={865}>
-        <Deco style={{transform: `scale(${0.3 + 0.7 * ok}) rotate(${(1 - ok) * 40}deg)`, opacity: Math.min(1, ok * 1.5)}}>
-          <CheckBadge size={130} />
-        </Deco>
-        <Chip at={sec(7.32)} text="BOLEH!" size={40} bg={C.mint} tilt={-3} />
-      </Item>
-      {f >= sec(7.28) && (
-        <Deco>
-          <Twinkle size={46} color={C.yellow} style={{position: 'absolute', left: 940, top: -14}} />
-          <Twinkle size={30} color={C.white} delay={12} style={{position: 'absolute', left: 790, top: 4}} />
-        </Deco>
-      )}
-    </div>
-  );
 };
 
-/* Shot 3: ingredient trio cards (above the rail: x 115-965, y 250-525) */
-const Card: React.FC<{x: number; at: number; tilt: number; label: string[]; icon: React.ReactNode; tint: string}> = ({x, at, tilt, label, icon, tint}) => {
-  const f = useCurrentFrame();
-  const p = useSpringAt(at, {damping: 11, stiffness: 170, mass: 0.6});
-  const fl = Math.sin((f + x) / 18) * 3;
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        left: x - 125,
-        top: 0,
-        width: 250,
-        transform: `translateY(${(1 - p) * 60 + fl}px) scale(${0.5 + 0.5 * p}) rotate(${tilt * p}deg)`,
-        opacity: Math.min(1, p * 1.6),
-      }}
-    >
-      <Txt
-        style={{
-          width: 250,
-          height: 262,
-          borderRadius: 32,
-          background: `linear-gradient(180deg, ${C.white} 0%, ${C.white} 55%, ${tint} 100%)`,
-          border: `5px solid ${C.ink}`,
-          boxShadow: `0 8px 0 ${C.ink}, 0 16px 30px rgba(42,35,38,0.25)`,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          paddingBottom: 14,
-          boxSizing: 'border-box',
-        }}
-      >
-        {label.map((l, i) => (
-          <div key={i} style={{fontFamily: round, fontWeight: 600, fontSize: 38, lineHeight: 1.08, color: C.ink, whiteSpace: 'nowrap'}}>
-            {l}
-          </div>
-        ))}
-      </Txt>
-      <Deco style={{position: 'absolute', top: label.length > 1 ? 10 : 30, left: 0, width: 250, display: 'flex', justifyContent: 'center'}}>{icon}</Deco>
-    </div>
-  );
-};
-const IngredientTrio: React.FC = () => {
-  const o = useOut(sec(13.45), 8);
-  // cards stay centred on X=540 as they arrive: 1 card -> 2 cards -> 3 cards
-  const s2 = useSpringAt(sec(11.08), SOFT);
-  const s3 = useSpringAt(sec(12.4), SOFT);
-  const shift = 295 - 147.5 * s2 - 147.5 * s3;
-  return (
-    <div style={{position: 'absolute', left: 0, top: 250, width: 1080, opacity: o, transform: `translate(${shift}px, ${(1 - o) * -24}px)`}}>
-      <Card x={245} at={sec(10.04)} tilt={-4} label={['Aloe Vera', 'Gel']} icon={<Aloe size={130} />} tint={C.mint} />
-      <Card x={540} at={sec(11.14)} tilt={2} label={['Greek', 'Yogurt']} icon={<Yogurt size={130} />} tint={C.sky} />
-      <Card x={835} at={sec(12.46)} tilt={4} label={['Madu']} icon={<Honey size={150} />} tint={C.butter} />
-    </div>
-  );
-};
+/* ======================================================================
+ * Sections
+ * ====================================================================== */
 
-/* "my fave" serif accent over TONER ESSENCE */
-const MyFave: React.FC = () => {
-  const p = useSpringAt(sec(13.88), SOFT);
-  const o = useOut(sec(15.95), 7);
+/* 0.1 – 3.45  hook */
+const START_HOOK = 0.1;
+const Hook: React.FC = () => {
+  const sub = usePop(at(2.78, START_HOOK));
   return (
-    <Centered top={234} width={600} style={{opacity: o}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 14, transform: `translateY(${(1 - p) * 24}px) rotate(-4deg) scale(${0.7 + 0.3 * p})`, opacity: Math.min(1, p * 1.5)}}>
-        <Deco>
-          <Twinkle size={40} color={C.rose} />
-        </Deco>
-        <Txt style={{fontFamily: serif, fontStyle: 'italic', fontSize: 76, lineHeight: 1.1, color: C.rose, WebkitTextStroke: '10px #fff', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(42,35,38,0.25)', whiteSpace: 'nowrap', padding: '0 6px'}}>my fave</Txt>
-        <Deco>
-          <Twinkle size={30} color={C.rose} delay={10} />
-        </Deco>
-      </div>
-    </Centered>
-  );
-};
-
-/* hydrating / brightening / soothing stack */
-const Keyword: React.FC<{text: string; at: number; bg: string; icon: React.ReactNode}> = ({text, at, bg, icon}) => {
-  const p = useSpringAt(at, SNAP);
-  const bar = interpolate(p, [0, 1], [0, 1], {extrapolateRight: 'clamp'});
-  return (
-    <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 80, opacity: Math.min(1, p * 2), transform: `translateY(${(1 - p) * 26}px)`}}>
-      <Deco style={{transform: `scale(${p})`}}>{icon}</Deco>
+    <TopZone>
       <div style={{position: 'relative'}}>
-        <Txt
-          style={{
-            position: 'absolute',
-            left: -12,
-            right: -12,
-            top: 10,
-            bottom: 2,
-            background: bg,
-            borderRadius: 10,
-            transformOrigin: 'center center',
-            transform: `scaleX(${bar}) skewX(-6deg)`,
-          }}
-        >
-          {' '}
-        </Txt>
-        <Txt style={{position: 'relative', fontFamily: display, fontSize: 72, lineHeight: 1, color: C.ink, letterSpacing: 1.5, whiteSpace: 'nowrap', padding: '4px 0'}}>{text}</Txt>
-      </div>
-      {/* balance the icon so the word stays optically centred on X=540 */}
-      <div style={{width: 64}} />
-    </div>
-  );
-};
-const IngredientTypes: React.FC = () => {
-  const o = useOut(sec(20.75), 8);
-  return (
-    <Centered top={240} width={600} style={{opacity: o, transform: `translateY(${(1 - o) * -20}px)`}}>
-      <Chip at={sec(16.4)} text="PRODUK YANG ADA:" size={38} bg={C.white} />
-      <div style={{height: 10}} />
-      <Keyword text="HYDRATING" at={sec(18.06)} bg={C.sky} icon={<Drop size={64} />} />
-      <Keyword text="BRIGHTENING" at={sec(18.82)} bg={C.yellow} icon={<Sun size={64} />} />
-      <Keyword text="SOOTHING" at={sec(19.58)} bg={C.mint} icon={<Leaf size={64} />} />
-    </Centered>
-  );
-};
-
-/* ELAK! stamp + strike-through across ACID (front layer) */
-const AvoidAcid: React.FC = () => {
-  const f = useCurrentFrame();
-  const stamp = useSpringAt(sec(21.0), {damping: 10, stiffness: 240, mass: 0.6});
-  const strike = interpolate(f, [sec(21.72), sec(21.72) + 7], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
-  const shake = f >= sec(21.72) && f < sec(21.72) + 8 ? Math.sin(f * 2.2) * 2 * (1 - (f - sec(21.72)) / 8) : 0;
-  return (
-    <>
-      <Centered top={250} width={600}>
-        <Txt
-          style={{
-            fontFamily: display,
-            fontSize: 76,
-            lineHeight: 1,
-            color: C.white,
-            background: C.ink,
-            padding: '8px 30px 12px',
-            borderRadius: 16,
-            transform: `scale(${0.4 + 0.6 * stamp}) rotate(${-5 + shake}deg)`,
-            opacity: Math.min(1, stamp * 2),
-            boxShadow: '0 10px 24px rgba(42,35,38,0.35)',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          ELAK!
-        </Txt>
-      </Centered>
-      {/* strike bar: x 270-810, through the middle of ACID */}
-      <Txt
-        style={{
-          position: 'absolute',
-          left: CX - 270,
-          width: 540,
-          top: 400,
-          height: 26,
-          borderRadius: 13,
-          background: C.red,
-          border: `4px solid ${C.white}`,
-          transformOrigin: 'center center',
-          transform: `rotate(-6deg) scaleX(${strike})`,
-          boxShadow: '0 6px 16px rgba(42,35,38,0.3)',
-        }}
-      >
-        {' '}
-      </Txt>
-      {f >= sec(22.74) && (
-        <Deco>
-          <Twinkle size={44} color={C.yellow} style={{position: 'absolute', left: 230, top: 250}} />
-          <Twinkle size={32} color={C.white} delay={9} style={{position: 'absolute', left: 800, top: 300}} />
+        <PixelLine text="yellow OTMS" delay={2} size={116} />
+        <div style={{height: 6}} />
+        <PixelLine text="+ air biasa?" delay={at(1.66, START_HOOK)} size={116} />
+        <Deco style={{position: 'absolute', left: -46, top: -6}}>
+          <Sparkle size={54} delay={0} />
         </Deco>
-      )}
-    </>
+        <Deco style={{position: 'absolute', right: -40, top: 150}}>
+          <Sparkle size={38} delay={14} speed={1.3} />
+        </Deco>
+      </div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: 14, opacity: sub, transform: `translateY(${(1 - sub) * 20}px) scale(${0.8 + 0.2 * sub})`}}>
+        <Deco style={{display: 'flex'}}>
+          <Heart size={42} />
+        </Deco>
+        <Txt style={{fontFamily: serifFont, fontStyle: 'italic', fontSize: 72, lineHeight: 1.1, color: C.butter, textShadow: headingShadow, transform: 'rotate(-3deg)', whiteSpace: 'nowrap'}}>
+          boleh ke?
+        </Txt>
+        <Deco style={{display: 'flex'}}>
+          <Heart size={42} color={C.lavender} />
+        </Deco>
+      </div>
+    </TopZone>
   );
 };
 
-export const FrontOverlays: React.FC = () => {
-  const f = useCurrentFrame();
+/* 3.55 – 8.0  combo no.1: yellow OTMS + air kosong -> boleh je! */
+const START_MIX = 3.55;
+const MixCombo: React.FC = () => {
+  const t = (s: number) => at(s, START_MIX);
   return (
-    <>
-      {f < sec(3.47) && <HookSticker />}
-      {f >= sec(4.0) && f < sec(8.07) && <MixInfographic />}
-      {f >= sec(10.0) && f < sec(13.45) && <IngredientTrio />}
-      {f >= sec(13.8) && f < sec(15.95) && <MyFave />}
-      {f >= sec(16.35) && f < sec(20.75) && <IngredientTypes />}
-      {f >= sec(20.95) && <AvoidAcid />}
-    </>
+    <TopZone>
+      <Label text="combo no.1" delay={2} size={68} />
+      <div style={{height: 8}} />
+      <CentredRow widths={[383, 76, 316]} times={[t(4.04), t(5.55), t(5.64)]} gap={8} height={104}>
+        <Pill text="yellow OTMS" bg={C.butter} delay={t(4.04)} size={54} tilt={-2} />
+        <Operator kind="good" delay={t(5.55)} />
+        <Pill text="air kosong" bg={C.sky} delay={t(5.64)} size={54} tilt={2} />
+      </CentredRow>
+      <div style={{height: 14}} />
+      <Sticker text="boleh je!" color={C.mint} delay={t(7.28)} size={52} icon={<Check size={50} />} tilt={-2.5} />
+    </TopZone>
   );
 };
+
+/* 8.2 – 10.0  "selain air" — pixel title BEHIND the speaker's head (see BehindText) */
+
+/* 10.0 – 13.45  combo no.2: aloe vera gel / greek yogurt / madu */
+const START_ALT = 10.0;
+const AltCombo: React.FC = () => {
+  const t = (s: number) => at(s, START_ALT);
+  return (
+    <TopZone>
+      <Label text="boleh juga" delay={0} size={68} />
+      <div style={{height: 6}} />
+      <Pill text="aloe vera gel" bg={C.mint} delay={t(10.06)} size={52} tilt={-2} icon={<Aloe size={46} />} />
+      <div style={{height: 10}} />
+      <CentredRow widths={[430, 254]} times={[t(11.16), t(12.48)]} gap={14} height={96}>
+        <Pill text="greek yogurt" bg={C.sky} delay={t(11.16)} size={50} tilt={2} icon={<Cup size={46} />} />
+        <Pill text="madu" bg={C.butterDeep} delay={t(12.48)} size={50} tilt={-2} icon={<HoneyPot size={46} />} />
+      </CentredRow>
+    </TopZone>
+  );
+};
+
+/* 13.6 – 15.95  my fave: toner essence */
+const START_FAVE = 13.6;
+const Fave: React.FC = () => {
+  const t = (s: number) => at(s, START_FAVE);
+  return (
+    <TopZone>
+      <Label text="my fave" delay={t(13.88)} size={74} />
+      <div style={{height: 10}} />
+      <Pill text="toner essence" bg={C.pink} delay={t(14.78)} size={66} tilt={-2} icon={<Bottle size={58} />} />
+    </TopZone>
+  );
+};
+
+/* 16.2 – 20.75  produk yang ada: hydrating / brightening / soothing */
+const START_TYPES = 16.2;
+const Types: React.FC = () => {
+  const t = (s: number) => at(s, START_TYPES);
+  return (
+    <TopZone>
+      <Label text="produk yang ada" delay={t(16.4)} size={62} />
+      <div style={{height: 10}} />
+      <CentredRow widths={[355, 398]} times={[t(18.08), t(18.84)]} gap={14} height={96}>
+        <Sticker text="hydrating" color={C.sky} delay={t(18.08)} size={50} icon={<Droplet size={36} />} tilt={-2} />
+        <Sticker text="brightening" color={C.butter} delay={t(18.84)} size={50} icon={<Sparkle size={42} color="#fff" />} tilt={2} />
+      </CentredRow>
+      <div style={{height: 6}} />
+      <Sticker text="soothing" color={C.mint} delay={t(19.6)} size={50} icon={<Heart size={38} color={C.okGreen} />} tilt={-2} />
+    </TopZone>
+  );
+};
+
+/* 20.85 – end  elak acid: a ✕ badge pops above the behind-head "elak acid!" title */
+const START_ACID = 20.85;
+const Acid: React.FC = () => {
+  const p = usePop(at(21.72, START_ACID), {damping: 11, stiffness: 170, mass: 0.7});
+  const wob = Math.sin(useCurrentFrame() / 6) * 4;
+  return (
+    <TopZone>
+      <Deco style={{display: 'flex', transform: `scale(${p}) rotate(${(1 - p) * -120 + wob}deg)`}}>
+        <Cross size={84} />
+      </Deco>
+    </TopZone>
+  );
+};
+
+/* ---------- floating hearts for happy moments (approved edit) ---------- */
+const FloatingHearts: React.FC = () => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const items = [
+    {x: 120, d: 0, s: 38, c: C.rose},
+    {x: 900, d: 8, s: 30, c: C.lavender},
+    {x: 200, d: 16, s: 26, c: C.pink},
+    {x: 820, d: 22, s: 36, c: C.rose},
+  ];
+  return (
+    <Deco style={{position: 'absolute', inset: 0}}>
+      {items.map((it, i) => {
+        const lf = f - it.d;
+        if (lf < 0) return null;
+        const y = interpolate(lf, [0, durationInFrames], [1150, 720]);
+        const o = interpolate(lf, [0, 10, durationInFrames - 30, durationInFrames - 10], [0, 0.9, 0.9, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+        return (
+          <div key={i} style={{position: 'absolute', left: it.x + Math.sin(lf / 14 + i) * 16, top: y, opacity: o}}>
+            <Heart size={it.s} color={it.c} />
+          </div>
+        );
+      })}
+    </Deco>
+  );
+};
+
+/* ---------- sparkle sweep over the jump cuts (approved edit) ---------- */
+const SparkleSweep: React.FC = () => {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  const p = f / durationInFrames;
+  const glow = interpolate(f, [0, durationInFrames / 2, durationInFrames], [0, 0.2, 0], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
+  const stars = Array.from({length: 8}).map((_, i) => ({y: 300 + ((i * 197) % 1000), s: 24 + ((i * 13) % 24), lag: (i % 4) * 0.07}));
+  return (
+    <Deco style={{position: 'absolute', inset: 0}}>
+      <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, rgba(255,248,225,1) 0%, rgba(255,230,240,0.6) 45%, rgba(255,255,255,0) 75%)', opacity: glow}} />
+      {stars.map((st, i) => {
+        const pp = Easing.inOut(Easing.sin)(Math.min(1, Math.max(0, (p - st.lag) / 0.72)));
+        const x = interpolate(pp, [0, 1], [-80, 1160]);
+        return (
+          <div key={i} style={{position: 'absolute', left: x, top: st.y - pp * 100, opacity: Math.sin(pp * Math.PI)}}>
+            <Sparkle size={st.s} delay={i * 7} color={i % 3 === 0 ? C.butter : C.cream} />
+          </div>
+        );
+      })}
+    </Deco>
+  );
+};
+
+/* ======================================================================
+ * Behind-the-head pixel titles (drawn between the footage and the speaker cut-out)
+ * Shot 3 only: her head top sits at y≈480-500, so the bottom of each word tucks behind the hijab.
+ * ====================================================================== */
+const BehindTitle: React.FC<{text: string; shadow: string; top: number}> = ({text, shadow, top}) => {
+  const ex = useExit(8);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', top, left: CX - 450, width: 900, display: 'flex', justifyContent: 'center', opacity: ex, transform: `scale(${0.94 + 0.06 * ex})`}}>
+        <PixelLine text={text} delay={1} size={150} shadow={shadow} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const S: React.FC<{from: number; to: number; children: React.ReactNode}> = ({from, to, children}) => (
+  <Sequence from={sec(from)} durationInFrames={sec(to) - sec(from)} layout="none">
+    {children}
+  </Sequence>
+);
+
+export const BehindText: React.FC = () => (
+  <>
+    <S from={8.22} to={10.0}>
+      <BehindTitle text="selain air" shadow={C.rose} top={340} />
+    </S>
+    <S from={20.98} to={23.4}>
+      <BehindTitle text="elak acid!" shadow={C.softRed} top={312} />
+    </S>
+  </>
+);
+
+/* ======================================================================
+ * Front timeline
+ * ====================================================================== */
+export const SWEEP_CUTS = [3.4667, 8.0667];
+
+export const FrontOverlays: React.FC = () => (
+  <>
+    <S from={START_HOOK} to={3.42}>
+      <Hook />
+    </S>
+    <S from={START_MIX} to={8.0}>
+      <MixCombo />
+    </S>
+    <S from={7.28} to={9.4}>
+      <FloatingHearts />
+    </S>
+    <S from={START_ALT} to={13.45}>
+      <AltCombo />
+    </S>
+    <S from={START_FAVE} to={15.95}>
+      <Fave />
+    </S>
+    <S from={13.9} to={16.0}>
+      <FloatingHearts />
+    </S>
+    <S from={START_TYPES} to={20.75}>
+      <Types />
+    </S>
+    <S from={START_ACID} to={23.4}>
+      <Acid />
+    </S>
+    {SWEEP_CUTS.map((s) => (
+      <S key={s} from={s - 0.4} to={s + 0.45}>
+        <SparkleSweep />
+      </S>
+    ))}
+  </>
+);
+

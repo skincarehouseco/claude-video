@@ -1,17 +1,15 @@
 import React from 'react';
 import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {C, captionFont} from '../theme';
 import captions from './captions.json';
-import {C, CX, display, hand, RAIL_W, sec, Txt} from './theme';
+import {CX, RAIL_W, sec, Txt} from './theme';
 
 type Word = {text: string; start: number; end: number};
 type Chunk = {start: number; end: number; words: Word[]};
 const CHUNKS = captions as Chunk[];
 
-// Subtitle slot: centred on X=540, max 600px wide (rail band), centred at y=1495 -> never below y≈1575.
-const CENTER_Y = 1495;
-
-/** Chunks shown as a bold statement box instead of a regular subtitle */
-const STATEMENT: Record<string, true> = {'boleh ke?': true};
+// Approved subtitle style (src/Captions.tsx), centred on X=540, max 600 px wide (beside TikTok's right rail).
+const CENTER_Y = 1440;
 
 export const Captions: React.FC = () => {
   const frame = useCurrentFrame();
@@ -22,35 +20,6 @@ export const Captions: React.FC = () => {
   const local = frame - sec(chunk.start - 0.05);
   const enter = spring({frame: local, fps, config: {damping: 14, stiffness: 180, mass: 0.6}});
   const exit = interpolate(sec(chunk.end) - frame, [0, 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
-  const key = chunk.words.map((w) => w.text).join(' ').toLowerCase();
-
-  if (STATEMENT[key]) {
-    // "BOLEH KE?" — editorial box (Anton). width ≈ 427 + padding < 600
-    const p = spring({frame: local, fps, config: {damping: 10, stiffness: 230, mass: 0.55}});
-    const wig = Math.sin(local / 3) * 6 * Math.max(0, 1 - local / 18);
-    return (
-      <div style={{position: 'absolute', left: CX - RAIL_W / 2, width: RAIL_W, top: CENTER_Y - 85, height: 170, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-        <Txt
-          style={{
-            fontFamily: display,
-            fontSize: 112,
-            lineHeight: 1,
-            color: C.white,
-            background: C.ink,
-            padding: '14px 40px 18px',
-            borderRadius: 22,
-            boxShadow: '0 12px 30px rgba(42,35,38,0.35)',
-            transform: `scale(${0.55 + 0.45 * p}) rotate(${-2 + wig * 0.3}deg)`,
-            opacity: Math.min(exit, p * 1.6),
-            whiteSpace: 'nowrap',
-          }}
-        >
-          BOLEH KE<span style={{color: C.yellow, display: 'inline-block', transform: `rotate(${wig}deg)`}}>?</span>
-        </Txt>
-      </div>
-    );
-  }
-
   return (
     <div
       style={{
@@ -63,21 +32,20 @@ export const Captions: React.FC = () => {
         justifyContent: 'center',
         alignItems: 'center',
         opacity: Math.min(enter, exit),
-        transform: `translateY(${(1 - enter) * 16}px) scale(${0.95 + enter * 0.05})`,
+        transform: `translateY(${(1 - enter) * 18}px) scale(${0.94 + enter * 0.06})`,
       }}
     >
-      {/* same subtitle language as the approved edit: Patrick Hand, butter yellow on a frosted cocoa pill */}
       <Txt
         style={{
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          columnGap: 15,
+          columnGap: 16,
           maxWidth: RAIL_W,
           boxSizing: 'border-box',
-          padding: '4px 28px 10px',
-          borderRadius: 28,
-          background: 'rgba(72,50,56,0.55)',
+          padding: '6px 30px 12px',
+          borderRadius: 30,
+          background: 'rgba(72,50,56,0.52)',
           backdropFilter: 'blur(8px)',
           boxShadow: '0 6px 22px rgba(40,25,30,0.25), inset 0 0 0 2px rgba(255,240,166,0.18)',
         }}
@@ -90,15 +58,17 @@ export const Captions: React.FC = () => {
             <span
               key={i}
               style={{
-                fontFamily: hand,
-                fontSize: 64,
+                fontFamily: captionFont,
+                fontWeight: 400,
+                fontSize: 66,
                 lineHeight: 1.15,
                 letterSpacing: 0.5,
                 color: active ? C.cream : C.butter,
-                opacity: said ? 1 : 0.8,
+                opacity: said ? 1 : 0.82,
                 display: 'inline-block',
-                transform: `translateY(${-bump * 4}px) scale(${1 + bump * 0.05})`,
-                textShadow: '0 2px 0 rgba(91,70,54,0.85), 0 4px 14px rgba(40,25,30,0.5)',
+                transform: `translateY(${-bump * 4}px) scale(${1 + bump * 0.06})`,
+                textShadow:
+                  '0 2px 0 rgba(91,70,54,0.85), 0 -1px 0 rgba(91,70,54,0.5), 1px 0 0 rgba(91,70,54,0.5), -1px 0 0 rgba(91,70,54,0.5), 0 4px 14px rgba(40,25,30,0.55)',
               }}
             >
               {w.text}
