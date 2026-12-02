@@ -27,3 +27,29 @@ python3 scripts/make_audio.py public/audio
 python3 scripts/build_captions.py
 npm run render   # -> out/final.mp4
 ```
+
+---
+
+# Yellow OTMS edit (Dec 2026) — `YellowEdit` composition
+
+Malay Q&A: what to mix the Yellow OTMS mask with. Full 23.4 s kept, 1x speed. Sources live in `src/yellow/`, scripts in `scripts/yellow/`.
+
+- **Layout rule:** every centred element is centred on the full canvas, X = 540. Safe zone measured from the supplied TikTok reference: top 223, bottom 1581, right rail x > 852 from y 538. So centred text is ≤ 900 px wide above y 538 and ≤ 600 px wide beside the rail.
+- Shots 1–2 (0–8.07 s): speaker cut-out (u2net_human_seg) on a clean cream/blush studio background, scaled from the frame side she touches so her head stays under the title zone. Shot 3: original store footage.
+- Text behind the head: `BehindText` is drawn between the background and the speaker cut-out.
+- Subtitles keep the approved edit's style (Patrick Hand, butter on a cocoa pill). Statements use Anton.
+- **QC:** `YellowQC` renders only the essential text, white on black. `scripts/yellow/qc_safezone.py` checks every frame against the safe-zone mask and checks that each text band is centred.
+
+## Rebuild
+```bash
+ffmpeg -i source.mov -c:v libx264 -crf 15 -pix_fmt yuv420p -r 30 -an public/yellow/main.mp4
+ffmpeg -i source.mov -vn -af "highpass=f=80,afftdn=nf=-30,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=9" -ar 48000 -ac 2 public/yellow/voice.wav
+ffmpeg -i public/yellow/main.mp4 frames/f_%04d.png
+# masks: rembg u2net_human_seg, only_mask=True -> masks/f_%04d.png
+python3 scripts/yellow/make_cutouts.py frames masks public/yellow/cut src/yellow/framing.json
+python3 scripts/yellow/edge_anchor.py masks src/yellow/framing.json
+python3 scripts/make_audio.py public/audio && python3 scripts/yellow/make_sfx.py public/audio
+python3 scripts/yellow/build_captions.py
+npx remotion render src/index.ts YellowQC out/yellow_qc.mp4 --crf 12 && python3 scripts/yellow/qc_safezone.py out/yellow_qc.mp4
+npx remotion render src/index.ts YellowEdit out/yellow_otms_final.mp4 --codec h264 --crf 16 --audio-bitrate 256k
+```

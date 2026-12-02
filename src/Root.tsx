@@ -2,14 +2,15 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {WhimsyEdit} from './WhimsyEdit';
 import {DURATION_IN_FRAMES, FPS} from './theme';
+import {YellowEdit} from './yellow/YellowEdit';
+import {DURATION as YELLOW_DURATION} from './yellow/theme';
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="WhimsyEdit"
-    component={WhimsyEdit}
-    durationInFrames={DURATION_IN_FRAMES}
-    fps={FPS}
-    width={1080}
-    height={1920}
-  />
+  <>
+    <Composition id="WhimsyEdit" component={WhimsyEdit} durationInFrames={DURATION_IN_FRAMES} fps={FPS} width={1080} height={1920} />
+    {/* Yellow OTMS video (Dec 2026) */}
+    <Composition id="YellowEdit" component={YellowEdit} durationInFrames={YELLOW_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    {/* QC pass: essential text only, white on black — analysed by scripts/yellow/qc_safezone.py */}
+    <Composition id="YellowQC" component={YellowEdit} durationInFrames={YELLOW_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+  </>
 );

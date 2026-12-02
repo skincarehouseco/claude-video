@@ -1,0 +1,468 @@
+[
+ {
+  "start": 0.0,
+  "end": 1.68,
+  "words": [
+   {
+    "text": "Yellow",
+    "start": 0.0,
+    "end": 0.54
+   },
+   {
+    "text": "OTMS",
+    "start": 0.54,
+    "end": 1.1
+   },
+   {
+    "text": "nak",
+    "start": 1.14,
+    "end": 1.4
+   }
+  ]
+ },
+ {
+  "start": 1.68,
+  "end": 2.8,
+  "words": [
+   {
+    "text": "mix",
+    "start": 1.68,
+    "end": 1.94
+   },
+   {
+    "text": "dengan",
+    "start": 1.94,
+    "end": 2.1
+   },
+   {
+    "text": "air",
+    "start": 2.1,
+    "end": 2.42
+   },
+   {
+    "text": "biasa",
+    "start": 2.42,
+    "end": 2.8
+   }
+  ]
+ },
+ {
+  "start": 2.8,
+  "end": 3.48,
+  "words": [
+   {
+    "text": "boleh",
+    "start": 2.8,
+    "end": 3.08
+   },
+   {
+    "text": "ke?",
+    "start": 3.08,
+    "end": 3.38
+   }
+  ]
+ },
+ {
+  "start": 3.48,
+  "end": 4.04,
+  "words": [
+   {
+    "text": "Kalau",
+    "start": 3.48,
+    "end": 3.62
+   },
+   {
+    "text": "you",
+    "start": 3.62,
+    "end": 3.72
+   },
+   {
+    "text": "nak",
+    "start": 3.72,
+    "end": 3.84
+   },
+   {
+    "text": "mix",
+    "start": 3.84,
+    "end": 4.04
+   }
+  ]
+ },
+ {
+  "start": 4.04,
+  "end": 4.8,
+  "words": [
+   {
+    "text": "yellow",
+    "start": 4.04,
+    "end": 4.22
+   },
+   {
+    "text": "OTMS,",
+    "start": 4.22,
+    "end": 4.7
+   }
+  ]
+ },
+ {
+  "start": 4.8,
+  "end": 5.64,
+  "words": [
+   {
+    "text": "nak",
+    "start": 4.8,
+    "end": 5.26
+   },
+   {
+    "text": "mix",
+    "start": 5.26,
+    "end": 5.48
+   },
+   {
+    "text": "dengan",
+    "start": 5.48,
+    "end": 5.64
+   }
+  ]
+ },
+ {
+  "start": 5.64,
+  "end": 7.28,
+  "words": [
+   {
+    "text": "air",
+    "start": 5.64,
+    "end": 5.94
+   },
+   {
+    "text": "kosong",
+    "start": 5.94,
+    "end": 6.4
+   },
+   {
+    "text": "pun",
+    "start": 6.56,
+    "end": 7.2
+   }
+  ]
+ },
+ {
+  "start": 7.28,
+  "end": 8.26,
+  "words": [
+   {
+    "text": "boleh",
+    "start": 7.28,
+    "end": 7.46
+   },
+   {
+    "text": "je",
+    "start": 7.46,
+    "end": 7.72
+   },
+   {
+    "text": "tau.",
+    "start": 7.72,
+    "end": 7.95
+   }
+  ]
+ },
+ {
+  "start": 8.26,
+  "end": 8.84,
+  "words": [
+   {
+    "text": "Selain",
+    "start": 8.26,
+    "end": 8.56
+   },
+   {
+    "text": "air,",
+    "start": 8.56,
+    "end": 8.84
+   }
+  ]
+ },
+ {
+  "start": 8.84,
+  "end": 9.78,
+  "words": [
+   {
+    "text": "you",
+    "start": 8.84,
+    "end": 9.16
+   },
+   {
+    "text": "boleh",
+    "start": 9.16,
+    "end": 9.38
+   },
+   {
+    "text": "mix",
+    "start": 9.38,
+    "end": 9.62
+   },
+   {
+    "text": "juga",
+    "start": 9.62,
+    "end": 9.78
+   }
+  ]
+ },
+ {
+  "start": 9.78,
+  "end": 11.16,
+  "words": [
+   {
+    "text": "dengan",
+    "start": 9.78,
+    "end": 10.06
+   },
+   {
+    "text": "aloe",
+    "start": 10.06,
+    "end": 10.38
+   },
+   {
+    "text": "vera",
+    "start": 10.38,
+    "end": 10.64
+   },
+   {
+    "text": "gel,",
+    "start": 10.64,
+    "end": 10.9
+   }
+  ]
+ },
+ {
+  "start": 11.16,
+  "end": 13.52,
+  "words": [
+   {
+    "text": "greek",
+    "start": 11.16,
+    "end": 11.44
+   },
+   {
+    "text": "yogurt",
+    "start": 11.44,
+    "end": 12.0
+   },
+   {
+    "text": "dan",
+    "start": 12.0,
+    "end": 12.3
+   },
+   {
+    "text": "madu.",
+    "start": 12.48,
+    "end": 13.1
+   }
+  ]
+ },
+ {
+  "start": 13.52,
+  "end": 14.2,
+  "words": [
+   {
+    "text": "Kalau",
+    "start": 13.52,
+    "end": 13.66
+   },
+   {
+    "text": "macam",
+    "start": 13.66,
+    "end": 13.88
+   },
+   {
+    "text": "I,",
+    "start": 13.88,
+    "end": 14.08
+   },
+   {
+    "text": "I",
+    "start": 14.08,
+    "end": 14.2
+   }
+  ]
+ },
+ {
+  "start": 14.2,
+  "end": 16.2,
+  "words": [
+   {
+    "text": "suka",
+    "start": 14.2,
+    "end": 14.34
+   },
+   {
+    "text": "mix",
+    "start": 14.34,
+    "end": 14.6
+   },
+   {
+    "text": "dengan",
+    "start": 14.6,
+    "end": 14.78
+   },
+   {
+    "text": "toner",
+    "start": 14.78,
+    "end": 15.08
+   },
+   {
+    "text": "essence.",
+    "start": 15.08,
+    "end": 15.84
+   }
+  ]
+ },
+ {
+  "start": 16.2,
+  "end": 17.28,
+  "words": [
+   {
+    "text": "So",
+    "start": 16.2,
+    "end": 16.4
+   },
+   {
+    "text": "boleh",
+    "start": 16.4,
+    "end": 16.68
+   },
+   {
+    "text": "mixkan",
+    "start": 16.68,
+    "end": 17.08
+   },
+   {
+    "text": "dengan",
+    "start": 17.08,
+    "end": 17.28
+   }
+  ]
+ },
+ {
+  "start": 17.28,
+  "end": 18.08,
+  "words": [
+   {
+    "text": "produk",
+    "start": 17.28,
+    "end": 17.64
+   },
+   {
+    "text": "yang",
+    "start": 17.64,
+    "end": 17.88
+   },
+   {
+    "text": "ada",
+    "start": 17.88,
+    "end": 18.08
+   }
+  ]
+ },
+ {
+  "start": 18.08,
+  "end": 18.84,
+  "words": [
+   {
+    "text": "hydrating,",
+    "start": 18.08,
+    "end": 18.68
+   }
+  ]
+ },
+ {
+  "start": 18.84,
+  "end": 20.82,
+  "words": [
+   {
+    "text": "brightening",
+    "start": 18.84,
+    "end": 19.42
+   },
+   {
+    "text": "and",
+    "start": 19.42,
+    "end": 19.6
+   },
+   {
+    "text": "soothing",
+    "start": 19.6,
+    "end": 19.94
+   },
+   {
+    "text": "ingredient.",
+    "start": 19.94,
+    "end": 20.5
+   }
+  ]
+ },
+ {
+  "start": 20.82,
+  "end": 21.72,
+  "words": [
+   {
+    "text": "Just",
+    "start": 20.82,
+    "end": 21.02
+   },
+   {
+    "text": "elak",
+    "start": 21.02,
+    "end": 21.36
+   },
+   {
+    "text": "yang",
+    "start": 21.36,
+    "end": 21.46
+   },
+   {
+    "text": "ada",
+    "start": 21.46,
+    "end": 21.72
+   }
+  ]
+ },
+ {
+  "start": 21.72,
+  "end": 22.74,
+  "words": [
+   {
+    "text": "acid-acid",
+    "start": 21.72,
+    "end": 22.3
+   },
+   {
+    "text": "tu",
+    "start": 22.3,
+    "end": 22.36
+   },
+   {
+    "text": "semua",
+    "start": 22.36,
+    "end": 22.58
+   },
+   {
+    "text": "je,",
+    "start": 22.58,
+    "end": 22.74
+   }
+  ]
+ },
+ {
+  "start": 22.74,
+  "end": 23.4,
+  "words": [
+   {
+    "text": "okay?",
+    "start": 22.74,
+    "end": 23.06
+   }
+  ]
+ }
+]
