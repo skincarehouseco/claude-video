@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing, Img, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, DISPLAY, emoji, SANS, TEXT_SHADOW} from './theme';
+import {C, DISPLAY, emoji, SAFE, SAFE_CX, SAFE_W, SANS, TEXT_SHADOW} from './theme';
 
 /* ---------- motion helpers (all short + eased; nothing keeps moving once settled) ---------- */
 // crisp entrance: 0 -> 1 over ~5 frames with a small overshoot-free settle
@@ -21,9 +21,9 @@ export const useOut = (end: number, len = 5) => {
 };
 
 export const Abs: React.FC<{x?: number; y: number; w?: number; center?: boolean; style?: React.CSSProperties; children: React.ReactNode}> = ({
-  x = 0,
+  x = SAFE.left, // strict safe zone: x 80..880, centred on x=480
   y,
-  w = 1080,
+  w = SAFE_W,
   center = true,
   style,
   children,
@@ -138,7 +138,7 @@ export const PhotoCard: React.FC<{src: string; x: number; y: number; w: number; 
 };
 
 /* clean infographic card (warm cream, rounded, subtle shadow) */
-export const Card: React.FC<{at: number; end: number; x?: number; y: number; w?: number; h: number; children: React.ReactNode}> = ({at, end, x = 110, y, w = 800, h, children}) => {
+export const Card: React.FC<{at: number; end: number; x?: number; y: number; w?: number; h: number; children: React.ReactNode}> = ({at, end, x = SAFE.left, y, w = SAFE_W, h, children}) => {
   const fr = useCurrentFrame();
   const p = useSpring(at, 18);
   const o = useOut(end, 6);
@@ -155,7 +155,8 @@ export const Card: React.FC<{at: number; end: number; x?: number; y: number; w?:
         background: 'rgba(255,248,240,0.96)',
         boxShadow: '0 20px 50px rgba(30,12,18,0.30), inset 0 0 0 2px rgba(255,255,255,0.7)',
         opacity: Math.min(1, p * 1.4) * o,
-        transform: `translateY(${(1 - p) * 40}px) scale(${0.96 + 0.04 * p})`,
+        // rises into place from slightly below; never travels past the safe zone / subtitle line
+        transform: `translateY(${(1 - p) * 12}px) scale(${0.95 + 0.05 * p})`,
         overflow: 'hidden',
         fontFamily: SANS,
         color: C.ink,
@@ -199,8 +200,8 @@ export const Tick: React.FC<{ok: 'yes' | 'no' | 'warn'; size?: number}> = ({ok, 
 
 /* MEME INSERT (house rule): big + centred over the talent's head/upper body (~50-70% of frame width), no border /
    frame / stickers, punchy pop-in (overshoot in 5 frames) and a 3-frame snap-out, held ~0.8-1.5 s.
-   Placed between y≈440 and y≈1180 so the subtitles (y≈1404) always stay readable.
-   `cx` = horizontal centre (default 495 = centre of the TikTok-safe zone). */
+   STRICT SAFE ZONE: w*1.06 (pop overshoot) must stay <= 800, centred on x=480, and the meme ends above the
+   subtitle line (y≈1336) so the subtitles always stay readable. */
 export const MemePop: React.FC<{src: string; at: number; end: number; w: number; h: number; y: number; cx?: number; rot?: number; pos?: string; label?: React.ReactNode}> = ({
   src,
   at,
@@ -208,7 +209,7 @@ export const MemePop: React.FC<{src: string; at: number; end: number; w: number;
   w,
   h,
   y,
-  cx = 495,
+  cx = SAFE_CX,
   rot = 0,
   pos = 'center',
   label,
@@ -221,7 +222,7 @@ export const MemePop: React.FC<{src: string; at: number; end: number; w: number;
   return (
     <div style={{position: 'absolute', left: cx - w / 2, top: y, width: w, opacity: o, transform: `scale(${sIn * sOut}) rotate(${rot}deg)`, transformOrigin: '50% 60%'}}>
       {label && (
-        <div style={{display: 'flex', justifyContent: 'center', marginBottom: 14, fontFamily: SANS, fontWeight: 900, fontSize: 52, color: C.white, textShadow: TEXT_SHADOW, whiteSpace: 'nowrap'}}>
+        <div style={{display: 'flex', justifyContent: 'center', marginBottom: 14, fontFamily: SANS, fontWeight: 900, fontSize: 46, color: C.white, textShadow: TEXT_SHADOW, whiteSpace: 'nowrap'}}>
           {label}
         </div>
       )}

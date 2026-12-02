@@ -4,6 +4,11 @@ import {cameraStyle} from './camera';
 import {Captions} from './Captions';
 import {Behind, DayNightBg, Front, SUBJECT_RANGES} from './Scenes';
 import {DURATION, sfx} from './theme';
+import {SafeZoneOverlay} from './SafeZone';
+
+/* input props: showSafeZone = draw the QC overlay (previews only);
+   qc = graphics-only on transparent bg (no footage / backgrounds / audio) for the automated bounds check */
+export type MixProps = {showSafeZone?: boolean; qc?: boolean};
 
 /* Layer stack (bottom -> top)
    1 footage (original colours, camera reframes)
@@ -18,7 +23,8 @@ const FREEZE_END = 446;
 // 0-27: hook close-up re-cropped straight from the 4K original (sharp, and excludes the baked fake-LIVE UI)
 const HOOK_END = 27;
 const HookClip: React.FC<{src: string; transparent?: boolean}> = ({src, transparent}) => (
-  <AbsoluteFill>
+  // anchored at the top: a 1.08 push lowers her head so the hook words sit inside the 220 px top margin
+  <AbsoluteFill style={{transform: 'scale(1.08)', transformOrigin: '50% 0px'}}>
     <OffthreadVideo src={staticFile(src)} muted transparent={transparent} style={{width: '100%', height: '100%'}} />
   </AbsoluteFill>
 );
@@ -54,15 +60,6 @@ const subjectFilter = (fr: number) => {
   return undefined;
 };
 
-// caption placement: normal under the chin; lower when a card occupies the lower third; hidden on full-screen moments
-const CARD_RANGES: [number, number][] = [
-  [496, 606],
-  [724, 831],
-  [912, 968],
-  [1016, 1122],
-  [1562, 1604],
-];
-const captionY = (fr: number) => (CARD_RANGES.some(([a, b]) => fr >= a && fr < b) || (fr >= 1420 && fr < 1560) ? 1436 : 1404);
 const captionHidden = (fr: number) => fr < 33 || (fr >= FREEZE_AT && fr < FREEZE_END); // hook headline already carries the words
 
 /* sound design: [frame, file, volume] — selective, synced to visual entrances / punchlines */
@@ -105,7 +102,16 @@ const SFX: [number, string, number][] = [
   [1604, 'pop', 0.45], // bye
 ];
 
-export const MixEdit: React.FC = () => {
+export const MixEdit: React.FC<MixProps> = ({showSafeZone = false, qc = false}) => {
+  if (qc) {
+    return (
+      <AbsoluteFill>
+        <Behind qc />
+        <Front qc />
+        <Captions hidden={captionHidden} />
+      </AbsoluteFill>
+    );
+  }
   const fr = useCurrentFrame();
   const subjectOn = SUBJECT_RANGES.some(([a, b]) => fr >= a && fr < b);
   const frozen = fr >= FREEZE_AT && fr < FREEZE_END;
@@ -121,7 +127,8 @@ export const MixEdit: React.FC = () => {
         </AbsoluteFill>
       )}
       <Front />
-      <Captions hidden={captionHidden} yFor={captionY} />
+      <Captions hidden={captionHidden} />
+      {showSafeZone && <SafeZoneOverlay />}
 
       {/* audio: cleaned original dialogue dominant, music barely-there, SFX selective */}
       <Audio src={staticFile('mix/voice.wav')} volume={1} />

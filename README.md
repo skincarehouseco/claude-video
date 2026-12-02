@@ -35,7 +35,7 @@ npm run render:mix                          # -> out/mix_final.mp4
 - `scripts/make_subject.py` – builds RGBA cut-outs (`public/subject/`) from BiRefNet-portrait masks
 - `public/fonts` – Patrick Hand, Pixelify Sans, Playfair Display Italic, Fredoka (SIL OFL)
 
-All text and graphics stay inside the TikTok safe zone (top 160px, bottom 430px, left 80px, right 170px clear).
+All text and graphics stay inside the **strict TikTok safe zone** (top 220 px, bottom 500 px, left 80 px, right 200 px → x 80–880, y 220–1420) on every frame, including animations. The rule is in `EDITING_RULES.md`. Check with `node scripts/mix/stills.mjs <dir> <frames> safe` (overlay previews) and `node scripts/mix/safecheck.mjs <dir>` + `python3 scripts/mix/safecheck.py <dir>` (automated per-frame bounds check).
 
 ## Rebuild
 ```bash

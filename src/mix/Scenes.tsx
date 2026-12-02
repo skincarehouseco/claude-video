@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, useCurrentFrame} from 'remotion';
 import {Abs, Card, Chip, display, Emoji, Explain, headline, MemePop, Tick, useIn, useOut, useSpring, Word} from './kit';
-import {C, DISPLAY, meme, SANS, TEXT_SHADOW} from './theme';
+import {C, DISPLAY, meme, SAFE, SAFE_W, SANS, TEXT_SHADOW} from './theme';
 
 /* All frame numbers are absolute composition frames (30 fps) taken from the word-level transcript.
    BEHIND = rendered between the footage/background and the masked talent (text sits behind her head).
@@ -16,12 +16,12 @@ const HookTitle: React.FC = () => {
   const fr = useCurrentFrame();
   if (!inRange(fr, 0, 21)) return null;
   return (
-    <Abs y={150}>
-      <div style={{display: 'flex', gap: 26}}>
-        <Word at={0} style={headline(104)}>Korang</Word>
-        <Word at={7} style={headline(104)}>tahu</Word>
+    <Abs y={232}>
+      <div style={{display: 'flex', gap: 24}}>
+        <Word at={0} style={headline(94)}>Korang</Word>
+        <Word at={7} style={headline(94)}>tahu</Word>
       </div>
-      <Word at={11} style={{...display(300), marginTop: 2}}>tak?</Word>
+      <Word at={11} style={{...display(250), marginTop: 2}}>tak?</Word>
     </Abs>
   );
 };
@@ -30,15 +30,24 @@ const HookTitle: React.FC = () => {
 const MythTitle: React.FC = () => {
   const fr = useCurrentFrame();
   const o = useOut(85, 3);
+  const rowOut = useOut(58, 2);
   if (!inRange(fr, 21, 85)) return null;
+  // she lifts her head in this shot (head top ~y370), so with the 220 px top margin the line swaps in place:
+  // SEMUA INGREDIENTS BOLEH -> MIX? (same slot, behind her head, ~75% of the word stays visible)
+  if (fr < 58) {
+    return (
+      <Abs y={236} style={{opacity: rowOut}}>
+        <div style={{display: 'flex', gap: 14}}>
+          <Word at={21} style={headline(50)}>Semua</Word>
+          <Word at={35} style={headline(50)}>ingredients</Word>
+          <Word at={46} style={headline(50)}>boleh</Word>
+        </div>
+      </Abs>
+    );
+  }
   return (
-    <Abs y={158} style={{opacity: o}}>
-      <div style={{display: 'flex', gap: 14}}>
-        <Word at={21} style={headline(56)}>Semua</Word>
-        <Word at={35} style={headline(56)}>ingredients</Word>
-        <Word at={46} style={headline(56)}>boleh</Word>
-      </div>
-      <Word at={58} style={{...display(250), marginTop: 6}}>mix?</Word>
+    <Abs y={228} style={{opacity: o}}>
+      <Word at={58} style={display(210)}>mix?</Word>
     </Abs>
   );
 };
@@ -49,13 +58,13 @@ const NeverTitle: React.FC = () => {
   const o = useOut(218, 4);
   if (!inRange(fr, 133, 218)) return null;
   return (
-    <Abs y={176} style={{opacity: o}}>
+    <Abs y={232} style={{opacity: o}}>
       <div style={{display: 'flex', gap: 16}}>
-        <Word at={133} style={headline(62)}>Some</Word>
-        <Word at={151} style={headline(62)}>ingredients</Word>
-        <Word at={163} style={headline(62)}>should</Word>
+        <Word at={133} style={headline(50)}>Some</Word>
+        <Word at={151} style={headline(50)}>ingredients</Word>
+        <Word at={163} style={headline(50)}>should</Word>
       </div>
-      <Word at={180} style={{...display(340, C.pink), marginTop: 2}}>never</Word>
+      <Word at={180} style={{...display(250, C.pink), marginTop: 2}}>never</Word>
     </Abs>
   );
 };
@@ -67,12 +76,12 @@ const Sec01: React.FC = () => {
   if (!inRange(fr, 332, 395)) return null;
   return (
     <AbsoluteFill style={{opacity: o}}>
-      <div style={{position: 'absolute', left: 78, top: 150}}>
-        <Word at={332} style={display(360)}>01</Word>
+      <div style={{position: 'absolute', left: 92, top: 236}}>
+        <Word at={332} style={display(320)}>01</Word>
       </div>
-      <div style={{position: 'absolute', left: 420, top: 196, display: 'flex', flexDirection: 'column', gap: 10}}>
-        <Word at={345} style={headline(84)}>Vitamin C</Word>
-        <Word at={376} style={headline(84, C.yellow)}>+ Retinol</Word>
+      <div style={{position: 'absolute', left: 404, top: 270, display: 'flex', flexDirection: 'column', gap: 10}}>
+        <Word at={345} style={headline(78)}>Vitamin C</Word>
+        <Word at={376} style={headline(78, C.yellow)}>+ Retinol</Word>
       </div>
     </AbsoluteFill>
   );
@@ -128,8 +137,8 @@ const DayNightWord: React.FC = () => {
   if (!inRange(fr, 489, 608)) return null;
   const isNight = fr >= 544;
   return (
-    <Abs y={168} key={isNight ? 'n' : 'd'}>
-      <Word at={isNight ? 544 : 489} style={display(320, isNight ? C.yellow : C.white)}>
+    <Abs y={232} key={isNight ? 'n' : 'd'}>
+      <Word at={isNight ? 544 : 489} style={display(280, isNight ? C.yellow : C.white)}>
         {isNight ? 'malam' : 'pagi'}
       </Word>
     </Abs>
@@ -141,7 +150,7 @@ const Sec02: React.FC = () => {
   const fr = useCurrentFrame();
   if (!inRange(fr, 639, 690)) return null;
   return (
-    <Abs y={172}>
+    <Abs y={232}>
       <Word at={639} style={{marginBottom: 12}}>
         <Chip bg={C.yellow} color={C.ink} size={34}>02</Chip>
       </Word>
@@ -152,7 +161,7 @@ const Sec02: React.FC = () => {
 };
 
 // 690-723 (1.1 s) Leo cheers on "a very good combo": big, centred over her face
-const LeoCard: React.FC = () => <MemePop src={meme('leo_cheers')} at={690} end={723} w={720} h={480} y={560} rot={-1.5} />;
+const LeoCard: React.FC = () => <MemePop src={meme('leo_cheers')} at={690} end={723} w={720} h={480} y={540} rot={-1.5} />;
 
 // 833-872  "Retinol and BHA" -> warning variant, number right
 const Sec03: React.FC = () => {
@@ -160,10 +169,10 @@ const Sec03: React.FC = () => {
   if (!inRange(fr, 833, 872)) return null;
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 640, top: 150}}>
-        <Word at={833} style={display(360, C.pink)}>03</Word>
+      <div style={{position: 'absolute', left: 566, top: 236}}>
+        <Word at={833} style={display(320, C.pink)}>03</Word>
       </div>
-      <div style={{position: 'absolute', left: 90, top: 200, display: 'flex', flexDirection: 'column', gap: 8}}>
+      <div style={{position: 'absolute', left: 96, top: 262, display: 'flex', flexDirection: 'column', gap: 8}}>
         <Word at={833} style={headline(96)}>Retinol</Word>
         <Word at={853} style={{...headline(96, C.pink), display: 'flex', alignItems: 'center', gap: 14}}>
           + BHA <Emoji name="warn" size={80} />
@@ -178,7 +187,7 @@ const Sec04: React.FC = () => {
   const fr = useCurrentFrame();
   if (!inRange(fr, 969, 1014)) return null;
   return (
-    <Abs y={170}>
+    <Abs y={232}>
       <Word at={969} style={{marginBottom: 10}}>
         <Chip bg={C.white} color={C.ink} size={34}>04</Chip>
       </Word>
@@ -203,7 +212,7 @@ const Sec05: React.FC = () => {
   const cur = [...swaps].reverse().find(([at]) => fr >= at);
   if (!cur) {
     return (
-      <Abs y={168} style={{opacity: o}}>
+      <Abs y={232} style={{opacity: o}}>
         <Word at={1130} style={{marginBottom: 12}}>
           <Chip bg={C.pink} size={34} style={{transform: 'rotate(-3deg)'}}>05 · last!</Chip>
         </Word>
@@ -216,12 +225,12 @@ const Sec05: React.FC = () => {
   }
   const big = cur[1] === 'anything';
   return (
-    <Abs y={168} style={{opacity: o}}>
+    <Abs y={232} style={{opacity: o}}>
       <div style={{...headline(96), display: 'flex', alignItems: 'center', gap: 14}}>
         HA <span style={{color: C.yellow}}>+</span>
       </div>
-      <Word at={cur[0]} key={cur[1]} style={{...(big ? display(210, C.yellow) : headline(96, C.yellow)), display: 'flex', alignItems: 'center', gap: 16, marginTop: 6}}>
-        {cur[1]} <Tick ok="yes" size={big ? 110 : 80} />
+      <Word at={cur[0]} key={cur[1]} style={{...(big ? display(180, C.yellow) : headline(96, C.yellow)), display: 'flex', alignItems: 'center', gap: 16, marginTop: 6}}>
+        {cur[1]} <Tick ok="yes" size={big ? 96 : 80} />
       </Word>
     </Abs>
   );
@@ -232,13 +241,13 @@ const ByeWord: React.FC = () => {
   const fr = useCurrentFrame();
   if (!inRange(fr, 1604, 1629)) return null;
   return (
-    <Abs y={150}>
+    <Abs y={232}>
       <Word at={1604} style={display(330, C.yellow)}>bye!</Word>
     </Abs>
   );
 };
 
-export const Behind: React.FC = () => (
+export const Behind: React.FC<{qc?: boolean}> = () => (
   <AbsoluteFill>
     <HookTitle />
     <MythTitle />
@@ -278,9 +287,10 @@ const Sticker: React.FC<{at: number; end: number; x: number; y: number; children
 };
 
 // stamp: lands big -> settles (used sparingly for punchlines)
-const Stamp: React.FC<{at: number; end: number; x: number; y: number; w: number; rot: number; children: React.ReactNode}> = ({at, end, x, y, w, rot, children}) => {
+const Stamp: React.FC<{at: number; end: number; x?: number; y: number; w?: number; rot: number; children: React.ReactNode}> = ({at, end, x = SAFE.left, y, w = SAFE_W, rot, children}) => {
   const fr = useCurrentFrame();
-  const s = interpolate(fr, [at, at + 5], [1.5, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
+  // lands from 1.12x (was 1.5x) so even the first frames stay inside the strict safe zone
+  const s = interpolate(fr, [at, at + 5], [1.12, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.4))});
   const o = useOut(end, 4) * interpolate(fr, [at, at + 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   if (fr < at || fr >= end) return null;
   return (
@@ -289,15 +299,16 @@ const Stamp: React.FC<{at: number; end: number; x: number; y: number; w: number;
 };
 
 // 425-445 freeze-frame snap-zoom overlay "HARSH"
-const HarshFreeze: React.FC = () => {
+const HarshFreeze: React.FC<{qc?: boolean}> = ({qc}) => {
   const fr = useCurrentFrame();
   if (!inRange(fr, 425, 446)) return null;
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 40%, rgba(60,0,10,0.55) 100%)'}} />
-      <Stamp at={427} end={446} x={0} y={210} w={1080} rot={-4}>
-        <div style={{...display(190, C.pink), WebkitTextStroke: '10px #FFFCF6', paintOrder: 'stroke fill', display: 'flex', alignItems: 'center', gap: 10}}>
-          harsh! <Emoji name="fire" size={150} />
+      {/* full-bleed vignette = background treatment, excluded from the bounds check */}
+      {!qc && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, rgba(0,0,0,0) 40%, rgba(60,0,10,0.55) 100%)'}} />}
+      <Stamp at={427} end={446} y={258} rot={-4}>
+        <div style={{...display(180, C.pink), WebkitTextStroke: '10px #FFFCF6', paintOrder: 'stroke fill', display: 'flex', alignItems: 'center', gap: 10}}>
+          harsh! <Emoji name="fire" size={140} />
         </div>
       </Stamp>
     </AbsoluteFill>
@@ -306,8 +317,8 @@ const HarshFreeze: React.FC = () => {
 
 // 612-639 baked face-warp gag
 const SeparatelyStamp: React.FC = () => (
-  <Stamp at={612} end={639} x={0} y={820} w={1080} rot={-6}>
-    <div style={{...display(170, C.yellow), WebkitTextStroke: '10px #2B1D21', paintOrder: 'stroke fill'}}>separately!</div>
+  <Stamp at={612} end={639} y={820} rot={-6}>
+    <div style={{...display(146, C.yellow), WebkitTextStroke: '10px #2B1D21', paintOrder: 'stroke fill'}}>separately!</div>
   </Stamp>
 );
 
@@ -318,7 +329,7 @@ const DayNightChips: React.FC = () => {
   const night = fr >= 548;
   const at = night ? 548 : 498;
   return (
-    <Sticker key={night ? 'n' : 'd'} at={at} end={night ? 606 : 545} x={night ? 150 : 150} y={1190}>
+    <Sticker key={night ? 'n' : 'd'} at={at} end={night ? 606 : 545} x={124} y={1176}>
       <div
         style={{
           display: 'flex',
@@ -326,7 +337,7 @@ const DayNightChips: React.FC = () => {
           gap: 22,
           padding: '20px 36px',
           borderRadius: 30,
-          width: 720,
+          width: 640, // + padding = 712 px: inside x 80..880 even with the spring overshoot
           background: night ? 'rgba(36,40,84,0.92)' : 'rgba(255,248,238,0.95)',
           boxShadow: '0 16px 40px rgba(20,10,30,0.3)',
           fontFamily: SANS,
@@ -348,7 +359,7 @@ const DayNightChips: React.FC = () => {
 const SpotIcon: React.FC<{fade: number; kind: 'spots' | 'scars'}> = ({fade, kind}) => {
   const dots = kind === 'spots' ? [[30, 34, 14], [58, 52, 10], [40, 66, 8]] : [[28, 40, 9], [52, 30, 7], [60, 58, 10], [36, 62, 6]];
   return (
-    <div style={{width: 96, height: 96, borderRadius: 48, background: 'radial-gradient(circle at 40% 35%,#F7D2B8,#E9B593)', position: 'relative', flexShrink: 0}}>
+    <div style={{width: 80, height: 80, borderRadius: 40, background: 'radial-gradient(circle at 40% 35%,#F7D2B8,#E9B593)', position: 'relative', flexShrink: 0}}>
       {dots.map(([x, y, r], i) => (
         <div
           key={i}
@@ -376,8 +387,8 @@ const BenefitsCard: React.FC = () => {
   const f2 = interpolate(fr, [792, 822], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
   const row = (p: number): React.CSSProperties => ({display: 'flex', alignItems: 'center', gap: 24, opacity: p, transform: `translateX(${(1 - p) * 30}px)`});
   return (
-    <Card at={724} end={831} y={1150} h={262}>
-      <div style={{padding: '22px 36px', display: 'flex', flexDirection: 'column', gap: 14}}>
+    <Card at={724} end={831} y={1072} h={244}>
+      <div style={{padding: '18px 36px', display: 'flex', flexDirection: 'column', gap: 10}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
           <Chip bg={C.yellow} color={C.ink} size={26}>Vit C + Niacinamide</Chip>
           <Tick ok="yes" size={40} />
@@ -387,7 +398,7 @@ const BenefitsCard: React.FC = () => {
           <span style={{fontWeight: 800, fontSize: 44, lineHeight: 1.05}}>Brighten <span style={{color: C.pink}}>dark spots</span></span>
         </div>
       </div>
-      <div style={{position: 'absolute', left: 36, top: 22 + 54 + 110, ...row(r2)}}>
+      <div style={{position: 'absolute', left: 36, top: 152, ...row(r2)}}>
         <SpotIcon fade={f2} kind="scars" />
         <span style={{fontWeight: 800, fontSize: 44, lineHeight: 1.05}}>Pudarkan <span style={{color: C.pink}}>parut jerawat</span></span>
       </div>
@@ -411,8 +422,8 @@ const ExfoliateCard: React.FC = () => {
   const arrows = useIn(916, 6);
   const layers = ['#F6D3BD', '#F1C2A6', '#E8AE90', '#DC9A7E'];
   return (
-    <Card at={912} end={968} y={1150} h={262}>
-      <div style={{position: 'absolute', left: 36, top: 30, width: 330, height: 200}}>
+    <Card at={912} end={968} y={1072} h={244}>
+      <div style={{position: 'absolute', left: 36, top: 22, width: 330, height: 200}}>
         {/* two "scrubbing" actives pushing on the top layer */}
         <div style={{position: 'absolute', left: 0, top: 0, display: 'flex', gap: 14, opacity: arrows, transform: `translateY(${(1 - arrows) * -14 + strip * 10}px)`}}>
           <Chip bg={C.ink} size={22}>Retinol ↓</Chip>
@@ -441,7 +452,7 @@ const ExfoliateCard: React.FC = () => {
         {/* irritated surface after stripping */}
         <div style={{position: 'absolute', left: 0, top: 100, width: 330, height: 6, borderRadius: 3, background: C.pink, opacity: strip}} />
       </div>
-      <div style={{position: 'absolute', left: 400, top: 44, width: 380, display: 'flex', flexDirection: 'column', gap: 8}}>
+      <div style={{position: 'absolute', left: 396, top: 40, width: 380, display: 'flex', flexDirection: 'column', gap: 8}}>
         <span style={{display: 'flex', alignItems: 'center', gap: 10, fontWeight: 900, fontSize: 46, color: C.pink, textTransform: 'uppercase', lineHeight: 1}}>
           <Emoji name="warn" size={52} /> Over-
         </span>
@@ -454,9 +465,9 @@ const ExfoliateCard: React.FC = () => {
 
 // 1003-1014 YES stamp
 const YesStamp: React.FC = () => (
-  <Stamp at={1003} end={1014} x={610} y={560} w={360} rot={7}>
-    <div style={{...display(170, C.yellow), WebkitTextStroke: '8px #2B1D21', paintOrder: 'stroke fill', display: 'flex', alignItems: 'center', gap: 8}}>
-      yes <Tick ok="yes" size={110} />
+  <Stamp at={1003} end={1014} x={506} y={560} w={360} rot={7}>
+    <div style={{...display(150, C.yellow), WebkitTextStroke: '8px #2B1D21', paintOrder: 'stroke fill', display: 'flex', alignItems: 'center', gap: 8}}>
+      yes <Tick ok="yes" size={96} />
     </div>
   </Stamp>
 );
@@ -471,8 +482,8 @@ const BarrierCard: React.FC = () => {
   const bricks: [number, number][] = [];
   for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) bricks.push([c * 64 + (r % 2 ? 32 : 0), 96 + r * 34]);
   return (
-    <Card at={1016} end={1122} y={1150} h={262}>
-      <div style={{position: 'absolute', left: 30, top: 16, width: 360, height: 230}}>
+    <Card at={1016} end={1122} y={1072} h={244}>
+      <div style={{position: 'absolute', left: 30, top: 12, width: 360, height: 230}}>
         <Chip bg={C.yellow} color={C.ink} size={24}>Niacinamide</Chip>
         {/* irritation zig-zags above the barrier calm down */}
         {[40, 150, 260].map((x, i) => (
@@ -499,7 +510,7 @@ const BarrierCard: React.FC = () => {
           }}
         />
       </div>
-      <div style={{position: 'absolute', left: 420, top: 52, display: 'flex', flexDirection: 'column', gap: 26}}>
+      <div style={{position: 'absolute', left: 420, top: 34, display: 'flex', flexDirection: 'column', gap: 22}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, opacity: r1, transform: `translateX(${(1 - r1) * 24}px)`}}>
           <Emoji name="relieved" size={60} />
           <span style={{fontWeight: 800, fontSize: 38, lineHeight: 1.05}}>
@@ -527,9 +538,9 @@ const PabloCutaway: React.FC = () => (
     src={meme('pablo')}
     at={1341}
     end={1376}
-    w={760}
-    h={370}
-    y={560}
+    w={720}
+    h={350}
+    y={540}
     label={
       <>
         skincare aku:&nbsp;<span style={{color: C.pink}}>"tak berhasil"</span>
@@ -556,26 +567,26 @@ const RecapCard: React.FC = () => {
     ['no', <>Vit C <span style={{color: C.inkSoft, fontWeight: 600}}>pagi</span> · Retinol <span style={{color: C.inkSoft, fontWeight: 600}}>malam</span></>],
   ];
   return (
-    <Card at={1422} end={1560} y={1032} h={390} x={100} w={820}>
-      <div style={{padding: '20px 38px'}}>
+    <Card at={1422} end={1560} y={982} h={334}>
+      <div style={{padding: '16px 36px'}}>
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8}}>
-          <span style={{fontWeight: 900, fontSize: 44, letterSpacing: -0.5, textTransform: 'uppercase'}}>
+          <span style={{fontWeight: 900, fontSize: 42, letterSpacing: -0.5, textTransform: 'uppercase'}}>
             Boleh <span style={{color: C.pink}}>campur?</span>
           </span>
           <Chip bg={C.ink} size={22}>cheat sheet</Chip>
         </div>
         {rows.map(([ok, label], i) => {
           const p = useIn(1428 + i * 5, 5);
-          const icon = i === 4 ? null : <Tick ok={ok} size={40} />;
+          const icon = i === 4 ? null : <Tick ok={ok} size={38} />;
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, height: 56, borderTop: i ? '2px solid rgba(43,29,33,0.08)' : undefined, opacity: p, transform: `translateX(${(1 - p) * 26}px)`}}>
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, height: 48, borderTop: i ? '2px solid rgba(43,29,33,0.08)' : undefined, opacity: p, transform: `translateX(${(1 - p) * 26}px)`}}>
               {icon ?? (
                 <span style={{display: 'flex', gap: 2}}>
                   <Emoji name="sun" size={30} />
                   <Emoji name="moon" size={30} />
                 </span>
               )}
-              <span style={{fontWeight: 800, fontSize: 36}}>{label}</span>
+              <span style={{fontWeight: 800, fontSize: 34}}>{label}</span>
             </div>
           );
         })}
@@ -594,7 +605,7 @@ const FollowCTA: React.FC = () => {
   const press = interpolate(fr, [1577, 1579, 1583], [1, 0.9, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const cursor = interpolate(fr, [1566, 1577], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic)});
   return (
-    <Abs y={1170} style={{opacity: Math.min(1, p * 1.5) * o, transform: `translateY(${(1 - p) * 30}px)`}}>
+    <Abs y={1112} style={{opacity: Math.min(1, p * 1.5) * o, transform: `translateY(${(1 - p) * 24}px)`}}>
       <div
         style={{
           transform: `scale(${press})`,
@@ -620,7 +631,7 @@ const FollowCTA: React.FC = () => {
         skincare tips & vouchers <Emoji name="gift" size={46} />
       </div>
       {/* tapping finger */}
-      <div style={{position: 'absolute', left: 640 + (1 - cursor) * 160, top: 60 + (1 - cursor) * 120, opacity: cursor > 0 && fr < 1590 ? 1 : 0}}>
+      <div style={{position: 'absolute', left: 500 + (1 - cursor) * 120, top: 60 + (1 - cursor) * 110, opacity: cursor > 0 && fr < 1590 ? 1 : 0}}>
         <span style={{fontSize: 0}}>
           <Emoji name="point" size={96} />
         </span>
@@ -629,12 +640,12 @@ const FollowCTA: React.FC = () => {
   );
 };
 
-export const Front: React.FC = () => {
+export const Front: React.FC<{qc?: boolean}> = ({qc}) => {
   const fr = useCurrentFrame();
   return (
     <AbsoluteFill>
       {/* 58: thinking emoji on the myth question */}
-      <Sticker at={60} end={85} x={790} y={560}>
+      <Sticker at={60} end={85} x={716} y={560}>
         <Emoji name="think" size={130} />
       </Sticker>
       {/* 88: wave on "Hello everyone" */}
@@ -642,14 +653,14 @@ export const Front: React.FC = () => {
         <Emoji name="wave" size={120} />
       </Sticker>
       {/* 180: no-no gesture emoji next to NEVER */}
-      <Sticker at={182} end={218} x={812} y={470}>
+      <Sticker at={182} end={218} x={736} y={500}>
         <Emoji name="nope" size={120} />
       </Sticker>
       {/* 281-332: baked red error -> explain the warning (reference: red cross + explanatory line) */}
       <Explain at={286} end={332} icon="cross" lines={['layer salah = good ingredients', 'pun boleh jadi masalah']} />
       {/* 398-458 harsh */}
       {!inRange(fr, 425, 446) && <Explain at={400} end={458} icon="fire" lines={['Vit C + Retinol serentak', 'boleh jadi terlalu harsh']} />}
-      <HarshFreeze />
+      <HarshFreeze qc={qc} />
       {/* 458-489 to solve */}
       <Sticker at={462} end={496} x={330} y={1200}>
         <Chip bg={C.white} color={C.ink} size={40} style={{display: 'flex', alignItems: 'center', gap: 12, boxShadow: '0 10px 30px rgba(20,10,20,0.3)'}}>
@@ -659,11 +670,11 @@ export const Front: React.FC = () => {
       <DayNightChips />
       <SeparatelyStamp />
       {/* 690-723 good combo */}
-      <Explain at={693} end={723} icon="check" lines={['Vit C + Niacinamide', '= very good combo!']} y={1180} />
+      <Explain at={693} end={723} icon="check" lines={['Vit C + Niacinamide', '= very good combo!']} y={1190} />
       <LeoCard />
       <BenefitsCard />
       <MonkeyEye />
-      <Explain at={875} end={911} icon="eyes" lines={['Retinol + BHA? kena berjaga-jaga']} y={1210} />
+      <Explain at={875} end={911} icon="eyes" lines={['Retinol + BHA?', 'kena berjaga-jaga']} y={1190} />
       <ExfoliateCard />
       <YesStamp />
       <BarrierCard />
@@ -673,7 +684,7 @@ export const Front: React.FC = () => {
       <RollSafe />
       <RecapCard />
       <FollowCTA />
-      <Sticker at={1606} end={1629} x={760} y={520} rot={12}>
+      <Sticker at={1606} end={1629} x={700} y={560} rot={12}>
         <Emoji name="wave" size={140} />
       </Sticker>
     </AbsoluteFill>

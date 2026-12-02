@@ -9,8 +9,8 @@ export type Shot = {from: number; s0: number; s1?: number; ox?: number; oy?: num
 
 export const SHOTS: Shot[] = [
   {from: 0, s0: 1.6, s1: 1.64, ox: 420, oy: 560, note: 'hook close-up (also crops out the baked LIVE overlay)'},
-  {from: 33, s0: 1.02, s1: 1.07, note: 'grey "myth" shot, slow push'},
-  {from: 85, s0: 1.0, s1: 1.06, note: 'intro + NEVER headline, slow push'},
+  {from: 33, s0: 1.1, s1: 1.14, oy: 0, note: 'grey "myth" shot, slow push (anchored at the top: lowers her head so MIX? stays readable in the safe zone)'},
+  {from: 85, s0: 1.04, s1: 1.08, oy: 0, note: 'intro + NEVER headline, slow push (top-anchored so NEVER stays readable above her head)'},
   {from: 218, s0: 1.08, s1: 1.14, note: 'source cut; drift into the baked error flash'},
   {from: 332, s0: 1.0, note: '01 headline, wide for text-behind'},
   {from: 395, s0: 1.16, s1: 1.2, oy: 700, note: 'punch-in: "boleh jadi sangat harsh"'},
@@ -22,9 +22,9 @@ export const SHOTS: Shot[] = [
   {from: 833, s0: 1.0, note: '03 headline'},
   {from: 872, s0: 1.28, oy: 640, note: 'suspicious punch-in: "kena berjaga-jaga"'},
   {from: 911, s0: 1.05, note: 'over-exfoliate diagram'},
-  {from: 969, s0: 1.0, note: '04 headline'},
+  {from: 969, s0: 1.08, oy: 0, note: '04 headline (top-anchored: + NIACINAMIDE clears her head)'},
   {from: 1014, s0: 1.06, s1: 1.1, note: 'barrier diagram, slow push'},
-  {from: 1124, s0: 1.0, note: '05 headline + kinetic swap'},
+  {from: 1124, s0: 1.1, oy: 0, note: '05 headline + kinetic swap (top-anchored: ACID / ANYTHING clear her head)'},
   {from: 1222, s0: 1.12, s1: 1.16, oy: 700, note: 'clean talking head: redness'},
   {from: 1292, s0: 1.0, s1: 1.04, note: 'ramai yang ingat...'},
   {from: 1376, s0: 1.18, oy: 680, note: 'after the Pablo cutaway: "kita je yang kena tahu"'},

@@ -38,8 +38,14 @@ export const C = {
   amber: '#F2A23A',
 };
 
-// TikTok-safe zone (keep text/graphics inside)
-export const SAFE = {top: 160, bottom: 1490, left: 70, right: 920};
+// STRICT TikTok safe zone (conservative; clears TikTok Shop basket / product anchor, description, username
+// and the right-side engagement buttons). Margins: top 220, bottom 500, left 80, right 200.
+// Every important element must stay inside, including during entrance/exit animations.
+export const SAFE = {top: 220, bottom: 1420, left: 80, right: 880};
+export const SAFE_W = SAFE.right - SAFE.left; // 800
+export const SAFE_CX = (SAFE.left + SAFE.right) / 2; // 480
+// subtitles sit here (raised): one line, auto-fitted to SAFE_W - 20
+export const CAPTION_Y = 1336;
 
 export const f = (s: number) => Math.round(s * FPS);
 export const emoji = (name: string) => staticFile(`mix/emoji/${name}.svg`);
