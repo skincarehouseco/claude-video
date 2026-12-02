@@ -4,6 +4,7 @@ import {WhimsyEdit} from './WhimsyEdit';
 import {DURATION_IN_FRAMES, FPS} from './theme';
 import {YellowEdit} from './yellow/YellowEdit';
 import {DURATION as YELLOW_DURATION} from './yellow/theme';
+import {OtmsTest, TEST_DURATION} from './otms/TestEdit';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -12,5 +13,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="YellowEdit" component={YellowEdit} durationInFrames={YELLOW_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
     {/* QC pass: essential text only, white on black — analysed by scripts/yellow/qc_safezone.py */}
     <Composition id="YellowQC" component={YellowEdit} durationInFrames={YELLOW_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+    {/* Reference-study system: 0-8 s test edit + QC */}
+    <Composition id="OtmsTest" component={OtmsTest} durationInFrames={TEST_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    <Composition id="OtmsTestQC" component={OtmsTest} durationInFrames={TEST_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
   </>
 );
