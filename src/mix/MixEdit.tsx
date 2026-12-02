@@ -80,11 +80,13 @@ const SFX: [number, string, number][] = [
   [544, 'sparkle', 0.3], // malam
   [611, 'boing', 0.5], // face-warp gag
   [639, 'pop', 0.45], // 02
-  [690, 'chaching', 0.4], // very good combo + Leo
+  [690, 'bubble', 0.5], // Leo pops in
+  [691, 'chaching', 0.45], // very good combo
   [731, 'bubble', 0.4],
   [783, 'bubble', 0.4],
   [833, 'click', 0.45], // 03
-  [872, 'suspense', 0.45], // side-eye
+  [872, 'suspense', 0.5], // monkey looks away
+  [887, 'vineboom', 0.4], // monkey side-eye cut
   [924, 'fastwhoosh', 0.3], // layer stripped
   [969, 'click', 0.45], // 04
   [1003, 'ding', 0.4], // YES
@@ -94,8 +96,10 @@ const SFX: [number, string, number][] = [
   [1196, 'click', 0.25],
   [1202, 'click', 0.25],
   [1208, 'sparkle', 0.3], // anything
-  [1341, 'crickets', 0.35], // Pablo
-  [1385, 'pop', 0.4], // roll safe
+  [1341, 'scratch', 0.45], // Pablo pops in
+  [1343, 'crickets', 0.35],
+  [1385, 'pop', 0.5], // Roll Safe pops in
+  [1388, 'ding', 0.3],
   [1422, 'shutter', 0.45], // cheat sheet
   [1577, 'click', 0.5], // tekan button follow
   [1604, 'pop', 0.45], // bye

@@ -196,3 +196,36 @@ export const Chip: React.FC<{children: React.ReactNode; bg?: string; color?: str
 export const Tick: React.FC<{ok: 'yes' | 'no' | 'warn'; size?: number}> = ({ok, size = 44}) => (
   <Emoji name={ok === 'yes' ? 'check' : ok === 'no' ? 'cross' : 'warn'} size={size} />
 );
+
+/* MEME INSERT (house rule): big + centred over the talent's head/upper body (~50-70% of frame width), no border /
+   frame / stickers, punchy pop-in (overshoot in 5 frames) and a 3-frame snap-out, held ~0.8-1.5 s.
+   Placed between y≈440 and y≈1180 so the subtitles (y≈1404) always stay readable.
+   `cx` = horizontal centre (default 495 = centre of the TikTok-safe zone). */
+export const MemePop: React.FC<{src: string; at: number; end: number; w: number; h: number; y: number; cx?: number; rot?: number; pos?: string; label?: React.ReactNode}> = ({
+  src,
+  at,
+  end,
+  w,
+  h,
+  y,
+  cx = 495,
+  rot = 0,
+  pos = 'center',
+  label,
+}) => {
+  const fr = useCurrentFrame();
+  if (fr < at || fr >= end) return null;
+  const sIn = interpolate(fr, [at, at + 3, at + 5], [0.55, 1.06, 1], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+  const sOut = interpolate(fr, [end - 3, end], [1, 0.88], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const o = interpolate(fr, [at, at + 2], [0, 1], {extrapolateRight: 'clamp'}) * interpolate(fr, [end - 3, end], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return (
+    <div style={{position: 'absolute', left: cx - w / 2, top: y, width: w, opacity: o, transform: `scale(${sIn * sOut}) rotate(${rot}deg)`, transformOrigin: '50% 60%'}}>
+      {label && (
+        <div style={{display: 'flex', justifyContent: 'center', marginBottom: 14, fontFamily: SANS, fontWeight: 900, fontSize: 52, color: C.white, textShadow: TEXT_SHADOW, whiteSpace: 'nowrap'}}>
+          {label}
+        </div>
+      )}
+      <Img src={src} style={{display: 'block', width: w, height: h, objectFit: 'cover', objectPosition: pos, borderRadius: 14, boxShadow: '0 22px 50px rgba(15,8,10,0.45)'}} />
+    </div>
+  );
+};

@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, useCurrentFrame} from 'remotion';
-import {Abs, Card, Chip, display, Emoji, Explain, headline, PhotoCard, Tick, useIn, useOut, useSpring, Word} from './kit';
+import {Abs, Card, Chip, display, Emoji, Explain, headline, MemePop, Tick, useIn, useOut, useSpring, Word} from './kit';
 import {C, DISPLAY, meme, SANS, TEXT_SHADOW} from './theme';
 
 /* All frame numbers are absolute composition frames (30 fps) taken from the word-level transcript.
@@ -151,8 +151,8 @@ const Sec02: React.FC = () => {
   );
 };
 
-// 690-723 Leo "a very good combo" pop-up behind her head (reference: red-border photo behind talent)
-const LeoCard: React.FC = () => <PhotoCard src={meme('leo_cheers')} x={250} y={150} w={580} h={386} at={690} end={723} rot={-2} />;
+// 690-723 (1.1 s) Leo cheers on "a very good combo": big, centred over her face
+const LeoCard: React.FC = () => <MemePop src={meme('leo_cheers')} at={690} end={723} w={720} h={480} y={560} rot={-1.5} />;
 
 // 833-872  "Retinol and BHA" -> warning variant, number right
 const Sec03: React.FC = () => {
@@ -246,7 +246,6 @@ export const Behind: React.FC = () => (
     <Sec01 />
     <DayNightWord />
     <Sec02 />
-    <LeoCard />
     <Sec03 />
     <Sec04 />
     <Sec05 />
@@ -400,7 +399,9 @@ const BenefitsCard: React.FC = () => {
 const MonkeyEye: React.FC = () => {
   const fr = useCurrentFrame();
   if (!inRange(fr, 872, 911)) return null;
-  return <PhotoCard key={fr < 887 ? 'a' : 'b'} src={meme(fr < 887 ? 'monkey_1' : 'monkey_2')} x={622} y={168} w={300} h={316} at={fr < 887 ? 872 : 887} end={911} rot={3} />;
+  // panel 1 (looks away) -> hard cut to panel 2 (side-eye) on "berjaga-jaga"; only the first entrance pops
+  const second = fr >= 887;
+  return <MemePop key={second ? 'b' : 'a'} src={meme(second ? 'monkey_2' : 'monkey_1')} at={second ? 885 : 872} end={911} w={600} h={658} y={470} />;
 };
 
 // 911-968 over-exfoliate diagram
@@ -520,31 +521,27 @@ const BarrierCard: React.FC = () => {
   );
 };
 
-// 1341-1376 full-screen meme cutaway (Sad Pablo) on "...sebenarnya tak berhasil"
-const PabloCutaway: React.FC = () => {
-  const fr = useCurrentFrame();
-  if (!inRange(fr, 1341, 1376)) return null;
-  const push = interpolate(fr, [1341, 1376], [1.0, 1.05], {easing: Easing.inOut(Easing.sin)});
-  return (
-    <AbsoluteFill style={{background: '#111'}}>
-      <Img src={meme('pablo')} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(28px) brightness(0.55)', transform: 'scale(1.2)'}} />
-      <Img src={meme('pablo')} style={{position: 'absolute', left: 0, top: 560, width: 1080, height: 525, objectFit: 'cover', transform: `scale(${push})`}} />
-      <Abs y={330}>
-        <div style={{...headline(64), display: 'flex', alignItems: 'center', gap: 16, textTransform: 'none'}}>
-          skincare aku: <span style={{color: C.pink}}>"tak berhasil"</span>
-        </div>
-      </Abs>
-    </AbsoluteFill>
-  );
-};
+// 1341-1376 (1.17 s) Sad Pablo, big + centred over her face, on "...sebenarnya tak berhasil"
+const PabloCutaway: React.FC = () => (
+  <MemePop
+    src={meme('pablo')}
+    at={1341}
+    end={1376}
+    w={760}
+    h={370}
+    y={560}
+    label={
+      <>
+        skincare aku:&nbsp;<span style={{color: C.pink}}>"tak berhasil"</span>
+      </>
+    }
+  />
+);
 
-// 1385-1425 Roll Safe ("kita je yang kena tahu")
+// 1385-1420 (1.17 s) Roll Safe, big + centred, ("kita je yang kena tahu")
 const RollSafe: React.FC = () => (
   <>
-    <PhotoCard src={meme('roll_safe')} x={540} y={176} w={390} h={220} at={1385} end={1425} rot={-2} pos="25% 30%" />
-    <Sticker at={1389} end={1425} x={480} y={150}>
-      <Emoji name="bulb" size={84} />
-    </Sticker>
+    <MemePop src={meme('roll_safe')} at={1385} end={1420} w={740} h={416} y={600} rot={1.5} pos="30% 35%" />
   </>
 );
 
@@ -663,9 +660,7 @@ export const Front: React.FC = () => {
       <SeparatelyStamp />
       {/* 690-723 good combo */}
       <Explain at={693} end={723} icon="check" lines={['Vit C + Niacinamide', '= very good combo!']} y={1180} />
-      <Sticker at={696} end={723} x={180} y={430} rot={-12}>
-        <Emoji name="sparkles" size={100} />
-      </Sticker>
+      <LeoCard />
       <BenefitsCard />
       <MonkeyEye />
       <Explain at={875} end={911} icon="eyes" lines={['Retinol + BHA? kena berjaga-jaga']} y={1210} />

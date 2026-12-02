@@ -2,7 +2,7 @@
 
 ## `MixEdit` — "Boleh mix?" skincare-ingredients video (latest)
 9:16 1080×1920 30 fps edit of the 54 s Malay/English talking-head on which skincare ingredients can or can't be mixed.
-See **`EDIT_TIMELINE.md`** for the frame-accurate edit decision list (every frame 0–1628).
+House rules for all edits (meme placement etc.): **`EDITING_RULES.md`**. See **`EDIT_TIMELINE.md`** for the frame-accurate edit decision list (every frame 0–1628).
 
 - `src/mix/MixEdit.tsx` – layer stack (footage → pagi/malam background → type *behind* talent → masked talent → front graphics → captions), freeze-frame, audio mix + SFX cue list
 - `src/mix/camera.ts` – shot list: hard reframes on sentence boundaries / source cuts, one slow eased drift per shot (no rapid zooms)

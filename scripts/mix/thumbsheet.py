@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 V, OUT = sys.argv[1], sys.argv[2]
 BEATS = [(15, "Hook: TAK?"), (70, "Myth: MIX?"), (100, "Intro"), (200, "NEVER"), (300, "Error + explainer"), (385, "01 Vit C + Retinol"),
          (435, "Freeze: HARSH!"), (470, "To solve"), (520, "PAGI bg swap"), (575, "MALAM bg swap"), (625, "SEPARATELY!"), (680, "02"),
-         (705, "Leo cheers"), (800, "Benefits card"), (860, "03 Retinol + BHA"), (885, "Monkey side-eye"), (945, "Over-exfoliate"),
+         (705, "Leo cheers"), (800, "Benefits card"), (860, "03 Retinol + BHA"), (895, "Monkey side-eye"), (945, "Over-exfoliate"),
          (1008, "04 YES"), (1100, "Barrier diagram"), (1170, "05 HA"), (1215, "HA + ANYTHING"), (1250, "Redness"), (1360, "Sad Pablo"),
          (1400, "Roll Safe"), (1500, "Cheat sheet"), (1585, "Follow CTA"), (1615, "Bye!")]
 cols, w, h = 6, 270, 480
