@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import captions from './captions.json';
 import {EMOJI, FONT} from '../otms/fonts';
 import {Deco, QCContext, Txt, useQC} from '../yellow/theme';
@@ -7,7 +7,7 @@ import {Deco, QCContext, Txt, useQC} from '../yellow/theme';
 /*
  * Kayman BluMarine Hydrating Ampoule — "tiny bumps" testimonial, on the Skincarehouse benchmark system
  * (references Main 01 / Main 02 / @skinwithdr.kim / Ref 04; benchmark Yello OTMS v5):
- *  0-frame entrance on the word onset, hard-cut exit; Rubik 800 capitals, one coloured word (BluMarine blue);
+ *  entrance starts on the word onset (short 4-8 frame motions, varied per element), hard-cut exit; Rubik 800 capitals, one coloured word (BluMarine blue);
  *  one-word captions; real photos in 6 px frames; one emoji per beat; behind-the-head type on three key lines;
  *  official product facts from kaymanbeauty.com; voice + soft pops, no music.
  *  All text centred on X = 540 inside the TikTok safe zone (top 223, bottom 1581, rail x>852 from y 538).
@@ -22,12 +22,53 @@ const fr = (s: number) => Math.round(s * 30);
 const on = (t: number, a: number, b: number) => t >= a - 1 / 60 && t < b - 1 / 60;
 const after = (t: number, a: number) => t >= a - 1 / 60;
 
+/* ============ motion vocabulary: every entrance starts on its word, lasts 4-8 frames, then holds still ============ */
+type Kind = 'pop' | 'rise' | 'slideL' | 'slideR' | 'stamp' | 'drop' | 'emerge' | 'none';
+const firstFrame = (a: number) => Math.ceil(a * 30 - 0.5);
+const OUT = Easing.out(Easing.cubic);
+const BACK = Easing.out(Easing.back(1.6));
+const enter = (frame: number, a: number, kind: Kind): React.CSSProperties => {
+  const k = frame - firstFrame(a);
+  const p = (d: number, e = OUT) => interpolate(k, [0, d], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+  const fade = interpolate(k, [0, 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  switch (kind) {
+    case 'pop': // scale up with a small settle (max 1.03 so nothing grows into the rail)
+      return {transform: `scale(${Math.min(1.03, interpolate(p(7, Easing.out(Easing.back(1.2))), [0, 1], [0.55, 1]))})`, opacity: fade};
+    case 'rise':
+      return {transform: `translateY(${(1 - p(6)) * 44}px)`, opacity: fade};
+    case 'slideL':
+      return {transform: `translateX(${(1 - p(6)) * -70}px)`, opacity: fade};
+    case 'slideR':
+      return {transform: `translateX(${(1 - p(6)) * 70}px)`, opacity: fade};
+    case 'stamp': // lands from slightly larger
+      return {transform: `scale(${1.35 - 0.35 * p(5)})`, opacity: fade};
+    case 'drop':
+      return {transform: `translateY(${(1 - p(8, BACK)) * -70}px)`, opacity: fade};
+    case 'emerge': // rises up from behind her head (the matte sits on top)
+      return {transform: `translateY(${(1 - p(8)) * 90}px)`};
+    default:
+      return {};
+  }
+};
+const Mo: React.FC<{a: number; kind: Kind; origin?: string; children: React.ReactNode; style?: React.CSSProperties}> = ({a, kind, origin = '50% 50%', children, style}) => {
+  const frame = useCurrentFrame();
+  return <div style={{...style, ...enter(frame, a, kind), transformOrigin: origin}}>{children}</div>;
+};
+
 /* ============ timeline (Whisper large-v3 word onsets; footage already has her own jump cuts) ============ */
-const PUNCH: [number, number][] = [
-  [16.32, 18.83], // "But one product that truly helps"
-  [22.9, 23.5], // "dah kecut"
-  [34.0, 35.0], // "takkan pernah skip"
-  [42.14, 43.84], // "please try this hydrating ampoule"
+// camera moves, varied: hard punch (emphasis), smooth push (build-up), slow drift (calm talk), punch to the product
+type Move = {a: number; b: number; kind: 'punch' | 'push' | 'drift'; to?: number; origin?: string};
+const MOVES: Move[] = [
+  {a: 2.88, b: 4.3, kind: 'drift', to: 1.05}, // "Dulu saya ada banyak tiny bumps"
+  {a: 7.5, b: 10.16, kind: 'drift', to: 1.06}, // "still few pieces around my face"
+  {a: 13.42, b: 16.32, kind: 'push', to: 1.1}, // "acid, AHA, BHA, semua"
+  {a: 16.32, b: 18.83, kind: 'punch', to: 1.15}, // "But one product that truly helps"
+  {a: 20.46, b: 22.9, kind: 'drift', to: 1.05}, // facts on screen
+  {a: 22.9, b: 23.5, kind: 'punch', to: 1.18}, // "dah kecut"
+  {a: 31.5, b: 33.9, kind: 'push', to: 1.08}, // "pagi, petang, siang, malam"
+  {a: 34.0, b: 35.0, kind: 'punch', to: 1.15}, // "takkan pernah skip"
+  {a: 38.82, b: 42.14, kind: 'drift', to: 1.06}, // "Kalau korang macam I..."
+  {a: 42.14, b: 43.84, kind: 'punch', to: 1.15, origin: '50% 52%'}, // "please try this" — towards the bottles in her hands
 ];
 // behind-the-head typography (speaker matte on top)
 const MATTE: [number, number][] = [
@@ -120,10 +161,21 @@ const Col: React.FC<{top: number; width: number; children: React.ReactNode}> = (
 );
 
 /* ============ camera: original footage, hard punch-ins; matte rides the same transform ============ */
-const zoom = (t: number) => (PUNCH.some(([a, b]) => on(t, a, b)) ? 1.15 : 1);
+const camera = (frame: number): {z: number; origin: string} => {
+  const t = frame / 30;
+  const m = MOVES.find((x) => on(t, x.a, x.b));
+  if (!m) return {z: 1, origin: '50% 34%'};
+  const to = m.to ?? 1.15;
+  const k = frame - firstFrame(m.a);
+  const len = Math.max(1, firstFrame(m.b) - firstFrame(m.a));
+  let z = to;
+  if (m.kind === 'push') z = interpolate(k, [0, len], [1, to], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)});
+  if (m.kind === 'drift') z = interpolate(k, [0, len], [1, to], {extrapolateRight: 'clamp'});
+  return {z, origin: m.origin ?? '50% 34%'};
+};
 const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {
-  const t = useCurrentFrame() / 30;
-  return <AbsoluteFill style={{transform: `scale(${zoom(t)})`, transformOrigin: '50% 34%'}}>{children}</AbsoluteFill>;
+  const {z, origin} = camera(useCurrentFrame());
+  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: origin}}>{children}</AbsoluteFill>;
 };
 const Footage: React.FC = () => {
   if (useQC()) return <AbsoluteFill style={{background: '#000'}} />;
@@ -150,27 +202,31 @@ const BehindLayer: React.FC = () => {
     <>
       {on(t, ...MATTE[0]) && (
         <Col top={236} width={960}>
-          {!after(t, 1.26) && <Txt style={heavy(96)}>Struggle with</Txt>}
-          {after(t, 1.26) && <Txt style={heavy(128, BLUE)}>Tiny</Txt>}
+          {!after(t, 1.26) && <Mo a={0} kind="none"><Txt style={heavy(96)}>Struggle with</Txt></Mo>}
+          {after(t, 1.26) && <Mo a={1.26} kind="emerge"><Txt style={heavy(128, BLUE)}>Tiny</Txt></Mo>}
           {after(t, 1.44) && (
-            <div style={{position: 'relative'}}>
+            <Mo a={1.44} kind="emerge" style={{position: 'relative'}}>
               <Txt style={heavy(128, BLUE)}>Bumps?</Txt>
-              {after(t, 1.88) && <Deco style={{position: 'absolute', left: '100%', top: 8, marginLeft: 12, fontFamily: EMOJI, fontSize: 110, lineHeight: 1}}>👀</Deco>}
-            </div>
+              {after(t, 1.88) && (
+                <Mo a={1.88} kind="pop" style={{position: 'absolute', left: '100%', top: 8, marginLeft: 12}}>
+                  <Deco style={{fontFamily: EMOJI, fontSize: 110, lineHeight: 1}}>👀</Deco>
+                </Mo>
+              )}
+            </Mo>
           )}
         </Col>
       )}
       {on(t, ...MATTE[1]) && (
         <Col top={236} width={960}>
-          {!after(t, 11.34) && <Txt style={heavy(96)}>Dah try</Txt>}
-          {after(t, 11.34) && <Txt style={heavy(92)}>literally</Txt>}
-          {after(t, 11.72) && <Txt style={{...heavy(112, BLUE), marginTop: 4}}>everything</Txt>}
+          {!after(t, 11.34) && <Mo a={10.46} kind="rise"><Txt style={heavy(96)}>Dah try</Txt></Mo>}
+          {after(t, 11.34) && <Mo a={11.34} kind="stamp"><Txt style={heavy(92)}>literally</Txt></Mo>}
+          {after(t, 11.72) && <Mo a={11.72} kind="emerge" style={{marginTop: 4}}><Txt style={heavy(112, BLUE)}>everything</Txt></Mo>}
         </Col>
       )}
       {on(t, ...MATTE[2]) && (
         <Col top={236} width={960}>
-          {after(t, 36.8) && <Txt style={heavy(150, BLUE)}>Day</Txt>}
-          {after(t, 37.06) && <Txt style={heavy(150)}>to day</Txt>}
+          {after(t, 36.8) && <Mo a={36.8} kind="slideL"><Txt style={heavy(150, BLUE)}>Day</Txt></Mo>}
+          {after(t, 37.06) && <Mo a={37.06} kind="slideR"><Txt style={heavy(150)}>to day</Txt></Mo>}
         </Col>
       )}
     </>
@@ -184,37 +240,48 @@ const TopZone: React.FC = () => {
   return (
     <>
       {p && (
-        <Deco style={{position: 'absolute', top: 236, left: CX - 300, width: 600, height: 338}}>
+        <Mo a={p.a} kind={p.red ? 'drop' : 'slideL'} style={{position: 'absolute', top: 236, left: CX - 300, width: 600, height: 338}}>
+        <Deco style={{width: 600, height: 338, position: 'relative'}}>
           <div style={{width: '100%', height: '100%', border: `6px solid ${p.red ? RED : '#fff'}`, boxShadow: '0 6px 18px rgba(0,0,0,0.35)', overflow: 'hidden', background: '#fff', boxSizing: 'border-box'}}>
             <Img src={staticFile(`serum/assets/${p.src}`)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.pos}} />
           </div>
-          {p.emoji && <div style={{position: 'absolute', right: -40, bottom: -70, fontFamily: EMOJI, fontSize: 150, lineHeight: 1}}>{p.emoji}</div>}
+          {p.emoji && after(t, p.a + 0.2) && (
+            <Mo a={p.a + 0.2} kind="pop" style={{position: 'absolute', right: -40, bottom: -70}}>
+              <div style={{fontFamily: EMOJI, fontSize: 150, lineHeight: 1}}>{p.emoji}</div>
+            </Mo>
+          )}
         </Deco>
+        </Mo>
       )}
-      {NAME.some(([a, b]) => on(t, a, b)) && (
-        <Col top={236} width={960}>
-          <Txt style={heavy(124, BLUE)}>BluMarine</Txt>
-          <Txt style={{...sub, fontSize: 60, marginTop: 4}}>Hydrating Ampoule</Txt>
+      {NAME.filter(([a, b]) => on(t, a, b)).map(([a]) => (
+        <Col key={a} top={236} width={960}>
+          <Mo a={a} kind="pop"><Txt style={heavy(124, BLUE)}>BluMarine</Txt></Mo>
+          <Mo a={a + 0.17} kind="rise" style={{marginTop: 4, visibility: after(t, a + 0.17) ? 'visible' : 'hidden'}}>
+            <Txt style={{...sub, fontSize: 60}}>Hydrating Ampoule</Txt>
+          </Mo>
         </Col>
-      )}
+      ))}
       {on(t, ...FACTS_AT) && (
         <Col top={236} width={960}>
-          {FACTS.map((f) => (
-            <Txt key={f} style={{...sub, fontSize: 46, fontWeight: 800}}>
-              {f}
-            </Txt>
-          ))}
+          {FACTS.map((f, i) => {
+            const a = FACTS_AT[0] + i * 0.2;
+            return (
+              <Mo key={f} a={a} kind={i % 2 ? 'slideR' : 'slideL'} style={{visibility: after(t, a) ? 'visible' : 'hidden'}}>
+                <Txt style={{...sub, fontSize: 46, fontWeight: 800}}>{f}</Txt>
+              </Mo>
+            );
+          })}
         </Col>
       )}
       {on(t, ...BUBBLE) && (
-        <div style={{position: 'absolute', top: 236, left: CX - 290, width: 580, display: 'flex', justifyContent: 'center'}}>
+        <Mo a={BUBBLE[0]} kind="pop" origin="50% 100%" style={{position: 'absolute', top: 236, left: CX - 290, width: 580, display: 'flex', justifyContent: 'center'}}>
           <Txt style={{position: 'relative', background: '#fff', color: '#1d1d1f', borderRadius: 40, padding: '20px 34px', boxShadow: '0 8px 22px rgba(0,0,0,0.3)', fontFamily: `${FONT}, ${EMOJI}`, fontWeight: 800, fontSize: 48, lineHeight: 1.15, textAlign: 'center', whiteSpace: 'nowrap'}}>
             Eh, muka you dah
             <br />
             tak bumpy ye? 😳
             <div style={{position: 'absolute', left: '50%', bottom: -20, marginLeft: -20, width: 0, height: 0, borderLeft: '20px solid transparent', borderRight: '20px solid transparent', borderTop: '22px solid #fff'}} />
           </Txt>
-        </div>
+        </Mo>
       )}
     </>
   );
@@ -223,19 +290,23 @@ const TopZone: React.FC = () => {
 /* ============ chest info blocks (lines reveal part by part on their words) ============ */
 const Chest: React.FC = () => {
   const t = useCurrentFrame() / 30;
-  const b = BLOCKS.find((x) => on(t, x.a, x.b));
-  if (!b) return null;
+  const idx = BLOCKS.findIndex((x) => on(t, x.a, x.b));
+  if (idx < 0) return null;
+  const b = BLOCKS[idx];
+  const kinds: Kind[] = ['stamp', 'rise', 'pop'];
   const n = b.lines?.length ?? 0;
   const top = 1360 - 72 - n * 66; // block grows upward from a fixed bottom so captions keep their gap
   return (
     <Col top={Math.min(1196, top)} width={600}>
-      <Txt style={{...heavy(56), WebkitTextStroke: `10px ${RED}`, textShadow: '0 3px 8px rgba(0,0,0,0.35)'}}>{b.title}</Txt>
+      <Mo a={b.a} kind={kinds[idx % 3]}>
+        <Txt style={{...heavy(56), WebkitTextStroke: `10px ${RED}`, textShadow: '0 3px 8px rgba(0,0,0,0.35)'}}>{b.title}</Txt>
+      </Mo>
       {b.lines?.map((parts, i) => (
         <div key={i} style={{display: 'flex', gap: 12, marginTop: i === 0 ? 10 : 0}}>
           {parts.map((p) => (
-            <div key={p.text} style={{visibility: after(t, p.at) ? 'visible' : 'hidden'}}>
+            <Mo key={p.text} a={p.at} kind="rise" style={{visibility: after(t, p.at) ? 'visible' : 'hidden'}}>
               <Txt style={parts.length > 2 ? {...sub, fontSize: 50} : sub}>{p.text}</Txt>
-            </div>
+            </Mo>
           ))}
         </div>
       ))}
@@ -247,12 +318,15 @@ const Chest: React.FC = () => {
 type W = {text: string; start: number; end: number};
 const WORDS: W[] = (captions as {words: W[]}[]).flatMap((c) => c.words);
 const Caption: React.FC = () => {
-  const t = useCurrentFrame() / 30;
+  const frame = useCurrentFrame();
+  const t = frame / 30;
   const i = WORDS.findIndex((w, k) => t >= w.start - 1 / 30 && t < Math.min(WORDS[k + 1]?.start ?? 99, w.end + 0.35) - 1 / 30);
   if (i < 0) return null;
   return (
     <div style={{position: 'absolute', top: 1490, left: CX - 300, width: 600, display: 'flex', justifyContent: 'center'}}>
-      <Txt style={{...heavy(50), letterSpacing: '0.04em', WebkitTextStroke: '6px #1a1a1a', textShadow: '0 3px 8px rgba(0,0,0,0.4)', lineHeight: 1.2}}>{WORDS[i].text}</Txt>
+      <div style={{transform: `scale(${interpolate(frame - firstFrame(WORDS[i].start - 1 / 60), [0, 3], [0.88, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: OUT})})`}}>
+        <Txt style={{...heavy(50), letterSpacing: '0.04em', WebkitTextStroke: '6px #1a1a1a', textShadow: '0 3px 8px rgba(0,0,0,0.4)', lineHeight: 1.2}}>{WORDS[i].text}</Txt>
+      </div>
     </div>
   );
 };
