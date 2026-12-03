@@ -161,10 +161,20 @@ const Col: React.FC<{top: number; width: number; children: React.ReactNode}> = (
 );
 
 /* ============ camera: original footage, hard punch-ins; matte rides the same transform ============ */
+// phrase starts: between MOVES the framing alternates wide / medium (two-camera feel) and drifts slowly in or out
+const BEATS = [0, 2.88, 4.3, 5.13, 7.5, 10.16, 12.64, 13.42, 16.32, 18.86, 20.46, 22.9, 23.5, 25.7, 27.7, 29.4, 31.5, 33.9, 34.0, 35.0, 36.6, 37.72, 38.82, 40.36, 42.14, 43.84];
 const camera = (frame: number): {z: number; origin: string} => {
   const t = frame / 30;
   const m = MOVES.find((x) => on(t, x.a, x.b));
-  if (!m) return {z: 1, origin: '50% 34%'};
+  if (!m) {
+    const i = Math.max(0, BEATS.findIndex((b, k) => on(t, b, BEATS[k + 1] ?? 99)));
+    const a = BEATS[i];
+    const b = BEATS[i + 1] ?? 43.84;
+    const base = i % 2 ? 1.07 : 1.0;
+    const k = interpolate(frame, [firstFrame(a), firstFrame(b)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+    const z = (i % 4) < 2 ? base + 0.03 * k : base + 0.03 * (1 - k); // alternate drift in / drift out
+    return {z, origin: i % 3 === 2 ? '46% 36%' : i % 3 === 1 ? '54% 36%' : '50% 34%'};
+  }
   const to = m.to ?? 1.15;
   const k = frame - firstFrame(m.a);
   const len = Math.max(1, firstFrame(m.b) - firstFrame(m.a));
@@ -187,11 +197,82 @@ const Footage: React.FC = () => {
 };
 const Matte: React.FC = () => {
   const frame = useCurrentFrame();
-  if (useQC() || !MATTE.some(([a, b]) => on(frame / 30, a, b))) return null;
+  const t = frame / 30;
+  if (useQC() || !(MATTE.some(([a, b]) => on(t, a, b)) || SCENES.some((x) => on(t, x.a, x.b)))) return null;
   return (
     <Cam>
       <Img src={staticFile(`serum/cut/c_${String(frame).padStart(4, '0')}.webp`)} style={{width: 1080, height: 1920}} />
     </Cam>
+  );
+};
+
+/* ============ background scenes behind her (person + bottles cut out on top) ============ */
+type Scene = {a: number; b: number; kind: 'bubbles' | 'sea' | 'pagi' | 'petang' | 'siang' | 'malam'};
+const SCENES: Scene[] = [
+  {a: 5.36, b: 7.5, kind: 'bubbles'}, // "clear a bit sebab I double cleanse"
+  {a: 18.86, b: 22.9, kind: 'sea'}, // BluMarine reveal + deep-sea-water facts
+  {a: 32.04, b: 32.52, kind: 'pagi'},
+  {a: 32.52, b: 32.92, kind: 'petang'},
+  {a: 32.92, b: 33.18, kind: 'siang'},
+  {a: 33.18, b: 33.9, kind: 'malam'},
+  {a: 42.14, b: 43.84, kind: 'sea'}, // CTA
+];
+const rnd = (i: number) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const Rising: React.FC<{n: number; f: number; emoji?: string; min: number; max: number; speed: number; alpha?: number}> = ({n, f, emoji, min, max, speed, alpha = 1}) => (
+  <>
+    {Array.from({length: n}).map((_, i) => {
+      const size = min + rnd(i) * (max - min);
+      const x = rnd(i + 50) * 1080 + Math.sin((f + i * 20) / 22) * 18;
+      const y = ((rnd(i + 99) * 2200 - f * speed * (0.6 + rnd(i + 7))) % 2200 + 2200) % 2200 - 150;
+      return emoji ? (
+        <div key={i} style={{position: 'absolute', left: x - size / 2, top: y, fontFamily: EMOJI, fontSize: size, lineHeight: 1, opacity: alpha}}>{emoji}</div>
+      ) : (
+        <div key={i} style={{position: 'absolute', left: x - size / 2, top: y, width: size, height: size, borderRadius: '50%', border: '3px solid rgba(255,255,255,0.55)', background: 'radial-gradient(circle at 30% 30%, rgba(255,255,255,0.55), rgba(255,255,255,0.05) 60%)', opacity: alpha}} />
+      );
+    })}
+  </>
+);
+const SKY: Record<string, {bg: string; emoji: string; x: number; y: number; size: number}> = {
+  pagi: {bg: 'linear-gradient(180deg, #FFE7B8 0%, #FFC3A0 55%, #F7A5A5 100%)', emoji: '🌅', x: 170, y: 760, size: 260},
+  petang: {bg: 'linear-gradient(180deg, #FFB566 0%, #F2785C 60%, #B4547A 100%)', emoji: '🌇', x: 900, y: 760, size: 260},
+  siang: {bg: 'linear-gradient(180deg, #5DB8F5 0%, #A9DBFF 55%, #E8F6FF 100%)', emoji: '☀️', x: 880, y: 300, size: 240},
+  malam: {bg: 'linear-gradient(180deg, #0E1A3D 0%, #22356B 60%, #3C4F8E 100%)', emoji: '🌙', x: 180, y: 300, size: 230},
+};
+const Background: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const sc = SCENES.find((x) => on(t, x.a, x.b));
+  if (useQC() || !sc) return null;
+  const f = frame - firstFrame(sc.a);
+  const kb = 1.04 + 0.04 * (f / 120); // slow push on the scene itself
+  if (sc.kind === 'sea')
+    return (
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, #8FD3FF 0%, #2B86C9 38%, #0E4C86 72%, #072B52 100%)', overflow: 'hidden'}}>
+        <AbsoluteFill style={{transform: `scale(${kb})`}}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} style={{position: 'absolute', left: 120 + i * 210, top: -200, width: 90 + i * 14, height: 2000, background: 'linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0))', transform: `rotate(${-14 + i * 6 + Math.sin((f + i * 30) / 40) * 3}deg)`, transformOrigin: '50% 0%', filter: 'blur(14px)'}} />
+          ))}
+          <Rising n={26} f={f} min={14} max={60} speed={5} />
+        </AbsoluteFill>
+      </AbsoluteFill>
+    );
+  if (sc.kind === 'bubbles')
+    return (
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, #F4FBFF 0%, #D6EEFF 60%, #B9E0FA 100%)', overflow: 'hidden'}}>
+        <Rising n={18} f={f} emoji="🫧" min={70} max={190} speed={4} />
+      </AbsoluteFill>
+    );
+  const k = SKY[sc.kind];
+  return (
+    <AbsoluteFill style={{background: k.bg, overflow: 'hidden'}}>
+      {sc.kind === 'malam' && Array.from({length: 22}).map((_, i) => (
+        <div key={i} style={{position: 'absolute', left: rnd(i) * 1080, top: rnd(i + 20) * 1100, fontFamily: EMOJI, fontSize: 26 + rnd(i + 40) * 30, opacity: 0.5 + 0.5 * Math.abs(Math.sin((f + i * 9) / 6))}}>✨</div>
+      ))}
+      <div style={{position: 'absolute', left: k.x - k.size / 2, top: k.y - k.size / 2 - f * 1.2, fontFamily: EMOJI, fontSize: k.size, lineHeight: 1}}>{k.emoji}</div>
+    </AbsoluteFill>
   );
 };
 
@@ -347,6 +428,7 @@ export const BluMarineEdit: React.FC<{qc?: boolean}> = ({qc = false}) => (
   <QCContext.Provider value={qc}>
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <Footage />
+      <Background />
       <BehindLayer />
       <Matte />
       <TopZone />
