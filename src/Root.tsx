@@ -6,6 +6,7 @@ import {YellowEdit} from './yellow/YellowEdit';
 import {DURATION as YELLOW_DURATION} from './yellow/theme';
 import {OtmsTest, TEST_DURATION} from './otms/TestEdit';
 import {OtmsEdit, OTMS_DURATION} from './otms/OtmsEdit';
+import {BluMarineEdit, BLUMARINE_DURATION} from './serum/BluMarineEdit';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -20,5 +21,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Full Yellow OTMS edit (benchmark system) + QC */}
     <Composition id="OtmsEdit" component={OtmsEdit} durationInFrames={OTMS_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
     <Composition id="OtmsEditQC" component={OtmsEdit} durationInFrames={OTMS_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+    {/* Kayman BluMarine tiny-bumps video + QC */}
+    <Composition id="BluMarineEdit" component={BluMarineEdit} durationInFrames={BLUMARINE_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    <Composition id="BluMarineQC" component={BluMarineEdit} durationInFrames={BLUMARINE_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
   </>
 );
