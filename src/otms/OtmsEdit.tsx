@@ -171,19 +171,26 @@ const TopZone: React.FC = () => {
 };
 
 /* ============ "toner" + "essence": Yello Blumé Bright Toner Mist and Cynara Supple Plumping Essence, cut-outs flanking her head ============ */
-const BOTTLES: {at: number; src: string; cx: number; h: number}[] = [
-  {at: 14.78, src: 'blume_toner_cut.png', cx: 280, h: 480},
-  {at: 15.08, src: 'cynara_essence_cut.png', cx: 790, h: 480},
+const BOTTLES: {at: number; src: string; cx: number; h: number; label: string}[] = [
+  {at: 14.78, src: 'blume_toner_cut.png', cx: 300, h: 430, label: 'Brightening'},
+  {at: 15.08, src: 'cynara_essence_cut.png', cx: 780, h: 430, label: 'Soothing'},
 ];
+const LABEL_RIGHT_LIMIT = 846; // TikTok right rail starts at x 852 below y 538
 const Bottles: React.FC = () => {
   const t = useCurrentFrame() / 30;
   if (!on(t, 14.78, 16.2)) return null;
   return (
     <>
       {BOTTLES.filter((b) => t >= b.at - 1 / 60).map((b) => (
-        <Deco key={b.src} style={{position: 'absolute', top: 236, left: b.cx - 100, width: 200, height: b.h, display: 'flex', justifyContent: 'center', filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.4))'}}>
-          <Img src={staticFile(`yellow/assets/${b.src}`)} style={{height: b.h, width: 'auto'}} />
-        </Deco>
+        <React.Fragment key={b.src}>
+          <Deco style={{position: 'absolute', top: 236, left: b.cx - 100, width: 200, height: b.h, display: 'flex', justifyContent: 'center', filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.4))'}}>
+            <Img src={staticFile(`yellow/assets/${b.src}`)} style={{height: b.h, width: 'auto'}} />
+          </Deco>
+          {/* label under each bottle; centred on the bottle, nudged left only if it would touch the rail */}
+          <div style={{position: 'absolute', top: 236 + b.h + 12, left: Math.min(b.cx, LABEL_RIGHT_LIMIT - 110) - 150, width: 300, display: 'flex', justifyContent: 'center'}}>
+            <Txt style={{...heavy(40), letterSpacing: '0.02em'}}>{b.label}</Txt>
+          </div>
+        </React.Fragment>
       ))}
     </>
   );
