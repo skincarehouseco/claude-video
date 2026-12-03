@@ -5,7 +5,7 @@ import {EMOJI, FONT} from './fonts';
 import {Deco, QCContext, Txt, useQC} from '../yellow/theme';
 
 /*
- * Yellow OTMS — full edit on the Skincarehouse reference system (Main 01 / Main 02):
+ * Yello OTMS — full edit on the Skincarehouse reference system (Main 01 / Main 02):
  *  every graphic enters on its word's onset frame (0-frame entrance) and leaves on a hard cut;
  *  Rubik 800 capitals, one coloured word; one-word captions; real photos in 6 px frames;
  *  one emoji per beat; contextual background only on the key word; voice + soft pops, no music.
@@ -37,7 +37,6 @@ const PHOTOS: Photo[] = [
   {a: 10.06, b: 11.16, src: 'aloe.jpg', pos: '50% 50%'},
   {a: 11.16, b: 12.48, src: 'yogurt.jpg', pos: '50% 40%'},
   {a: 12.48, b: 13.52, src: 'honey.jpg', pos: '50% 45%'},
-  {a: 14.78, b: 16.2, src: 'cynara_otms_crop.jpg', pos: '50% 50%'},
   {a: 21.02, b: 23.4, src: 'serum_crop.jpg', pos: '50% 50%', red: true, emoji: '🙅‍♀️'},
 ];
 type Line = {at: number; text: string};
@@ -146,7 +145,7 @@ const TopZone: React.FC = () => {
     <>
       {on(t, 0, 2.8) && (
         <Col top={236} width={900}>
-          <Txt style={heavy(104, YELLOW)}>Yellow OTMS</Txt>
+          <Txt style={heavy(104, YELLOW)}>Yello OTMS</Txt>
           {t >= 2.1 - 1 / 60 && <Txt style={heavy(104)}>+ air biasa?</Txt>}
         </Col>
       )}
@@ -171,7 +170,26 @@ const TopZone: React.FC = () => {
   );
 };
 
-/* ============ product cut-out on "yellow OTMS" (shot 2) ============ */
+/* ============ "toner" + "essence": Yello Blumé Bright Toner Mist and Cynara Supple Plumping Essence, cut-outs flanking her head ============ */
+const BOTTLES: {at: number; src: string; cx: number; h: number}[] = [
+  {at: 14.78, src: 'blume_toner_cut.png', cx: 280, h: 480},
+  {at: 15.08, src: 'cynara_essence_cut.png', cx: 790, h: 480},
+];
+const Bottles: React.FC = () => {
+  const t = useCurrentFrame() / 30;
+  if (!on(t, 14.78, 16.2)) return null;
+  return (
+    <>
+      {BOTTLES.filter((b) => t >= b.at - 1 / 60).map((b) => (
+        <Deco key={b.src} style={{position: 'absolute', top: 236, left: b.cx - 100, width: 200, height: b.h, display: 'flex', justifyContent: 'center', filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.4))'}}>
+          <Img src={staticFile(`yellow/assets/${b.src}`)} style={{height: b.h, width: 'auto'}} />
+        </Deco>
+      ))}
+    </>
+  );
+};
+
+/* ============ product cut-out on "Yello OTMS" (shot 2) ============ */
 const Product: React.FC = () => {
   const t = useCurrentFrame() / 30;
   if (!on(t, 4.04, 5.64)) return null;
@@ -240,6 +258,7 @@ export const OtmsEdit: React.FC<{qc?: boolean}> = ({qc = false}) => (
       <Matte />
       <TopZone />
       <Product />
+      <Bottles />
       <Chest />
       <Caption />
       {!qc && <Sound />}
