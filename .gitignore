@@ -14,3 +14,4 @@ raw/
 public/serum/main.mp4
 public/serum/voice.wav
 public/serum/cut/
+__pycache__/
