@@ -87,9 +87,7 @@ const PHOTOS: Photo[] = [
 // meme cards: white caption bar over a reaction photo (CC0)
 type Meme = {a: number; b: number; src: string; text: string[]};
 const MEMES: Meme[] = [
-  {a: 7.5, b: 10.16, src: 'meme_sideeye.jpg', text: ['Me: dah double cleanse', 'The last few bumps:']},
   {a: 15.14, b: 16.32, src: 'meme_facepalm.jpg', text: ['Me lepas try SEMUA 🥲']},
-  {a: 24.28, b: 25.7, src: 'meme_stare.jpg', text: ['Kawan I tengok', 'muka I closely:']},
   {a: 28.08, b: 29.8, src: 'meme_smug.jpg', text: ['Me bila kawan', 'perasan 😌💅']},
 ];
 // intro: magnifier on a real close-up of tiny bumps
