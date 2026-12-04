@@ -1,0 +1,798 @@
+[
+ {
+  "id": "clip01",
+  "windows": [
+   "wR"
+  ],
+  "blur": [
+   [
+    0,
+    236,
+    720,
+    250
+   ]
+  ],
+  "keep": [
+   [
+    "wR",
+    "Kalau nak betulkan skin barrier pakai apa",
+    "pakai apa"
+   ],
+   [
+    "wR",
+    "Kalau nak betulkan skin barrier stop",
+    "Itu je",
+    4037
+   ],
+   [
+    "wR",
+    "Contoh awak nak beli toner kan",
+    "toner kan"
+   ],
+   [
+    "wR",
+    "This one dia boleh bantu untuk skin barrier",
+    "hydrating and soothing"
+   ],
+   [
+    "wR",
+    "Lepas tu kalau you nak serum",
+    "focus barrier"
+   ],
+   [
+    "wR",
+    "Lepas tu, you kalau nak cari moisturizer",
+    "macam tu"
+   ],
+   [
+    "wR",
+    "Nak repair barrier, kunci dia situ",
+    "Adapalene lah"
+   ],
+   [
+    "wR",
+    "Tapi nak repair barrier",
+    "ambil masa"
+   ]
+  ],
+  "fix": {
+   "asid,": "acid,",
+   "ubah": "ubat",
+   "-ubah": "-ubat",
+   "jerawat,@4042.8": "jerawat.",
+   "azelaid": "azelaic",
+   "lah@4084.1": "lah,",
+   "lah@4085.8": "lah.",
+   "situ@4082.0": "situ.",
+   "kan.@4050.7": "kan?",
+   "repair@4094.9": "repair.",
+   "time@4096.7": "time.",
+   "masa@4098.8": "masa.",
+   "barrier,@4081.1": "barrier,",
+   "-siap@4093.7": "-siap,"
+  },
+  "drop": [
+   "terima",
+   "kasih"
+  ],
+  "crop": [
+   24,
+   236,
+   504,
+   896
+  ]
+ },
+ {
+  "id": "clip02",
+  "windows": [
+   "wJb"
+  ],
+  "blur": [
+   [
+    0,
+    250,
+    720,
+    270
+   ]
+  ],
+  "keep": [
+   [
+    "wJb",
+    "Kalau you skip sunscreen",
+    "merugikan"
+   ],
+   [
+    "wJb",
+    "Sebab apa",
+    "ibaratkan tangga"
+   ],
+   [
+    "wJb",
+    "Ni parut you paling gelap",
+    "makin cerah"
+   ],
+   [
+    "wJb",
+    "You pakai serum brightening, dia naik",
+    "Faham tak"
+   ],
+   [
+    "wJb",
+    "So, dia ibarat",
+    "bezel"
+   ],
+   [
+    "wJb",
+    "Untuk orang ada jeragat",
+    "recommend tinted sunscreen"
+   ],
+   [
+    "wJb",
+    "Try tinted sunscreen",
+    "Lagi bagus"
+   ]
+  ],
+  "fix": {
+   "bezel.": "beza.",
+   "bagus@1835.1": "bagus!",
+   "sunscreen@1833.8": "sunscreen,",
+   "biasa@1832.2": "biasa."
+  }
+ },
+ {
+  "id": "clip03",
+  "windows": [
+   "wG"
+  ],
+  "keep": [
+   [
+    "wG",
+    "You nak invest kan",
+    "letak duit lebih"
+   ],
+   [
+    "wG",
+    "Toner, essence, serum",
+    "cheap pun tak apa"
+   ],
+   [
+    "wG",
+    "Kalau siapa yang nak beli Mahal",
+    "sesuai dengan kulit"
+   ],
+   [
+    "wG",
+    "Itu reality in skincare",
+    "Dekat serum lah"
+   ]
+  ],
+  "blur": [
+   [
+    0,
+    250,
+    720,
+    270
+   ]
+  ],
+  "fix": {
+   "Gautier": "Galtier",
+   "realitynya": "realitinya",
+   "lebih@1459.9": "lebih?",
+   "serum@1461.4": "serum.",
+   "treatment@1462.2": "treatment.",
+   "apa@1466.3": "apa.",
+   "bersih@1453.1": "bersih.",
+   "kulit@1455.3": "kulit.",
+   "lah@1468.4": "lah.",
+   "kan@1474.8": "kan?",
+   "lah@1479.7": "lah!",
+   "ni,@1475.9": "ni,"
+  }
+ },
+ {
+  "id": "clip04",
+  "windows": [
+   "wS"
+  ],
+  "blur": [
+   [
+    0,
+    236,
+    720,
+    250
+   ]
+  ],
+  "keep": [
+   [
+    "wS",
+    "Untuk jerawat besar",
+    "surut ke"
+   ],
+   [
+    "wS",
+    "Jerawat besar tu bernanah",
+    "bernanah tak"
+   ],
+   [
+    "wS",
+    "Kalau dah sampai bernanah",
+    "jumpa doktor"
+   ],
+   [
+    "wS",
+    "Jumpa doktor Itu cara",
+    "nanah tu"
+   ],
+   [
+    "wS",
+    "It's okay Doktor",
+    "yang murah"
+   ],
+   [
+    "wS",
+    "Kalau you kata Tak ada",
+    "soothing toner"
+   ],
+   [
+    "wS",
+    "okay kalau dah sampai putih",
+    "parut belubang"
+   ],
+   [
+    "wS",
+    "Tu yang you tengok",
+    "ada lubang tu kan"
+   ]
+  ],
+  "fix": {
+   "doktor@4220.2": "doktor.",
+   "tu@4225.0": "tu.",
+   "okay@4236.8": "okay,",
+   "mahal@4239.1": "mahal.",
+   "murah@4240.1": "murah.",
+   "toner@4253.5": "toner.",
+   "tu@4261.9": "tu,",
+   "jangan@4262.8": "jangan!",
+   "belubang": "berlubang.",
+   "kan@4280.9": "kan?",
+   "bengkak@4251.2": "bengkak",
+   "Just": "just",
+   "tu@4252.2": "tu,",
+   "gosok@4265.1": "gosok,",
+   "Pecah@4265.5": "pecah,",
+   "jadi@4266.7": "jadi",
+   "-lekuk@4278.2": "-lekuk,",
+   "berlekuk@4274.7": "berlekuk."
+  },
+  "crop": [
+   24,
+   236,
+   504,
+   896
+  ]
+ },
+ {
+  "id": "clip05",
+  "windows": [
+   "wB"
+  ],
+  "blur": [
+   [
+    0,
+    250,
+    720,
+    270
+   ]
+  ],
+  "keep": [
+   [
+    "wB",
+    "Apa produk yang boleh pudarkan",
+    "parut gelap"
+   ],
+   [
+    "wB",
+    "Boleh tak I tau",
+    "parut lama"
+   ],
+   [
+    "wB",
+    "Kalau you ada masalah parut baru",
+    "Zarzu Bloom"
+   ],
+   [
+    "wB",
+    "This one dia gentle",
+    "skin friendly"
+   ],
+   [
+    "wB",
+    "Okey tapi kalau you kata",
+    "favorite eye"
+   ],
+   [
+    "wB",
+    "Serum parut yang paling laju",
+    "Snow Merit Serum",
+    493
+   ],
+   [
+    "wB",
+    "Lagi -lagi kalau you",
+    "-pusing -pusing"
+   ]
+  ],
+  "fix": {
+   "gelap,": "gelap?",
+   "Zarzu": "Zarzou",
+   "eye.": "I.",
+   "Yellow@498.6": "Yello",
+   "Snow@499.3": "Snowmeric",
+   "Merit@499.5": "",
+   "Serum@499.7": "serum.",
+   "laju@495.0": "laju,",
+   "efek@496.3": "efek",
+   "far@497.9": "far,",
+   "prone@501.1": "prone.",
+   "jerawat@502.0": "jerawat,",
+   "Parut@502.3": "parut,",
+   "hilang@504.5": "hilang,",
+   "hilang@505.3": "hilang,",
+   "balik@506.0": "balik.",
+   "circle@506.8": "circle,",
+   "-pusing@507.7": "-pusing.",
+   "Bloom.@449.7": "Bloom."
+  },
+  "blur_from": [
+   [
+    481,
+    [
+     [
+      0,
+      270,
+      210,
+      230
+     ],
+     [
+      0,
+      530,
+      210,
+      250
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "clip06",
+  "windows": [
+   "wI"
+  ],
+  "blur": [
+   [
+    0,
+    250,
+    720,
+    270
+   ]
+  ],
+  "keep": [
+   [
+    "wI",
+    "Berapa hari nampak",
+    "untuk Yello"
+   ],
+   [
+    "wI",
+    "Kalau parut Yello",
+    "dia pudar"
+   ],
+   [
+    "wI",
+    "Tapi so far",
+    "lambat je"
+   ]
+  ],
+  "fix": {
+   "kesat": "kesan",
+   "H2": "HQ",
+   "lah@1627.0": "lah.",
+   "langsung@1630.0": "langsung.",
+   "boleh@1631.2": "boleh.",
+   "reason": "result.",
+   "result@1638.7": "result,",
+   "repeat@1641.2": "repeat",
+   "result@1642.7": "result?",
+   "botol@1645.8": "botol.",
+   "je@1648.7": "je!",
+   "tu@1626.3": "tu,",
+   "Yello@1599.4": "Yello,"
+  }
+ },
+ {
+  "id": "clip07",
+  "windows": [
+   "wY"
+  ],
+  "blur": [
+   [
+    0,
+    236,
+    720,
+    250
+   ]
+  ],
+  "keep": [
+   [
+    "wY",
+    "Kita dapat feedback daripada customer",
+    "Jerawat saya kecut"
+   ],
+   [
+    "wY",
+    "bila saya pakai hari -hari",
+    "Macam mana"
+   ],
+   [
+    "wY",
+    "Lepas tu kita orang tanya",
+    "skin barrier",
+    5143
+   ],
+   [
+    "wY",
+    "Kalau you gosok",
+    "ganggu skin barrier"
+   ],
+   [
+    "wY",
+    "You basahkan mask ni",
+    "Tarik macam tu je"
+   ],
+   [
+    "wY",
+    "Kita tak mahu skin barrier",
+    "you rosak"
+   ],
+   [
+    "wY",
+    "pakai OTMS untuk kecutkan",
+    "masalah baru"
+   ],
+   [
+    "wY",
+    "Lepas tu dia datang balik",
+    "jerawat dia",
+    5163
+   ]
+  ],
+  "fix": {
+   "rimuh": "remove",
+   "terik": "terbit",
+   "customer@5127.7": "customer.",
+   "tanya@5128.3": "tanya,",
+   "kecut@5131.8": "kecut...",
+   "banyak@5137.6": "banyak.",
+   "mana@5146.1": "mana?",
+   "barrier@5153.4": "barrier.",
+   "muka@5102.4": "muka.",
+   "barrier@5104.8": "barrier.",
+   "ni@5090.0": "ni,",
+   "balik@5093.0": "balik,",
+   "bawah@5095.1": "bawah.",
+   "je@5097.8": "je.",
+   "rosak@5110.7": "rosak.",
+   "jerawat@5115.2": "jerawat,",
+   "baru@5117.8": "baru.",
+   "dah@5165.9": "dah.",
+   "baru@5167.6": "baru.",
+   "better@5169.8": "better,",
+   "dia@5171.1": "dia."
+  },
+  "crop": [
+   24,
+   236,
+   504,
+   896
+  ]
+ },
+ {
+  "id": "clip08",
+  "windows": [
+   "wK"
+  ],
+  "blur": [
+   [
+    0,
+    320,
+    720,
+    244
+   ]
+  ],
+  "keep": [
+   [
+    "wK",
+    "Okey, cara untuk pakai Yello",
+    "dua scoop"
+   ],
+   [
+    "wK",
+    "You ambil dua scoop",
+    "bowl and spatula",
+    2256
+   ],
+   [
+    "wK",
+    "Satu scoop",
+    "macam ni",
+    2272
+   ],
+   [
+    "wK",
+    "you boleh mixkan dengan toner yang you suka",
+    "You boleh mix",
+    2285
+   ],
+   [
+    "wK",
+    "Letak Kuantiti dia",
+    "emas tu"
+   ],
+   [
+    "wK",
+    "Okay lepas tu you mix",
+    "you mix",
+    2342.5
+   ],
+   [
+    "wK",
+    "Kalau perlu tambah",
+    "You tambah"
+   ],
+   [
+    "wK",
+    "Jangan banyak sangat air",
+    "meleleh -leleh tu"
+   ],
+   [
+    "wK",
+    "Macam mana nak tahu",
+    "terlampau cair"
+   ],
+   [
+    "wK",
+    "macam ni baru betul",
+    "konsistensi OTMS",
+    2430
+   ]
+  ],
+  "fix": {
+   "emas": "mask",
+   "Kuantiti": "kuantiti",
+   "scoop.@2255.3": "scoop.",
+   "spatula.@2259.4": "spatula.",
+   "scoop@2273.0": "scoop.",
+   "scoop@2275.0": "scoop.",
+   "ni@2275.9": "ni.",
+   "suka@2287.8": "suka.",
+   "ke@2289.7": "ke,",
+   "Essence": "essence",
+   "ke@2290.6": "ke,",
+   "gel@2291.7": "gel",
+   "ke@2292.1": "ke,",
+   "mix@2292.7": "mix.",
+   "tu@2340.7": "tu.",
+   "mix@2343.9": "mix.",
+   "tambah@2358.1": "tambah.",
+   "air@2361.3": "air.",
+   "cair@2363.2": "cair,",
+   "tu@2365.3": "tu.",
+   "ke@2389.4": "ke?",
+   "eh@2390.0": "eh.",
+   "lambat@2391.9": "lambat.",
+   "ni@2394.2": "ni.",
+   "jatuh@2396.6": "jatuh,",
+   "cair@2398.6": "cair.",
+   "betul@2431.4": "betul!",
+   "OTMS@2435.3": "OTMS.",
+   "Kalau@2357.2": "Kalau",
+   "angkat@2390.5": "angkat,",
+   "tak@2391.4": "tak?"
+  },
+  "crop": [
+   20,
+   252,
+   512,
+   910
+  ]
+ },
+ {
+  "id": "clip09",
+  "windows": [
+   "wN"
+  ],
+  "blur": [
+   [
+    0,
+    236,
+    720,
+    250
+   ]
+  ],
+  "keep": [
+   [
+    "wN",
+    "Macam mana nak hilangkan",
+    "stain kuning"
+   ],
+   [
+    "wN",
+    "Untuk hilangkan stain kuning",
+    "banyak cara"
+   ],
+   [
+    "wN",
+    "Satu, lepas you dah basuh",
+    "pakai cleanser"
+   ],
+   [
+    "wN",
+    "Cuma saya, saya tak suka",
+    "pakai cleanser"
+   ],
+   [
+    "wN",
+    "So, cara yang",
+    "cara yang"
+   ],
+   [
+    "wN",
+    "kedua pakai micellar",
+    "micellar water"
+   ],
+   [
+    "wN",
+    "Ni pun sama",
+    "suka juga"
+   ],
+   [
+    "wN",
+    "Cara yang ketiga",
+    "sheet mask"
+   ],
+   [
+    "wN",
+    "You pakai lepas dah pakai OTMS",
+    "atas muka"
+   ],
+   [
+    "wN",
+    "Nanti bila you cabut",
+    "warna kuning"
+   ],
+   [
+    "wN",
+    "Dia akan tarik warna",
+    "sheet mask",
+    3599
+   ],
+   [
+    "wN",
+    "Lepas tu lagi satu yang best",
+    "yang best",
+    3611
+   ],
+   [
+    "wN",
+    "bila awak pakai cikmas",
+    "toner essence dah",
+    3625
+   ],
+   [
+    "wN",
+    "Hilang kuning dapat",
+    "Hasiat cikmas dapat"
+   ]
+  ],
+  "drop": [
+   "aa"
+  ],
+  "fix": {
+   "cikmas": "sheet mask",
+   "sheet@3587.7": "",
+   "Hasiat": "Khasiat",
+   "Sheet@3587.8": "sheet",
+   "mask.@3583.1": "mask!",
+   "Betul,": "betul,",
+   "ni@3629.0": "ni.",
+   "ni@3630.5": "ni.",
+   "OTMS@3632.7": "OTMS,",
+   "mangkuk@3636.1": "mangkuk.",
+   "dah@3638.9": "dah!",
+   "dapat.@3654.2": "dapat.",
+   "pakai@3625.5": "pakai",
+   "cikmas@3625.8": "sheet mask,",
+   "air@3627.7": "air,",
+   "Lebihan": "lebihan",
+   "mask@3628.8": "mask",
+   "Awak@3633.1": "awak",
+   "Awak@3635.4": "awak",
+   "Esok": "Esok",
+   "Tak@3636.7": "Tak",
+   "you.@3596.5": "you,",
+   "Sheet@3596.8": "sheet"
+  },
+  "crop": [
+   24,
+   236,
+   504,
+   896
+  ]
+ },
+ {
+  "id": "clip10",
+  "windows": [
+   "wA1",
+   "wA2"
+  ],
+  "blur": [
+   [
+    0,
+    250,
+    720,
+    270
+   ]
+  ],
+  "keep": [
+   [
+    "wA1",
+    "Yello OTMS, ibu mengandung",
+    "pakai ke"
+   ],
+   [
+    "wA1",
+    "Boleh, tak ada masalah",
+    "TTC mum boleh pakai"
+   ],
+   [
+    "wA1",
+    "Remaja, start umur",
+    "tak ada masalah"
+   ],
+   [
+    "wA1",
+    "Sebab dekat dalam dia",
+    "alpha butin ke apa tak ada"
+   ],
+   [
+    "wA1",
+    "so dalam ni dia ada kunyit",
+    "Dia ada coconut"
+   ],
+   [
+    "wA1",
+    "So ingredient dekat dalam ni",
+    "punya jerawat",
+    343
+   ],
+   [
+    "wA2",
+    "Bayangkan eh",
+    "very gentle"
+   ]
+  ],
+  "fix": {
+   "butin": "arbutin",
+   "ada@335.7": "ada.",
+   "kunyit@337.2": "kunyit,",
+   "oat@338.8": "oat.",
+   "tu@340.8": "tu,",
+   "coconut@342.0": "coconut.",
+   "jerawat@346.6": "jerawat.",
+   "jerawat@348.6": "jerawat.",
+   "gentle,": "gentle!",
+   "Okay,@335.8": "",
+   "so@336.2": "So"
+  }
+ }
+]

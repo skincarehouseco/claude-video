@@ -1,0 +1,839 @@
+{
+ "id": "clip10",
+ "duration": 38.61,
+ "cuts": [
+  2.92,
+  8.66,
+  12.81,
+  24.11,
+  31.25,
+  34.33
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 1.4,
+   "words": [
+    {
+     "text": "Yello",
+     "start": 0.1,
+     "end": 0.6
+    },
+    {
+     "text": "OTMS,",
+     "start": 0.64,
+     "end": 1.24
+    }
+   ]
+  },
+  {
+   "start": 1.4,
+   "end": 2.38,
+   "words": [
+    {
+     "text": "ibu",
+     "start": 1.4,
+     "end": 1.78
+    },
+    {
+     "text": "mengandung",
+     "start": 1.78,
+     "end": 2.22
+    },
+    {
+     "text": "boleh",
+     "start": 2.22,
+     "end": 2.38
+    }
+   ]
+  },
+  {
+   "start": 2.38,
+   "end": 2.92,
+   "words": [
+    {
+     "text": "pakai",
+     "start": 2.38,
+     "end": 2.66
+    },
+    {
+     "text": "ke?",
+     "start": 2.66,
+     "end": 2.88
+    }
+   ]
+  },
+  {
+   "start": 2.92,
+   "end": 3.22,
+   "words": [
+    {
+     "text": "Boleh,",
+     "start": 2.92,
+     "end": 3.2
+    }
+   ]
+  },
+  {
+   "start": 3.22,
+   "end": 3.96,
+   "words": [
+    {
+     "text": "tak",
+     "start": 3.22,
+     "end": 3.32
+    },
+    {
+     "text": "ada",
+     "start": 3.32,
+     "end": 3.42
+    },
+    {
+     "text": "masalah.",
+     "start": 3.42,
+     "end": 3.74
+    }
+   ]
+  },
+  {
+   "start": 3.96,
+   "end": 5.04,
+   "words": [
+    {
+     "text": "Preggie",
+     "start": 3.96,
+     "end": 4.48
+    },
+    {
+     "text": "mum",
+     "start": 4.48,
+     "end": 4.66
+    },
+    {
+     "text": "boleh",
+     "start": 4.66,
+     "end": 5.04
+    }
+   ]
+  },
+  {
+   "start": 5.04,
+   "end": 6.66,
+   "words": [
+    {
+     "text": "pakai",
+     "start": 5.04,
+     "end": 5.3
+    },
+    {
+     "text": "Yello",
+     "start": 5.3,
+     "end": 5.6
+    },
+    {
+     "text": "OTMS.",
+     "start": 5.6,
+     "end": 6.16
+    }
+   ]
+  },
+  {
+   "start": 6.9,
+   "end": 8.76,
+   "words": [
+    {
+     "text": "TTC",
+     "start": 6.9,
+     "end": 7.42
+    },
+    {
+     "text": "mum",
+     "start": 7.42,
+     "end": 7.78
+    },
+    {
+     "text": "boleh",
+     "start": 7.78,
+     "end": 8.12
+    },
+    {
+     "text": "pakai.",
+     "start": 8.12,
+     "end": 8.44
+    }
+   ]
+  },
+  {
+   "start": 8.76,
+   "end": 9.5,
+   "words": [
+    {
+     "text": "Remaja,",
+     "start": 8.76,
+     "end": 9.28
+    }
+   ]
+  },
+  {
+   "start": 9.5,
+   "end": 10.64,
+   "words": [
+    {
+     "text": "start",
+     "start": 9.5,
+     "end": 9.74
+    },
+    {
+     "text": "umur",
+     "start": 9.74,
+     "end": 10.04
+    },
+    {
+     "text": "12",
+     "start": 10.04,
+     "end": 10.28
+    },
+    {
+     "text": "nak",
+     "start": 10.28,
+     "end": 10.64
+    }
+   ]
+  },
+  {
+   "start": 10.64,
+   "end": 11.76,
+   "words": [
+    {
+     "text": "start",
+     "start": 10.64,
+     "end": 10.84
+    },
+    {
+     "text": "pakai",
+     "start": 10.84,
+     "end": 11.04
+    },
+    {
+     "text": "Yello",
+     "start": 11.04,
+     "end": 11.32
+    },
+    {
+     "text": "OTMS",
+     "start": 11.32,
+     "end": 11.76
+    }
+   ]
+  },
+  {
+   "start": 11.76,
+   "end": 12.91,
+   "words": [
+    {
+     "text": "ni",
+     "start": 11.76,
+     "end": 11.96
+    },
+    {
+     "text": "tak",
+     "start": 11.96,
+     "end": 12.1
+    },
+    {
+     "text": "ada",
+     "start": 12.1,
+     "end": 12.18
+    },
+    {
+     "text": "masalah.",
+     "start": 12.18,
+     "end": 12.6
+    }
+   ]
+  },
+  {
+   "start": 12.91,
+   "end": 14.23,
+   "words": [
+    {
+     "text": "Sebab",
+     "start": 12.91,
+     "end": 13.39
+    },
+    {
+     "text": "dekat",
+     "start": 13.39,
+     "end": 13.61
+    },
+    {
+     "text": "dalam",
+     "start": 13.61,
+     "end": 13.91
+    },
+    {
+     "text": "dia,",
+     "start": 13.91,
+     "end": 14.13
+    }
+   ]
+  },
+  {
+   "start": 14.23,
+   "end": 15.31,
+   "words": [
+    {
+     "text": "ingredient",
+     "start": 14.23,
+     "end": 14.59
+    },
+    {
+     "text": "dia",
+     "start": 14.59,
+     "end": 14.89
+    },
+    {
+     "text": "basic",
+     "start": 14.89,
+     "end": 15.31
+    }
+   ]
+  },
+  {
+   "start": 15.31,
+   "end": 15.95,
+   "words": [
+    {
+     "text": "je",
+     "start": 15.31,
+     "end": 15.55
+    },
+    {
+     "text": "tau.",
+     "start": 15.55,
+     "end": 15.81
+    }
+   ]
+  },
+  {
+   "start": 15.95,
+   "end": 16.79,
+   "words": [
+    {
+     "text": "Ingredient",
+     "start": 15.95,
+     "end": 16.35
+    },
+    {
+     "text": "dia",
+     "start": 16.35,
+     "end": 16.51
+    },
+    {
+     "text": "macam",
+     "start": 16.51,
+     "end": 16.79
+    }
+   ]
+  },
+  {
+   "start": 16.79,
+   "end": 17.63,
+   "words": [
+    {
+     "text": "ada",
+     "start": 16.79,
+     "end": 17.07
+    },
+    {
+     "text": "dekat",
+     "start": 17.07,
+     "end": 17.33
+    },
+    {
+     "text": "dapur",
+     "start": 17.33,
+     "end": 17.63
+    }
+   ]
+  },
+  {
+   "start": 17.63,
+   "end": 18.07,
+   "words": [
+    {
+     "text": "korang.",
+     "start": 17.63,
+     "end": 18.03
+    }
+   ]
+  },
+  {
+   "start": 18.07,
+   "end": 19.03,
+   "words": [
+    {
+     "text": "Dia",
+     "start": 18.07,
+     "end": 18.15
+    },
+    {
+     "text": "tak",
+     "start": 18.15,
+     "end": 18.31
+    },
+    {
+     "text": "ada",
+     "start": 18.31,
+     "end": 18.51
+    },
+    {
+     "text": "harsh",
+     "start": 18.51,
+     "end": 19.03
+    }
+   ]
+  },
+  {
+   "start": 19.03,
+   "end": 19.91,
+   "words": [
+    {
+     "text": "chemical,",
+     "start": 19.03,
+     "end": 19.53
+    }
+   ]
+  },
+  {
+   "start": 19.91,
+   "end": 20.81,
+   "words": [
+    {
+     "text": "dia",
+     "start": 19.91,
+     "end": 20.01
+    },
+    {
+     "text": "tak",
+     "start": 20.01,
+     "end": 20.17
+    },
+    {
+     "text": "ada",
+     "start": 20.17,
+     "end": 20.31
+    },
+    {
+     "text": "acid,",
+     "start": 20.31,
+     "end": 20.67
+    }
+   ]
+  },
+  {
+   "start": 20.81,
+   "end": 21.79,
+   "words": [
+    {
+     "text": "dia",
+     "start": 20.81,
+     "end": 20.93
+    },
+    {
+     "text": "tak",
+     "start": 20.93,
+     "end": 21.05
+    },
+    {
+     "text": "ada",
+     "start": 21.05,
+     "end": 21.17
+    },
+    {
+     "text": "retinol,",
+     "start": 21.19,
+     "end": 21.79
+    }
+   ]
+  },
+  {
+   "start": 21.79,
+   "end": 22.07,
+   "words": [
+    {
+     "text": "tak",
+     "start": 21.79,
+     "end": 21.89
+    },
+    {
+     "text": "ada.",
+     "start": 21.89,
+     "end": 22.07
+    }
+   ]
+  },
+  {
+   "start": 22.07,
+   "end": 23.07,
+   "words": [
+    {
+     "text": "Dia",
+     "start": 22.07,
+     "end": 22.65
+    },
+    {
+     "text": "tak",
+     "start": 22.65,
+     "end": 22.81
+    },
+    {
+     "text": "ada",
+     "start": 22.81,
+     "end": 22.91
+    },
+    {
+     "text": "alpha",
+     "start": 22.91,
+     "end": 23.07
+    }
+   ]
+  },
+  {
+   "start": 23.07,
+   "end": 23.93,
+   "words": [
+    {
+     "text": "arbutin",
+     "start": 23.07,
+     "end": 23.61
+    },
+    {
+     "text": "ke",
+     "start": 23.61,
+     "end": 23.69
+    },
+    {
+     "text": "apa",
+     "start": 23.69,
+     "end": 23.79
+    },
+    {
+     "text": "tak",
+     "start": 23.79,
+     "end": 23.93
+    }
+   ]
+  },
+  {
+   "start": 23.93,
+   "end": 24.21,
+   "words": [
+    {
+     "text": "ada.",
+     "start": 23.93,
+     "end": 24.07
+    }
+   ]
+  },
+  {
+   "start": 24.21,
+   "end": 25.07,
+   "words": [
+    {
+     "text": "So",
+     "start": 24.21,
+     "end": 24.47
+    },
+    {
+     "text": "dalam",
+     "start": 24.47,
+     "end": 24.75
+    },
+    {
+     "text": "ni",
+     "start": 24.75,
+     "end": 24.93
+    },
+    {
+     "text": "dia",
+     "start": 24.93,
+     "end": 25.07
+    }
+   ]
+  },
+  {
+   "start": 25.07,
+   "end": 25.71,
+   "words": [
+    {
+     "text": "ada",
+     "start": 25.07,
+     "end": 25.23
+    },
+    {
+     "text": "kunyit,",
+     "start": 25.23,
+     "end": 25.71
+    }
+   ]
+  },
+  {
+   "start": 25.71,
+   "end": 26.53,
+   "words": [
+    {
+     "text": "dia",
+     "start": 25.71,
+     "end": 25.83
+    },
+    {
+     "text": "ada",
+     "start": 25.83,
+     "end": 26.01
+    },
+    {
+     "text": "garam,",
+     "start": 26.01,
+     "end": 26.53
+    }
+   ]
+  },
+  {
+   "start": 26.53,
+   "end": 27.33,
+   "words": [
+    {
+     "text": "dia",
+     "start": 26.53,
+     "end": 26.63
+    },
+    {
+     "text": "ada",
+     "start": 26.63,
+     "end": 26.87
+    },
+    {
+     "text": "oat.",
+     "start": 26.87,
+     "end": 27.15
+    }
+   ]
+  },
+  {
+   "start": 27.33,
+   "end": 29.03,
+   "words": [
+    {
+     "text": "Oat",
+     "start": 27.33,
+     "end": 27.93
+    },
+    {
+     "text": "kita",
+     "start": 27.93,
+     "end": 28.47
+    },
+    {
+     "text": "makan",
+     "start": 28.47,
+     "end": 28.83
+    },
+    {
+     "text": "tu,",
+     "start": 28.83,
+     "end": 29.03
+    }
+   ]
+  },
+  {
+   "start": 29.03,
+   "end": 31.35,
+   "words": [
+    {
+     "text": "dia",
+     "start": 29.03,
+     "end": 29.45
+    },
+    {
+     "text": "ada",
+     "start": 29.45,
+     "end": 30.05
+    },
+    {
+     "text": "coconut.",
+     "start": 30.43,
+     "end": 31.03
+    }
+   ]
+  },
+  {
+   "start": 31.35,
+   "end": 32.37,
+   "words": [
+    {
+     "text": "So",
+     "start": 31.35,
+     "end": 31.75
+    },
+    {
+     "text": "ingredient",
+     "start": 31.75,
+     "end": 32.15
+    },
+    {
+     "text": "dekat",
+     "start": 32.15,
+     "end": 32.37
+    }
+   ]
+  },
+  {
+   "start": 32.37,
+   "end": 33.53,
+   "words": [
+    {
+     "text": "dalam",
+     "start": 32.37,
+     "end": 32.63
+    },
+    {
+     "text": "ni",
+     "start": 32.63,
+     "end": 32.83
+    },
+    {
+     "text": "memang",
+     "start": 32.83,
+     "end": 33.15
+    },
+    {
+     "text": "bantu",
+     "start": 33.15,
+     "end": 33.53
+    }
+   ]
+  },
+  {
+   "start": 33.53,
+   "end": 33.95,
+   "words": [
+    {
+     "text": "untuk",
+     "start": 33.53,
+     "end": 33.65
+    },
+    {
+     "text": "you",
+     "start": 33.65,
+     "end": 33.83
+    },
+    {
+     "text": "punya",
+     "start": 33.83,
+     "end": 33.95
+    }
+   ]
+  },
+  {
+   "start": 33.95,
+   "end": 34.47,
+   "words": [
+    {
+     "text": "jerawat.",
+     "start": 33.95,
+     "end": 34.29
+    }
+   ]
+  },
+  {
+   "start": 34.47,
+   "end": 35.65,
+   "words": [
+    {
+     "text": "Bayangkan",
+     "start": 34.47,
+     "end": 35.07
+    },
+    {
+     "text": "eh",
+     "start": 35.07,
+     "end": 35.21
+    },
+    {
+     "text": "kalau",
+     "start": 35.21,
+     "end": 35.37
+    },
+    {
+     "text": "ibu",
+     "start": 35.37,
+     "end": 35.65
+    }
+   ]
+  },
+  {
+   "start": 35.65,
+   "end": 36.59,
+   "words": [
+    {
+     "text": "mengandung",
+     "start": 35.65,
+     "end": 36.07
+    },
+    {
+     "text": "boleh",
+     "start": 36.07,
+     "end": 36.27
+    },
+    {
+     "text": "pakai",
+     "start": 36.27,
+     "end": 36.59
+    }
+   ]
+  },
+  {
+   "start": 36.59,
+   "end": 37.71,
+   "words": [
+    {
+     "text": "maknanya",
+     "start": 36.59,
+     "end": 36.95
+    },
+    {
+     "text": "very",
+     "start": 36.95,
+     "end": 37.19
+    },
+    {
+     "text": "very",
+     "start": 37.19,
+     "end": 37.71
+    }
+   ]
+  },
+  {
+   "start": 37.71,
+   "end": 38.61,
+   "words": [
+    {
+     "text": "very",
+     "start": 37.71,
+     "end": 37.93
+    },
+    {
+     "text": "very",
+     "start": 37.93,
+     "end": 38.07
+    },
+    {
+     "text": "gentle!",
+     "start": 38.07,
+     "end": 38.39
+    }
+   ]
+  }
+ ]
+}

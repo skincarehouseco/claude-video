@@ -1,0 +1,749 @@
+{
+ "id": "clip03",
+ "duration": 32.26,
+ "cuts": [
+  4.44,
+  10.94,
+  18.66
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 1.1,
+   "words": [
+    {
+     "text": "You",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "text": "nak",
+     "start": 0.16,
+     "end": 0.36
+    },
+    {
+     "text": "invest",
+     "start": 0.36,
+     "end": 0.8
+    },
+    {
+     "text": "kan",
+     "start": 0.8,
+     "end": 1.1
+    }
+   ]
+  },
+  {
+   "start": 1.1,
+   "end": 1.92,
+   "words": [
+    {
+     "text": "you",
+     "start": 1.1,
+     "end": 1.26
+    },
+    {
+     "text": "nak",
+     "start": 1.26,
+     "end": 1.38
+    },
+    {
+     "text": "mahalkan",
+     "start": 1.38,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "start": 1.92,
+   "end": 2.68,
+   "words": [
+    {
+     "text": "skincare",
+     "start": 1.92,
+     "end": 2.26
+    },
+    {
+     "text": "routine",
+     "start": 2.26,
+     "end": 2.44
+    },
+    {
+     "text": "tu",
+     "start": 2.44,
+     "end": 2.68
+    }
+   ]
+  },
+  {
+   "start": 2.68,
+   "end": 3.5,
+   "words": [
+    {
+     "text": "kat",
+     "start": 2.68,
+     "end": 2.88
+    },
+    {
+     "text": "mana",
+     "start": 2.88,
+     "end": 3.26
+    },
+    {
+     "text": "yang",
+     "start": 3.26,
+     "end": 3.36
+    },
+    {
+     "text": "you",
+     "start": 3.36,
+     "end": 3.5
+    }
+   ]
+  },
+  {
+   "start": 3.5,
+   "end": 4.28,
+   "words": [
+    {
+     "text": "boleh",
+     "start": 3.5,
+     "end": 3.72
+    },
+    {
+     "text": "letak",
+     "start": 3.72,
+     "end": 4.1
+    },
+    {
+     "text": "duit",
+     "start": 4.1,
+     "end": 4.28
+    }
+   ]
+  },
+  {
+   "start": 4.28,
+   "end": 4.88,
+   "words": [
+    {
+     "text": "lebih?",
+     "start": 4.28,
+     "end": 4.4
+    }
+   ]
+  },
+  {
+   "start": 4.88,
+   "end": 5.48,
+   "words": [
+    {
+     "text": "Toner,",
+     "start": 4.88,
+     "end": 5.48
+    }
+   ]
+  },
+  {
+   "start": 5.48,
+   "end": 5.84,
+   "words": [
+    {
+     "text": "essence,",
+     "start": 5.48,
+     "end": 5.74
+    }
+   ]
+  },
+  {
+   "start": 5.84,
+   "end": 6.12,
+   "words": [
+    {
+     "text": "serum.",
+     "start": 5.84,
+     "end": 6.12
+    }
+   ]
+  },
+  {
+   "start": 6.12,
+   "end": 7.38,
+   "words": [
+    {
+     "text": "Sebab",
+     "start": 6.12,
+     "end": 6.44
+    },
+    {
+     "text": "itu",
+     "start": 6.44,
+     "end": 6.58
+    },
+    {
+     "text": "treatment.",
+     "start": 6.58,
+     "end": 6.88
+    }
+   ]
+  },
+  {
+   "start": 7.94,
+   "end": 8.5,
+   "words": [
+    {
+     "text": "Cleanser,",
+     "start": 7.94,
+     "end": 8.5
+    }
+   ]
+  },
+  {
+   "start": 8.5,
+   "end": 9.0,
+   "words": [
+    {
+     "text": "moisturizer,",
+     "start": 8.5,
+     "end": 8.78
+    }
+   ]
+  },
+  {
+   "start": 9.0,
+   "end": 9.72,
+   "words": [
+    {
+     "text": "sunscreen",
+     "start": 9.0,
+     "end": 9.3
+    },
+    {
+     "text": "actually",
+     "start": 9.3,
+     "end": 9.72
+    }
+   ]
+  },
+  {
+   "start": 9.72,
+   "end": 10.94,
+   "words": [
+    {
+     "text": "cheap",
+     "start": 9.72,
+     "end": 10.32
+    },
+    {
+     "text": "pun",
+     "start": 10.32,
+     "end": 10.5
+    },
+    {
+     "text": "tak",
+     "start": 10.5,
+     "end": 10.66
+    },
+    {
+     "text": "apa.",
+     "start": 10.66,
+     "end": 10.9
+    }
+   ]
+  },
+  {
+   "start": 10.94,
+   "end": 11.96,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 10.94,
+     "end": 11.38
+    },
+    {
+     "text": "siapa",
+     "start": 11.38,
+     "end": 11.74
+    },
+    {
+     "text": "yang",
+     "start": 11.74,
+     "end": 11.86
+    },
+    {
+     "text": "nak",
+     "start": 11.86,
+     "end": 11.96
+    }
+   ]
+  },
+  {
+   "start": 11.96,
+   "end": 12.58,
+   "words": [
+    {
+     "text": "beli",
+     "start": 11.96,
+     "end": 12.2
+    },
+    {
+     "text": "mahal-mahal",
+     "start": 12.2,
+     "end": 12.58
+    }
+   ]
+  },
+  {
+   "start": 12.58,
+   "end": 13.46,
+   "words": [
+    {
+     "text": "cleanser",
+     "start": 12.58,
+     "end": 13.04
+    },
+    {
+     "text": "tak",
+     "start": 13.04,
+     "end": 13.16
+    },
+    {
+     "text": "payahlah",
+     "start": 13.16,
+     "end": 13.46
+    }
+   ]
+  },
+  {
+   "start": 13.46,
+   "end": 13.88,
+   "words": [
+    {
+     "text": "beli",
+     "start": 13.46,
+     "end": 13.58
+    },
+    {
+     "text": "mahal-mahal",
+     "start": 13.58,
+     "end": 13.88
+    }
+   ]
+  },
+  {
+   "start": 13.88,
+   "end": 14.64,
+   "words": [
+    {
+     "text": "cleanser",
+     "start": 13.88,
+     "end": 14.28
+    },
+    {
+     "text": "cleanser",
+     "start": 14.28,
+     "end": 14.64
+    }
+   ]
+  },
+  {
+   "start": 14.64,
+   "end": 15.3,
+   "words": [
+    {
+     "text": "murah",
+     "start": 14.64,
+     "end": 14.98
+    },
+    {
+     "text": "pun",
+     "start": 14.98,
+     "end": 15.06
+    },
+    {
+     "text": "tak",
+     "start": 15.06,
+     "end": 15.2
+    },
+    {
+     "text": "apa",
+     "start": 15.2,
+     "end": 15.3
+    }
+   ]
+  },
+  {
+   "start": 15.3,
+   "end": 16.1,
+   "words": [
+    {
+     "text": "janji",
+     "start": 15.3,
+     "end": 15.54
+    },
+    {
+     "text": "cuci",
+     "start": 15.54,
+     "end": 15.76
+    },
+    {
+     "text": "muka",
+     "start": 15.76,
+     "end": 16.1
+    }
+   ]
+  },
+  {
+   "start": 16.1,
+   "end": 16.62,
+   "words": [
+    {
+     "text": "bersih.",
+     "start": 16.1,
+     "end": 16.62
+    }
+   ]
+  },
+  {
+   "start": 16.62,
+   "end": 17.8,
+   "words": [
+    {
+     "text": "Yang",
+     "start": 16.62,
+     "end": 17.06
+    },
+    {
+     "text": "penting",
+     "start": 17.06,
+     "end": 17.44
+    },
+    {
+     "text": "bersih",
+     "start": 17.44,
+     "end": 17.8
+    }
+   ]
+  },
+  {
+   "start": 17.8,
+   "end": 18.3,
+   "words": [
+    {
+     "text": "and",
+     "start": 17.8,
+     "end": 17.88
+    },
+    {
+     "text": "sesuai",
+     "start": 17.88,
+     "end": 18.18
+    },
+    {
+     "text": "dengan",
+     "start": 18.18,
+     "end": 18.3
+    }
+   ]
+  },
+  {
+   "start": 18.3,
+   "end": 18.66,
+   "words": [
+    {
+     "text": "kulit.",
+     "start": 18.3,
+     "end": 18.62
+    }
+   ]
+  },
+  {
+   "start": 18.66,
+   "end": 20.14,
+   "words": [
+    {
+     "text": "Itu",
+     "start": 18.66,
+     "end": 19.22
+    },
+    {
+     "text": "reality",
+     "start": 19.22,
+     "end": 19.66
+    },
+    {
+     "text": "in",
+     "start": 19.66,
+     "end": 20.14
+    }
+   ]
+  },
+  {
+   "start": 20.14,
+   "end": 21.04,
+   "words": [
+    {
+     "text": "skincare",
+     "start": 20.14,
+     "end": 20.54
+    },
+    {
+     "text": "lah.",
+     "start": 20.54,
+     "end": 20.92
+    }
+   ]
+  },
+  {
+   "start": 21.04,
+   "end": 22.26,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 21.04,
+     "end": 21.64
+    },
+    {
+     "text": "saya",
+     "start": 21.64,
+     "end": 21.92
+    },
+    {
+     "text": "nak",
+     "start": 21.92,
+     "end": 22.04
+    },
+    {
+     "text": "jual",
+     "start": 22.04,
+     "end": 22.26
+    }
+   ]
+  },
+  {
+   "start": 22.26,
+   "end": 23.74,
+   "words": [
+    {
+     "text": "brand",
+     "start": 22.26,
+     "end": 22.42
+    },
+    {
+     "text": "sahaja",
+     "start": 22.42,
+     "end": 22.76
+    },
+    {
+     "text": "saya",
+     "start": 22.76,
+     "end": 22.94
+    },
+    {
+     "text": "nak",
+     "start": 23.14,
+     "end": 23.74
+    }
+   ]
+  },
+  {
+   "start": 23.74,
+   "end": 25.56,
+   "words": [
+    {
+     "text": "kejar",
+     "start": 23.74,
+     "end": 24.24
+    },
+    {
+     "text": "berapa",
+     "start": 24.44,
+     "end": 25.04
+    },
+    {
+     "text": "sale",
+     "start": 25.04,
+     "end": 25.34
+    },
+    {
+     "text": "saya",
+     "start": 25.34,
+     "end": 25.56
+    }
+   ]
+  },
+  {
+   "start": 25.56,
+   "end": 26.38,
+   "words": [
+    {
+     "text": "baik",
+     "start": 25.56,
+     "end": 25.92
+    },
+    {
+     "text": "saya",
+     "start": 25.92,
+     "end": 26.0
+    },
+    {
+     "text": "letak",
+     "start": 26.0,
+     "end": 26.38
+    }
+   ]
+  },
+  {
+   "start": 26.38,
+   "end": 26.98,
+   "words": [
+    {
+     "text": "mahal-mahal",
+     "start": 26.38,
+     "end": 26.82
+    },
+    {
+     "text": "je",
+     "start": 26.82,
+     "end": 26.9
+    },
+    {
+     "text": "kan?",
+     "start": 26.9,
+     "end": 26.98
+    }
+   ]
+  },
+  {
+   "start": 26.98,
+   "end": 27.78,
+   "words": [
+    {
+     "text": "Korang",
+     "start": 26.98,
+     "end": 27.24
+    },
+    {
+     "text": "kena",
+     "start": 27.24,
+     "end": 27.42
+    },
+    {
+     "text": "beli",
+     "start": 27.42,
+     "end": 27.74
+    },
+    {
+     "text": "yang",
+     "start": 27.74,
+     "end": 27.78
+    }
+   ]
+  },
+  {
+   "start": 27.78,
+   "end": 28.16,
+   "words": [
+    {
+     "text": "mahal",
+     "start": 27.78,
+     "end": 28.06
+    },
+    {
+     "text": "ni,",
+     "start": 28.06,
+     "end": 28.16
+    }
+   ]
+  },
+  {
+   "start": 28.16,
+   "end": 29.0,
+   "words": [
+    {
+     "text": "mahal",
+     "start": 28.16,
+     "end": 28.36
+    },
+    {
+     "text": "ni",
+     "start": 28.36,
+     "end": 28.48
+    },
+    {
+     "text": "tapi",
+     "start": 28.48,
+     "end": 28.66
+    },
+    {
+     "text": "in",
+     "start": 28.66,
+     "end": 28.98
+    }
+   ]
+  },
+  {
+   "start": 29.0,
+   "end": 30.14,
+   "words": [
+    {
+     "text": "realitinya",
+     "start": 29.0,
+     "end": 29.6
+    },
+    {
+     "text": "kalau",
+     "start": 29.6,
+     "end": 29.86
+    },
+    {
+     "text": "you",
+     "start": 29.86,
+     "end": 30.14
+    }
+   ]
+  },
+  {
+   "start": 30.14,
+   "end": 31.56,
+   "words": [
+    {
+     "text": "nak",
+     "start": 30.14,
+     "end": 30.48
+    },
+    {
+     "text": "invest",
+     "start": 30.48,
+     "end": 30.84
+    },
+    {
+     "text": "lebih",
+     "start": 30.84,
+     "end": 31.16
+    },
+    {
+     "text": "dekat",
+     "start": 31.16,
+     "end": 31.56
+    }
+   ]
+  },
+  {
+   "start": 31.56,
+   "end": 32.26,
+   "words": [
+    {
+     "text": "serum",
+     "start": 31.56,
+     "end": 31.82
+    },
+    {
+     "text": "lah!",
+     "start": 31.82,
+     "end": 32.04
+    }
+   ]
+  }
+ ]
+}

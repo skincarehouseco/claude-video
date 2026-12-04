@@ -1,0 +1,884 @@
+{
+ "id": "clip06",
+ "duration": 41.62,
+ "cuts": [
+  2.25,
+  16.64
+ ],
+ "captions": [
+  {
+   "start": 0.06,
+   "end": 1.32,
+   "words": [
+    {
+     "text": "Berapa",
+     "start": 0.06,
+     "end": 0.38
+    },
+    {
+     "text": "hari",
+     "start": 0.38,
+     "end": 0.84
+    },
+    {
+     "text": "nampak",
+     "start": 0.84,
+     "end": 1.32
+    }
+   ]
+  },
+  {
+   "start": 1.32,
+   "end": 2.35,
+   "words": [
+    {
+     "text": "kesan",
+     "start": 1.32,
+     "end": 1.58
+    },
+    {
+     "text": "untuk",
+     "start": 1.58,
+     "end": 1.76
+    },
+    {
+     "text": "Yello?",
+     "start": 1.76,
+     "end": 2.16
+    }
+   ]
+  },
+  {
+   "start": 2.35,
+   "end": 3.77,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 2.35,
+     "end": 2.77
+    },
+    {
+     "text": "parut",
+     "start": 2.81,
+     "end": 3.41
+    },
+    {
+     "text": "Yello,",
+     "start": 3.41,
+     "end": 3.77
+    }
+   ]
+  },
+  {
+   "start": 3.77,
+   "end": 5.23,
+   "words": [
+    {
+     "text": "dekat",
+     "start": 3.77,
+     "end": 4.17
+    },
+    {
+     "text": "saya",
+     "start": 4.17,
+     "end": 4.43
+    },
+    {
+     "text": "dua",
+     "start": 4.43,
+     "end": 4.93
+    },
+    {
+     "text": "tiga",
+     "start": 4.93,
+     "end": 5.23
+    }
+   ]
+  },
+  {
+   "start": 5.23,
+   "end": 5.87,
+   "words": [
+    {
+     "text": "hari",
+     "start": 5.23,
+     "end": 5.41
+    },
+    {
+     "text": "tu",
+     "start": 5.41,
+     "end": 5.55
+    },
+    {
+     "text": "dah",
+     "start": 5.55,
+     "end": 5.65
+    },
+    {
+     "text": "nampak",
+     "start": 5.65,
+     "end": 5.87
+    }
+   ]
+  },
+  {
+   "start": 5.87,
+   "end": 6.79,
+   "words": [
+    {
+     "text": "macam",
+     "start": 5.87,
+     "end": 5.99
+    },
+    {
+     "text": "cerah",
+     "start": 5.99,
+     "end": 6.31
+    },
+    {
+     "text": "sikit",
+     "start": 6.31,
+     "end": 6.51
+    },
+    {
+     "text": "dah.",
+     "start": 6.51,
+     "end": 6.67
+    }
+   ]
+  },
+  {
+   "start": 6.79,
+   "end": 7.87,
+   "words": [
+    {
+     "text": "Overall",
+     "start": 6.79,
+     "end": 7.23
+    },
+    {
+     "text": "muka",
+     "start": 7.23,
+     "end": 7.65
+    },
+    {
+     "text": "akan",
+     "start": 7.65,
+     "end": 7.87
+    }
+   ]
+  },
+  {
+   "start": 7.87,
+   "end": 8.61,
+   "words": [
+    {
+     "text": "nampak",
+     "start": 7.87,
+     "end": 8.15
+    },
+    {
+     "text": "cerah",
+     "start": 8.15,
+     "end": 8.43
+    },
+    {
+     "text": "sikit",
+     "start": 8.43,
+     "end": 8.61
+    }
+   ]
+  },
+  {
+   "start": 8.61,
+   "end": 9.25,
+   "words": [
+    {
+     "text": "cepat.",
+     "start": 8.61,
+     "end": 8.99
+    }
+   ]
+  },
+  {
+   "start": 9.25,
+   "end": 11.01,
+   "words": [
+    {
+     "text": "Tapi",
+     "start": 9.25,
+     "end": 9.69
+    },
+    {
+     "text": "parut",
+     "start": 9.69,
+     "end": 10.27
+    },
+    {
+     "text": "yang",
+     "start": 10.27,
+     "end": 10.37
+    },
+    {
+     "text": "degil",
+     "start": 10.41,
+     "end": 11.01
+    }
+   ]
+  },
+  {
+   "start": 11.01,
+   "end": 11.77,
+   "words": [
+    {
+     "text": "tu",
+     "start": 11.01,
+     "end": 11.15
+    },
+    {
+     "text": "dia",
+     "start": 11.15,
+     "end": 11.35
+    },
+    {
+     "text": "take",
+     "start": 11.35,
+     "end": 11.55
+    },
+    {
+     "text": "time",
+     "start": 11.55,
+     "end": 11.77
+    }
+   ]
+  },
+  {
+   "start": 11.77,
+   "end": 12.55,
+   "words": [
+    {
+     "text": "sikit",
+     "start": 11.77,
+     "end": 12.05
+    },
+    {
+     "text": "lah.",
+     "start": 12.05,
+     "end": 12.23
+    }
+   ]
+  },
+  {
+   "start": 12.55,
+   "end": 14.11,
+   "words": [
+    {
+     "text": "Macam",
+     "start": 12.55,
+     "end": 12.99
+    },
+    {
+     "text": "saya",
+     "start": 12.99,
+     "end": 13.17
+    },
+    {
+     "text": "parut",
+     "start": 13.37,
+     "end": 13.97
+    },
+    {
+     "text": "tu",
+     "start": 13.97,
+     "end": 14.11
+    }
+   ]
+  },
+  {
+   "start": 14.11,
+   "end": 15.05,
+   "words": [
+    {
+     "text": "dia",
+     "start": 14.11,
+     "end": 14.31
+    },
+    {
+     "text": "akan",
+     "start": 14.31,
+     "end": 14.47
+    },
+    {
+     "text": "slowly",
+     "start": 14.47,
+     "end": 14.69
+    },
+    {
+     "text": "pudar",
+     "start": 14.69,
+     "end": 15.05
+    }
+   ]
+  },
+  {
+   "start": 15.05,
+   "end": 16.09,
+   "words": [
+    {
+     "text": "after",
+     "start": 15.05,
+     "end": 15.19
+    },
+    {
+     "text": "one",
+     "start": 15.19,
+     "end": 15.39
+    },
+    {
+     "text": "week",
+     "start": 15.39,
+     "end": 15.73
+    },
+    {
+     "text": "dia",
+     "start": 15.73,
+     "end": 16.09
+    }
+   ]
+  },
+  {
+   "start": 16.09,
+   "end": 16.74,
+   "words": [
+    {
+     "text": "pudar.",
+     "start": 16.09,
+     "end": 16.51
+    }
+   ]
+  },
+  {
+   "start": 16.74,
+   "end": 17.9,
+   "words": [
+    {
+     "text": "Tapi",
+     "start": 16.74,
+     "end": 17.24
+    },
+    {
+     "text": "so",
+     "start": 17.24,
+     "end": 17.5
+    },
+    {
+     "text": "far",
+     "start": 17.5,
+     "end": 17.74
+    },
+    {
+     "text": "kalau",
+     "start": 17.74,
+     "end": 17.9
+    }
+   ]
+  },
+  {
+   "start": 17.9,
+   "end": 19.02,
+   "words": [
+    {
+     "text": "you",
+     "start": 17.9,
+     "end": 18.14
+    },
+    {
+     "text": "habis",
+     "start": 18.14,
+     "end": 18.48
+    },
+    {
+     "text": "sebotol",
+     "start": 18.48,
+     "end": 18.88
+    },
+    {
+     "text": "tu,",
+     "start": 18.88,
+     "end": 19.02
+    }
+   ]
+  },
+  {
+   "start": 19.02,
+   "end": 19.92,
+   "words": [
+    {
+     "text": "nampak",
+     "start": 19.02,
+     "end": 19.28
+    },
+    {
+     "text": "beza",
+     "start": 19.28,
+     "end": 19.6
+    },
+    {
+     "text": "lah.",
+     "start": 19.6,
+     "end": 19.76
+    }
+   ]
+  },
+  {
+   "start": 19.92,
+   "end": 21.4,
+   "words": [
+    {
+     "text": "Saya",
+     "start": 19.92,
+     "end": 20.52
+    },
+    {
+     "text": "pantang",
+     "start": 20.56,
+     "end": 21.16
+    },
+    {
+     "text": "produk",
+     "start": 21.16,
+     "end": 21.36
+    }
+   ]
+  },
+  {
+   "start": 21.4,
+   "end": 22.48,
+   "words": [
+    {
+     "text": "satu",
+     "start": 21.4,
+     "end": 22.0
+    },
+    {
+     "text": "botol",
+     "start": 22.0,
+     "end": 22.3
+    },
+    {
+     "text": "tak",
+     "start": 22.3,
+     "end": 22.38
+    },
+    {
+     "text": "ada",
+     "start": 22.38,
+     "end": 22.48
+    }
+   ]
+  },
+  {
+   "start": 22.48,
+   "end": 23.06,
+   "words": [
+    {
+     "text": "beza",
+     "start": 22.48,
+     "end": 22.64
+    },
+    {
+     "text": "langsung.",
+     "start": 22.64,
+     "end": 23.04
+    }
+   ]
+  },
+  {
+   "start": 23.06,
+   "end": 24.52,
+   "words": [
+    {
+     "text": "Saya",
+     "start": 23.06,
+     "end": 23.66
+    },
+    {
+     "text": "tak",
+     "start": 23.66,
+     "end": 23.82
+    },
+    {
+     "text": "boleh.",
+     "start": 23.82,
+     "end": 24.02
+    }
+   ]
+  },
+  {
+   "start": 24.56,
+   "end": 25.84,
+   "words": [
+    {
+     "text": "Orang",
+     "start": 24.56,
+     "end": 25.06
+    },
+    {
+     "text": "cakap",
+     "start": 25.06,
+     "end": 25.32
+    },
+    {
+     "text": "oh",
+     "start": 25.32,
+     "end": 25.5
+    },
+    {
+     "text": "kenalah",
+     "start": 25.5,
+     "end": 25.84
+    }
+   ]
+  },
+  {
+   "start": 25.84,
+   "end": 27.18,
+   "words": [
+    {
+     "text": "pakai",
+     "start": 25.84,
+     "end": 26.08
+    },
+    {
+     "text": "dua",
+     "start": 26.08,
+     "end": 26.54
+    },
+    {
+     "text": "tiga",
+     "start": 26.54,
+     "end": 26.78
+    },
+    {
+     "text": "botol",
+     "start": 26.78,
+     "end": 27.18
+    }
+   ]
+  },
+  {
+   "start": 27.18,
+   "end": 28.28,
+   "words": [
+    {
+     "text": "baru",
+     "start": 27.18,
+     "end": 27.34
+    },
+    {
+     "text": "nampak",
+     "start": 27.34,
+     "end": 27.64
+    },
+    {
+     "text": "result.",
+     "start": 27.64,
+     "end": 27.96
+    }
+   ]
+  },
+  {
+   "start": 28.28,
+   "end": 29.56,
+   "words": [
+    {
+     "text": "Macam",
+     "start": 28.28,
+     "end": 28.88
+    },
+    {
+     "text": "mana",
+     "start": 28.88,
+     "end": 29.06
+    },
+    {
+     "text": "saya",
+     "start": 29.06,
+     "end": 29.38
+    },
+    {
+     "text": "nak",
+     "start": 29.38,
+     "end": 29.56
+    }
+   ]
+  },
+  {
+   "start": 29.56,
+   "end": 30.94,
+   "words": [
+    {
+     "text": "repeat",
+     "start": 29.56,
+     "end": 29.88
+    },
+    {
+     "text": "kalau",
+     "start": 29.88,
+     "end": 30.08
+    },
+    {
+     "text": "satu",
+     "start": 30.08,
+     "end": 30.48
+    },
+    {
+     "text": "tak",
+     "start": 30.48,
+     "end": 30.94
+    }
+   ]
+  },
+  {
+   "start": 30.94,
+   "end": 31.72,
+   "words": [
+    {
+     "text": "nampak",
+     "start": 30.94,
+     "end": 31.34
+    },
+    {
+     "text": "result,",
+     "start": 31.34,
+     "end": 31.7
+    }
+   ]
+  },
+  {
+   "start": 31.72,
+   "end": 32.98,
+   "words": [
+    {
+     "text": "faham",
+     "start": 31.72,
+     "end": 32.32
+    },
+    {
+     "text": "tak?",
+     "start": 32.32,
+     "end": 32.48
+    }
+   ]
+  },
+  {
+   "start": 32.98,
+   "end": 33.86,
+   "words": [
+    {
+     "text": "Kenapa",
+     "start": 32.98,
+     "end": 33.48
+    },
+    {
+     "text": "saya",
+     "start": 33.48,
+     "end": 33.66
+    },
+    {
+     "text": "perlu",
+     "start": 33.66,
+     "end": 33.86
+    }
+   ]
+  },
+  {
+   "start": 33.86,
+   "end": 34.94,
+   "words": [
+    {
+     "text": "repeat",
+     "start": 33.86,
+     "end": 34.18
+    },
+    {
+     "text": "kalau",
+     "start": 34.18,
+     "end": 34.42
+    },
+    {
+     "text": "satu",
+     "start": 34.42,
+     "end": 34.76
+    },
+    {
+     "text": "pun",
+     "start": 34.76,
+     "end": 34.94
+    }
+   ]
+  },
+  {
+   "start": 34.94,
+   "end": 35.68,
+   "words": [
+    {
+     "text": "dah",
+     "start": 34.94,
+     "end": 35.04
+    },
+    {
+     "text": "tak",
+     "start": 35.04,
+     "end": 35.12
+    },
+    {
+     "text": "nampak",
+     "start": 35.12,
+     "end": 35.34
+    },
+    {
+     "text": "result?",
+     "start": 35.34,
+     "end": 35.62
+    }
+   ]
+  },
+  {
+   "start": 35.68,
+   "end": 37.04,
+   "words": [
+    {
+     "text": "Ada",
+     "start": 35.68,
+     "end": 36.28
+    },
+    {
+     "text": "saya",
+     "start": 36.28,
+     "end": 36.66
+    },
+    {
+     "text": "pernah",
+     "start": 36.66,
+     "end": 36.82
+    },
+    {
+     "text": "baca",
+     "start": 36.82,
+     "end": 37.04
+    }
+   ]
+  },
+  {
+   "start": 37.04,
+   "end": 37.76,
+   "words": [
+    {
+     "text": "orang",
+     "start": 37.04,
+     "end": 37.22
+    },
+    {
+     "text": "kata",
+     "start": 37.22,
+     "end": 37.36
+    },
+    {
+     "text": "at",
+     "start": 37.36,
+     "end": 37.56
+    },
+    {
+     "text": "least",
+     "start": 37.56,
+     "end": 37.76
+    }
+   ]
+  },
+  {
+   "start": 37.76,
+   "end": 38.88,
+   "words": [
+    {
+     "text": "kena",
+     "start": 37.76,
+     "end": 37.92
+    },
+    {
+     "text": "cuba",
+     "start": 37.92,
+     "end": 38.2
+    },
+    {
+     "text": "tiga",
+     "start": 38.2,
+     "end": 38.44
+    },
+    {
+     "text": "botol.",
+     "start": 38.44,
+     "end": 38.88
+    }
+   ]
+  },
+  {
+   "start": 38.88,
+   "end": 40.2,
+   "words": [
+    {
+     "text": "Macam",
+     "start": 38.88,
+     "end": 39.46
+    },
+    {
+     "text": "tiga",
+     "start": 39.46,
+     "end": 39.68
+    },
+    {
+     "text": "botol",
+     "start": 39.68,
+     "end": 40.12
+    },
+    {
+     "text": "pun",
+     "start": 40.12,
+     "end": 40.2
+    }
+   ]
+  },
+  {
+   "start": 40.2,
+   "end": 41.34,
+   "words": [
+    {
+     "text": "nampak",
+     "start": 40.2,
+     "end": 40.54
+    },
+    {
+     "text": "result",
+     "start": 40.54,
+     "end": 40.7
+    },
+    {
+     "text": "lambat",
+     "start": 40.74,
+     "end": 41.34
+    }
+   ]
+  },
+  {
+   "start": 41.34,
+   "end": 41.62,
+   "words": [
+    {
+     "text": "je!",
+     "start": 41.34,
+     "end": 41.4
+    }
+   ]
+  }
+ ]
+}

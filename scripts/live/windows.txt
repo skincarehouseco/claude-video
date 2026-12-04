@@ -1,0 +1,2 @@
+# Whisper windows of the live recording (name:start:end, seconds) used by scripts/live/clips.json
+wA1:305:360 wA2:870:920 wB:425:535 wG:1415:1482 wI:1593:1650 wJb:1752:1842 wK:2240:2445 wN:3535:3660 wR:4015:4100 wS:4180:4282 wY:5070:5172

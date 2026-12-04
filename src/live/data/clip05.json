@@ -1,0 +1,816 @@
+{
+ "id": "clip05",
+ "duration": 37.96,
+ "cuts": [
+  4.14,
+  6.65,
+  11.19,
+  14.45,
+  23.68,
+  30.32
+ ],
+ "captions": [
+  {
+   "start": 0.1,
+   "end": 1.46,
+   "words": [
+    {
+     "text": "Apa",
+     "start": 0.1,
+     "end": 0.7
+    },
+    {
+     "text": "produk",
+     "start": 0.7,
+     "end": 0.96
+    },
+    {
+     "text": "yang",
+     "start": 0.96,
+     "end": 1.18
+    },
+    {
+     "text": "boleh",
+     "start": 1.18,
+     "end": 1.46
+    }
+   ]
+  },
+  {
+   "start": 1.46,
+   "end": 2.36,
+   "words": [
+    {
+     "text": "pudarkan",
+     "start": 1.46,
+     "end": 1.88
+    }
+   ]
+  },
+  {
+   "start": 2.36,
+   "end": 3.46,
+   "words": [
+    {
+     "text": "parut",
+     "start": 2.36,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "start": 3.5,
+   "end": 4.2,
+   "words": [
+    {
+     "text": "gelap?",
+     "start": 3.5,
+     "end": 4.1
+    }
+   ]
+  },
+  {
+   "start": 4.2,
+   "end": 4.94,
+   "words": [
+    {
+     "text": "Boleh",
+     "start": 4.2,
+     "end": 4.54
+    },
+    {
+     "text": "tak",
+     "start": 4.54,
+     "end": 4.66
+    },
+    {
+     "text": "I",
+     "start": 4.66,
+     "end": 4.78
+    },
+    {
+     "text": "tau",
+     "start": 4.78,
+     "end": 4.94
+    }
+   ]
+  },
+  {
+   "start": 4.94,
+   "end": 5.96,
+   "words": [
+    {
+     "text": "parut",
+     "start": 4.94,
+     "end": 5.28
+    },
+    {
+     "text": "itu",
+     "start": 5.28,
+     "end": 5.42
+    },
+    {
+     "text": "parut",
+     "start": 5.42,
+     "end": 5.72
+    },
+    {
+     "text": "baru",
+     "start": 5.72,
+     "end": 5.96
+    }
+   ]
+  },
+  {
+   "start": 5.96,
+   "end": 6.75,
+   "words": [
+    {
+     "text": "ke",
+     "start": 5.96,
+     "end": 6.06
+    },
+    {
+     "text": "parut",
+     "start": 6.06,
+     "end": 6.28
+    },
+    {
+     "text": "lama?",
+     "start": 6.28,
+     "end": 6.5
+    }
+   ]
+  },
+  {
+   "start": 6.75,
+   "end": 7.89,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 6.75,
+     "end": 7.13
+    },
+    {
+     "text": "you",
+     "start": 7.13,
+     "end": 7.33
+    },
+    {
+     "text": "ada",
+     "start": 7.33,
+     "end": 7.47
+    },
+    {
+     "text": "masalah",
+     "start": 7.47,
+     "end": 7.89
+    }
+   ]
+  },
+  {
+   "start": 7.89,
+   "end": 8.95,
+   "words": [
+    {
+     "text": "parut",
+     "start": 7.89,
+     "end": 8.33
+    },
+    {
+     "text": "baru,",
+     "start": 8.33,
+     "end": 8.81
+    }
+   ]
+  },
+  {
+   "start": 8.95,
+   "end": 9.93,
+   "words": [
+    {
+     "text": "you",
+     "start": 8.95,
+     "end": 9.09
+    },
+    {
+     "text": "boleh",
+     "start": 9.09,
+     "end": 9.33
+    },
+    {
+     "text": "ambil",
+     "start": 9.33,
+     "end": 9.69
+    },
+    {
+     "text": "Bloom",
+     "start": 9.69,
+     "end": 9.93
+    }
+   ]
+  },
+  {
+   "start": 9.93,
+   "end": 10.49,
+   "words": [
+    {
+     "text": "serum,",
+     "start": 9.93,
+     "end": 10.29
+    }
+   ]
+  },
+  {
+   "start": 10.49,
+   "end": 11.25,
+   "words": [
+    {
+     "text": "Zarzou",
+     "start": 10.49,
+     "end": 10.91
+    },
+    {
+     "text": "Bloom.",
+     "start": 10.91,
+     "end": 11.15
+    }
+   ]
+  },
+  {
+   "start": 11.25,
+   "end": 12.81,
+   "words": [
+    {
+     "text": "This",
+     "start": 11.25,
+     "end": 11.67
+    },
+    {
+     "text": "one",
+     "start": 11.67,
+     "end": 11.89
+    },
+    {
+     "text": "dia",
+     "start": 11.89,
+     "end": 12.03
+    },
+    {
+     "text": "gentle,",
+     "start": 12.03,
+     "end": 12.57
+    }
+   ]
+  },
+  {
+   "start": 12.81,
+   "end": 13.67,
+   "words": [
+    {
+     "text": "sensitive",
+     "start": 12.81,
+     "end": 13.25
+    },
+    {
+     "text": "skin",
+     "start": 13.25,
+     "end": 13.67
+    }
+   ]
+  },
+  {
+   "start": 13.67,
+   "end": 14.55,
+   "words": [
+    {
+     "text": "friendly.",
+     "start": 13.67,
+     "end": 14.23
+    }
+   ]
+  },
+  {
+   "start": 14.55,
+   "end": 15.65,
+   "words": [
+    {
+     "text": "Okey",
+     "start": 14.55,
+     "end": 14.99
+    },
+    {
+     "text": "tapi",
+     "start": 14.99,
+     "end": 15.19
+    },
+    {
+     "text": "kalau",
+     "start": 15.19,
+     "end": 15.43
+    },
+    {
+     "text": "you",
+     "start": 15.43,
+     "end": 15.65
+    }
+   ]
+  },
+  {
+   "start": 15.65,
+   "end": 16.59,
+   "words": [
+    {
+     "text": "kata",
+     "start": 15.65,
+     "end": 15.91
+    },
+    {
+     "text": "saya",
+     "start": 15.91,
+     "end": 16.09
+    },
+    {
+     "text": "muka",
+     "start": 16.09,
+     "end": 16.39
+    },
+    {
+     "text": "saya",
+     "start": 16.39,
+     "end": 16.59
+    }
+   ]
+  },
+  {
+   "start": 16.59,
+   "end": 17.11,
+   "words": [
+    {
+     "text": "ada",
+     "start": 16.59,
+     "end": 16.75
+    },
+    {
+     "text": "mix.",
+     "start": 16.75,
+     "end": 16.99
+    }
+   ]
+  },
+  {
+   "start": 17.11,
+   "end": 18.51,
+   "words": [
+    {
+     "text": "Parut",
+     "start": 17.11,
+     "end": 17.43
+    },
+    {
+     "text": "degil",
+     "start": 17.43,
+     "end": 17.83
+    },
+    {
+     "text": "ada.",
+     "start": 17.83,
+     "end": 18.01
+    }
+   ]
+  },
+  {
+   "start": 19.13,
+   "end": 20.53,
+   "words": [
+    {
+     "text": "Parut",
+     "start": 19.13,
+     "end": 19.57
+    },
+    {
+     "text": "lama",
+     "start": 19.57,
+     "end": 20.01
+    },
+    {
+     "text": "ada.",
+     "start": 20.01,
+     "end": 20.45
+    }
+   ]
+  },
+  {
+   "start": 20.53,
+   "end": 21.63,
+   "words": [
+    {
+     "text": "Parut",
+     "start": 20.53,
+     "end": 20.85
+    },
+    {
+     "text": "baru",
+     "start": 20.85,
+     "end": 21.23
+    },
+    {
+     "text": "ada.",
+     "start": 21.23,
+     "end": 21.43
+    }
+   ]
+  },
+  {
+   "start": 21.63,
+   "end": 22.33,
+   "words": [
+    {
+     "text": "Okey",
+     "start": 21.63,
+     "end": 21.79
+    },
+    {
+     "text": "yang",
+     "start": 21.79,
+     "end": 21.99
+    },
+    {
+     "text": "tu",
+     "start": 21.99,
+     "end": 22.21
+    },
+    {
+     "text": "you",
+     "start": 22.21,
+     "end": 22.33
+    }
+   ]
+  },
+  {
+   "start": 22.33,
+   "end": 23.01,
+   "words": [
+    {
+     "text": "kena",
+     "start": 22.33,
+     "end": 22.55
+    },
+    {
+     "text": "ambil",
+     "start": 22.55,
+     "end": 22.75
+    },
+    {
+     "text": "serum",
+     "start": 22.75,
+     "end": 23.01
+    }
+   ]
+  },
+  {
+   "start": 23.01,
+   "end": 23.68,
+   "words": [
+    {
+     "text": "favorite",
+     "start": 23.01,
+     "end": 23.33
+    },
+    {
+     "text": "I.",
+     "start": 23.33,
+     "end": 23.55
+    }
+   ]
+  },
+  {
+   "start": 23.68,
+   "end": 24.84,
+   "words": [
+    {
+     "text": "Serum",
+     "start": 23.68,
+     "end": 24.28
+    },
+    {
+     "text": "parut",
+     "start": 24.28,
+     "end": 24.7
+    },
+    {
+     "text": "yang",
+     "start": 24.7,
+     "end": 24.84
+    }
+   ]
+  },
+  {
+   "start": 24.84,
+   "end": 25.92,
+   "words": [
+    {
+     "text": "paling",
+     "start": 24.84,
+     "end": 25.16
+    },
+    {
+     "text": "laju,",
+     "start": 25.22,
+     "end": 25.82
+    }
+   ]
+  },
+  {
+   "start": 25.92,
+   "end": 27.24,
+   "words": [
+    {
+     "text": "nampak",
+     "start": 25.92,
+     "end": 26.52
+    },
+    {
+     "text": "efek",
+     "start": 26.52,
+     "end": 27.02
+    },
+    {
+     "text": "yang",
+     "start": 27.02,
+     "end": 27.24
+    }
+   ]
+  },
+  {
+   "start": 27.24,
+   "end": 28.34,
+   "words": [
+    {
+     "text": "paling",
+     "start": 27.24,
+     "end": 27.68
+    },
+    {
+     "text": "best",
+     "start": 27.68,
+     "end": 27.94
+    },
+    {
+     "text": "so",
+     "start": 27.94,
+     "end": 28.08
+    },
+    {
+     "text": "far,",
+     "start": 28.08,
+     "end": 28.34
+    }
+   ]
+  },
+  {
+   "start": 28.34,
+   "end": 29.54,
+   "words": [
+    {
+     "text": "yang",
+     "start": 28.34,
+     "end": 28.52
+    },
+    {
+     "text": "ni",
+     "start": 28.52,
+     "end": 28.82
+    },
+    {
+     "text": "Yello",
+     "start": 28.94,
+     "end": 29.54
+    }
+   ]
+  },
+  {
+   "start": 29.54,
+   "end": 30.32,
+   "words": [
+    {
+     "text": "Snowmeric",
+     "start": 29.54,
+     "end": 29.74
+    },
+    {
+     "text": "serum.",
+     "start": 29.94,
+     "end": 30.28
+    }
+   ]
+  },
+  {
+   "start": 30.32,
+   "end": 31.1,
+   "words": [
+    {
+     "text": "Lagi-lagi",
+     "start": 30.32,
+     "end": 30.72
+    },
+    {
+     "text": "kalau",
+     "start": 30.72,
+     "end": 30.88
+    },
+    {
+     "text": "you",
+     "start": 30.88,
+     "end": 31.1
+    }
+   ]
+  },
+  {
+   "start": 31.1,
+   "end": 31.56,
+   "words": [
+    {
+     "text": "acne",
+     "start": 31.1,
+     "end": 31.28
+    },
+    {
+     "text": "prone.",
+     "start": 31.28,
+     "end": 31.56
+    }
+   ]
+  },
+  {
+   "start": 31.56,
+   "end": 32.6,
+   "words": [
+    {
+     "text": "You",
+     "start": 31.56,
+     "end": 31.98
+    },
+    {
+     "text": "naik",
+     "start": 31.98,
+     "end": 32.2
+    },
+    {
+     "text": "jerawat,",
+     "start": 32.2,
+     "end": 32.56
+    }
+   ]
+  },
+  {
+   "start": 32.6,
+   "end": 33.22,
+   "words": [
+    {
+     "text": "parut,",
+     "start": 32.6,
+     "end": 33.2
+    }
+   ]
+  },
+  {
+   "start": 33.22,
+   "end": 34.7,
+   "words": [
+    {
+     "text": "lepas",
+     "start": 33.22,
+     "end": 33.82
+    },
+    {
+     "text": "tu",
+     "start": 33.82,
+     "end": 33.92
+    },
+    {
+     "text": "parut",
+     "start": 34.0,
+     "end": 34.6
+    },
+    {
+     "text": "dah",
+     "start": 34.6,
+     "end": 34.7
+    }
+   ]
+  },
+  {
+   "start": 34.7,
+   "end": 35.1,
+   "words": [
+    {
+     "text": "hilang,",
+     "start": 34.7,
+     "end": 35.1
+    }
+   ]
+  },
+  {
+   "start": 35.1,
+   "end": 35.74,
+   "words": [
+    {
+     "text": "jerawat",
+     "start": 35.1,
+     "end": 35.4
+    },
+    {
+     "text": "dah",
+     "start": 35.4,
+     "end": 35.5
+    },
+    {
+     "text": "hilang,",
+     "start": 35.5,
+     "end": 35.74
+    }
+   ]
+  },
+  {
+   "start": 35.74,
+   "end": 36.2,
+   "words": [
+    {
+     "text": "lepas",
+     "start": 35.74,
+     "end": 35.86
+    },
+    {
+     "text": "tu",
+     "start": 35.86,
+     "end": 35.94
+    },
+    {
+     "text": "dia",
+     "start": 35.94,
+     "end": 36.06
+    },
+    {
+     "text": "start",
+     "start": 36.06,
+     "end": 36.2
+    }
+   ]
+  },
+  {
+   "start": 36.2,
+   "end": 36.42,
+   "words": [
+    {
+     "text": "balik.",
+     "start": 36.2,
+     "end": 36.42
+    }
+   ]
+  },
+  {
+   "start": 36.42,
+   "end": 37.04,
+   "words": [
+    {
+     "text": "Dia",
+     "start": 36.42,
+     "end": 36.54
+    },
+    {
+     "text": "macam",
+     "start": 36.54,
+     "end": 36.68
+    },
+    {
+     "text": "endless",
+     "start": 36.68,
+     "end": 37.04
+    }
+   ]
+  },
+  {
+   "start": 37.04,
+   "end": 37.36,
+   "words": [
+    {
+     "text": "circle,",
+     "start": 37.04,
+     "end": 37.36
+    }
+   ]
+  },
+  {
+   "start": 37.36,
+   "end": 37.96,
+   "words": [
+    {
+     "text": "pusing-pusing",
+     "start": 37.36,
+     "end": 37.92
+    }
+   ]
+  }
+ ]
+}

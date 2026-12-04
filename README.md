@@ -27,3 +27,36 @@ python3 scripts/make_audio.py public/audio
 python3 scripts/build_captions.py
 npm run render   # -> out/final.mp4
 ```
+
+# Live Q&A series (10 shorts from the Yello OTMS live)
+
+Ten 9:16 shorts cut from the 2h18m TikTok live, one topic each, in the same whimsy style as the edit above
+(pixel hook title, "soalan dari live" question bubble, pill cards with swapping notes, sparkle sweeps,
+butter-yellow Patrick Hand captions, smooth zooms with dissolved jump cuts, ducked music bed + SFX, 1.1x speed).
+
+| comp | topic |
+|---|---|
+| LiveQA01 | Nak repair skin barrier pakai apa? |
+| LiveQA02 | Skip sunscreen = parut "patah balik" (animated staircase) |
+| LiveQA03 | Mana patut invest duit dalam skincare? |
+| LiveQA04 | Jerawat besar bernanah? Jumpa doktor |
+| LiveQA05 | Parut baru vs parut lama: serum mana? |
+| LiveQA06 | Berapa lama baru nampak kesan? |
+| LiveQA07 | Jangan gosok muka hari-hari (kisah customer) |
+| LiveQA08 | Cara bancuh OTMS: tekstur yang betul |
+| LiveQA09 | 3 cara hilangkan kuning lepas OTMS (tip sheet mask) |
+| LiveQA10 | Ibu mengandung / remaja boleh pakai OTMS? |
+
+- `src/live/LiveClip.tsx` – the reusable clip template; `src/live/clips.ts` – per-clip design (hook, question, cards, notes, emphasis)
+- `src/live/data/clipNN.json` – generated: duration, jump cuts, word-synced captions (cut-clip seconds)
+- `scripts/live/clips.json` – which live moments each clip keeps (by first/last phrase), crop, blur boxes over the burned-in live overlays, caption fixes
+- `scripts/live/transcribe_windows.py` – Whisper large-v3 word timings for windows of the live (Malay)
+- `scripts/live/cut_clip.py` – cuts/crops/blurs one clip into `public/live/clipNN.{mp4,wav}` and writes its captions
+
+```bash
+python3 scripts/make_audio.py public/audio          # music bed + SFX
+python3 scripts/live/transcribe_windows.py live.mp4 words 4 $(tail -1 scripts/live/windows.txt)
+python3 scripts/live/cut_clip.py live.mp4 scripts/live/clips.json clip01 public words src/live/data
+CAPTIONS_ONLY=1 python3 scripts/live/cut_clip.py ...  # re-time captions without re-encoding
+npx remotion render src/index.ts LiveQA01 out/LiveQA01.mp4 --codec h264 --crf 18 --audio-bitrate 192k
+```
