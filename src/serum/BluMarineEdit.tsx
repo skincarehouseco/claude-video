@@ -71,8 +71,8 @@ const MOVES: Move[] = [
   {a: 42.14, b: 43.84, kind: 'punch', to: 1.15, origin: '50% 52%'}, // "please try this" — towards the bottles in her hands
 ];
 // behind-the-head typography (speaker matte on top)
+const HOOK: [number, number] = [0, 2.88]; // hook text sits on top of the footage (no cut-out in the intro)
 const MATTE: [number, number][] = [
-  [0, 2.88], // hook: TINY BUMPS?
   [10.46, 12.64], // literally EVERYTHING
   [36.6, 37.72], // from DAY TO DAY
 ];
@@ -298,28 +298,12 @@ const BehindLayer: React.FC = () => {
     <>
       {on(t, ...MATTE[0]) && (
         <Col top={236} width={960}>
-          <Mo a={0} kind="none"><Txt style={heavy(72)}>Struggle with</Txt></Mo>
-          <Mo a={0} kind="emerge" style={{marginTop: 6}}><Txt style={heavy(140, BLUE)}>Tiny</Txt></Mo>
-          {after(t, 0.13) && (
-            <Mo a={0.13} kind="emerge" style={{position: 'relative'}}>
-              <Txt style={heavy(140, BLUE)}>Bumps?</Txt>
-              {after(t, 1.26) && (
-                <Mo a={1.26} kind="pop" style={{position: 'absolute', left: '100%', top: 8, marginLeft: 12}}>
-                  <Deco style={{fontFamily: EMOJI, fontSize: 110, lineHeight: 1}}>👀</Deco>
-                </Mo>
-              )}
-            </Mo>
-          )}
-        </Col>
-      )}
-      {on(t, ...MATTE[1]) && (
-        <Col top={236} width={960}>
           {!after(t, 11.34) && <Mo a={10.46} kind="rise"><Txt style={heavy(96)}>Dah try</Txt></Mo>}
           {after(t, 11.34) && <Mo a={11.34} kind="stamp"><Txt style={heavy(92)}>literally</Txt></Mo>}
           {after(t, 11.72) && <Mo a={11.72} kind="emerge" style={{marginTop: 4}}><Txt style={heavy(112, BLUE)}>everything</Txt></Mo>}
         </Col>
       )}
-      {on(t, ...MATTE[2]) && (
+      {on(t, ...MATTE[1]) && (
         <Col top={236} width={960}>
           {after(t, 36.8) && <Mo a={36.8} kind="slideL"><Txt style={heavy(150, BLUE)}>Day</Txt></Mo>}
           {after(t, 37.06) && <Mo a={37.06} kind="slideR"><Txt style={heavy(150)}>to day</Txt></Mo>}
@@ -348,6 +332,21 @@ const TopZone: React.FC = () => {
           )}
         </Deco>
         </Mo>
+      )}
+      {on(t, ...HOOK) && (
+        <Col top={236} width={960}>
+          <Mo a={0} kind="none">
+            <Txt style={heavy(68)}>Struggle with</Txt>
+          </Mo>
+          <Mo a={0} kind="pop" style={{marginTop: 6, position: 'relative'}}>
+            <Txt style={heavy(112, BLUE)}>Tiny bumps?</Txt>
+            {after(t, 1.26) && (
+              <Mo a={1.26} kind="pop" style={{position: 'absolute', right: 10, top: -78}}>
+                <Deco style={{fontFamily: EMOJI, fontSize: 72, lineHeight: 1}}>👀</Deco>
+              </Mo>
+            )}
+          </Mo>
+        </Col>
       )}
       {MEMES.filter((m) => on(t, m.a, m.b)).map((m) => (
         <Mo key={m.a} a={m.a} kind="pop" style={{position: 'absolute', top: 236, left: CX - 285, width: 570}}>
