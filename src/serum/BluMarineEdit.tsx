@@ -79,8 +79,21 @@ const MATTE: [number, number][] = [
 type Photo = {a: number; b: number; src: string; pos?: string; red?: boolean; emoji?: string};
 const PHOTOS: Photo[] = [
   {a: 12.64, b: 13.42, src: 'clay_crop.jpg', pos: '50% 50%'},
-  {a: 13.42, b: 16.32, src: 'acid_crop.jpg', pos: '50% 50%', red: true, emoji: '🙅‍♀️'},
+  {a: 13.42, b: 15.14, src: 'acid_crop.jpg', pos: '50% 50%', red: true, emoji: '🙅‍♀️'},
+  // real skin close-ups (Wikimedia Commons, see assets/CREDITS.txt)
+  {a: 2.88, b: 5.06, src: 'comedones_crop.jpg', pos: '50% 50%', emoji: '😩'},
+  {a: 39.98, b: 42.14, src: 'milia_crop.jpg', pos: '50% 50%', red: true, emoji: '😭'},
 ];
+// meme cards: white caption bar over a reaction photo (CC0)
+type Meme = {a: number; b: number; src: string; text: string[]};
+const MEMES: Meme[] = [
+  {a: 7.5, b: 10.16, src: 'meme_sideeye.jpg', text: ['Me: dah double cleanse', 'The last few bumps:']},
+  {a: 15.14, b: 16.32, src: 'meme_facepalm.jpg', text: ['Me lepas try SEMUA 🥲']},
+  {a: 24.28, b: 25.7, src: 'meme_stare.jpg', text: ['Kawan I tengok', 'muka I closely:']},
+  {a: 28.08, b: 29.8, src: 'meme_smug.jpg', text: ['Me bila kawan', 'perasan 😌💅']},
+];
+// intro: magnifier on a real close-up of tiny bumps
+const ZOOM: [number, number] = [0.3, 2.88];
 type Part = {at: number; text: string};
 type Block = {a: number; b: number; title: string; lines?: Part[][]};
 const BLOCKS: Block[] = [
@@ -125,6 +138,8 @@ const POPS = Array.from(
     [
       0, 1.26, 1.88, 10.46, 11.34, 11.72, 36.6, 36.8, 37.06,
       ...PHOTOS.map((p) => p.a),
+      ...MEMES.map((m) => m.a),
+      ZOOM[0],
       ...BLOCKS.flatMap((b) => [b.a, ...(b.lines ?? []).flat().map((p) => p.at)]),
       ...NAME.map((n) => n[0]),
       FACTS_AT[0],
@@ -283,13 +298,13 @@ const BehindLayer: React.FC = () => {
     <>
       {on(t, ...MATTE[0]) && (
         <Col top={236} width={960}>
-          {!after(t, 1.26) && <Mo a={0} kind="none"><Txt style={heavy(96)}>Struggle with</Txt></Mo>}
-          {after(t, 1.26) && <Mo a={1.26} kind="emerge"><Txt style={heavy(128, BLUE)}>Tiny</Txt></Mo>}
-          {after(t, 1.44) && (
-            <Mo a={1.44} kind="emerge" style={{position: 'relative'}}>
-              <Txt style={heavy(128, BLUE)}>Bumps?</Txt>
-              {after(t, 1.88) && (
-                <Mo a={1.88} kind="pop" style={{position: 'absolute', left: '100%', top: 8, marginLeft: 12}}>
+          <Mo a={0} kind="none"><Txt style={heavy(72)}>Struggle with</Txt></Mo>
+          <Mo a={0} kind="emerge" style={{marginTop: 6}}><Txt style={heavy(140, BLUE)}>Tiny</Txt></Mo>
+          {after(t, 0.13) && (
+            <Mo a={0.13} kind="emerge" style={{position: 'relative'}}>
+              <Txt style={heavy(140, BLUE)}>Bumps?</Txt>
+              {after(t, 1.26) && (
+                <Mo a={1.26} kind="pop" style={{position: 'absolute', left: '100%', top: 8, marginLeft: 12}}>
                   <Deco style={{fontFamily: EMOJI, fontSize: 110, lineHeight: 1}}>👀</Deco>
                 </Mo>
               )}
@@ -332,6 +347,30 @@ const TopZone: React.FC = () => {
             </Mo>
           )}
         </Deco>
+        </Mo>
+      )}
+      {MEMES.filter((m) => on(t, m.a, m.b)).map((m) => (
+        <Mo key={m.a} a={m.a} kind="pop" style={{position: 'absolute', top: 236, left: CX - 285, width: 570}}>
+          <div style={{transform: `rotate(${MEMES.indexOf(m) % 2 ? 1.5 : -1.5}deg)`, background: '#fff', borderRadius: 14, overflow: 'hidden', boxShadow: '0 8px 22px rgba(0,0,0,0.35)'}}>
+            <div style={{padding: '14px 20px 12px', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+              {m.text.map((l) => (
+                <Txt key={l} style={{fontFamily: `${FONT}, ${EMOJI}`, fontWeight: 800, fontSize: 42, lineHeight: 1.18, color: '#111', whiteSpace: 'nowrap'}}>{l}</Txt>
+              ))}
+            </div>
+            <Deco style={{width: 570, height: 323}}>
+              <Img src={staticFile(`serum/assets/${m.src}`)} style={{width: 570, height: 323, objectFit: 'cover', display: 'block'}} />
+            </Deco>
+          </div>
+        </Mo>
+      ))}
+      {on(t, ...ZOOM) && (
+        <Mo a={ZOOM[0]} kind="pop" style={{position: 'absolute', top: 1040, left: CX - 190, width: 380, height: 380}}>
+          <Deco style={{position: 'relative', width: 380, height: 380}}>
+            <div style={{position: 'absolute', left: 300, top: 300, width: 46, height: 150, background: '#2b2b2b', borderRadius: 20, transform: 'rotate(-45deg)', transformOrigin: '50% 0%'}} />
+            <div style={{width: 380, height: 380, borderRadius: '50%', border: '12px solid #fff', boxShadow: '0 8px 24px rgba(0,0,0,0.4)', overflow: 'hidden', boxSizing: 'border-box'}}>
+              <Img src={staticFile('serum/assets/bumps_zoom.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1 + 0.12 * Math.min(1, (t - ZOOM[0]) / 2.5)})`}} />
+            </div>
+          </Deco>
         </Mo>
       )}
       {NAME.filter(([a, b]) => on(t, a, b)).map(([a]) => (
