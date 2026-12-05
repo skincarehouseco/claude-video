@@ -660,7 +660,7 @@ const LiveCaptions: React.FC<{chunks: Chunk[]}> = ({chunks}) => {
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
-            columnGap: 14,
+            columnGap: 26,
             rowGap: 2,
           }}
         >
