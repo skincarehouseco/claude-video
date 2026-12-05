@@ -14,7 +14,7 @@ import {
 } from 'remotion';
 import {Check, Cross, Droplet, Heart, Moon, Plus, Shield, Sparkle, Sun, Warn} from '../Icons';
 import {SparkleSweep} from '../Overlays';
-import {C, captionFont, FPS, pixelFont, roundFont, SAFE, SAFE_CENTER_X, serifFont} from '../theme';
+import {C, FPS, liveCaptionFont, pixelFont, roundFont, SAFE, SAFE_CENTER_X, serifFont} from '../theme';
 import {Card, Chunk, ClipData, ClipDesign, Note, NoteIcon} from './types';
 
 /*
@@ -620,6 +620,15 @@ const Camera: React.FC<{data: ClipData; design: ClipDesign}> = ({data, design}) 
 /* ---------------- captions (identical look to src/Captions.tsx) ---------------- */
 const CAPTION_CENTER_Y = 1330;
 const CAPTION_WIDTH = 820;
+// solid dark outline (ring of hard shadows) + soft drop shadow: reads on any background
+const CAPTION_OUTLINE = [
+  ...Array.from({length: 16}, (_, i) => {
+    const a = (i / 16) * Math.PI * 2;
+    return `${(Math.cos(a) * 5).toFixed(1)}px ${(Math.sin(a) * 5).toFixed(1)}px 0 #141012`;
+  }),
+  '0 7px 0 #141012',
+  '0 8px 16px rgba(0,0,0,0.5)',
+].join(', ');
 const LiveCaptions: React.FC<{chunks: Chunk[]}> = ({chunks}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -651,34 +660,27 @@ const LiveCaptions: React.FC<{chunks: Chunk[]}> = ({chunks}) => {
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
-            columnGap: 16,
-            padding: '6px 30px 12px',
-            borderRadius: 30,
-            background: 'rgba(72,50,56,0.52)',
-            backdropFilter: 'blur(8px)',
-            boxShadow: '0 6px 22px rgba(40,25,30,0.25), inset 0 0 0 2px rgba(255,240,166,0.18)',
+            columnGap: 14,
+            rowGap: 2,
           }}
         >
           {chunk.words.map((w, i) => {
             const active = t >= w.start - 0.04 && t < w.end + 0.06;
-            const said = t >= w.start - 0.04;
             const wf = frame - sec(w.start - 0.04);
             const bump = active ? spring({frame: wf, fps, config: {damping: 10, stiffness: 260, mass: 0.4}}) : 0;
             return (
               <span
                 key={i}
                 style={{
-                  fontFamily: captionFont,
-                  fontWeight: 400,
-                  fontSize: 70,
-                  lineHeight: 1.15,
-                  letterSpacing: 0.5,
-                  color: active ? C.cream : C.butter,
-                  opacity: said ? 1 : 0.82,
+                  fontFamily: liveCaptionFont,
+                  fontWeight: 800,
+                  fontSize: 62,
+                  lineHeight: 1.18,
+                  letterSpacing: -0.5,
+                  color: active ? '#FFE14D' : '#FFFFFF',
                   display: 'inline-block',
                   transform: `translateY(${-bump * 4}px) scale(${1 + bump * 0.06})`,
-                  textShadow:
-                    '0 2px 0 rgba(91,70,54,0.85), 0 -1px 0 rgba(91,70,54,0.5), 1px 0 0 rgba(91,70,54,0.5), -1px 0 0 rgba(91,70,54,0.5), 0 4px 14px rgba(40,25,30,0.55)',
+                  textShadow: CAPTION_OUTLINE,
                 }}
               >
                 {w.text}

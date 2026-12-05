@@ -6,12 +6,13 @@ const FONTS: [string, string, string][] = [
   ['WhimsyPixel', 'fonts/PixelifySans.ttf', 'normal'],
   ['WhimsySerif', 'fonts/PlayfairDisplay-Italic.ttf', 'italic'],
   ['WhimsyRound', 'fonts/Fredoka.ttf', 'normal'],
+  ['LiveCaption', 'fonts/Montserrat.ttf', 'normal'],
 ];
 if (typeof window !== 'undefined' && 'FontFace' in window) {
   const handle = delayRender('Loading fonts', {timeoutInMilliseconds: 120000, retries: 2});
   Promise.all(
     FONTS.map(([family, file, style]) => {
-      const face = new FontFace(family, `url(${staticFile(file)})`, {weight: family === 'WhimsyRound' ? '300 700' : '400', style});
+      const face = new FontFace(family, `url(${staticFile(file)})`, {weight: family === 'WhimsyRound' ? '300 700' : family === 'LiveCaption' ? '100 900' : '400', style});
       return face.load().then((f) => document.fonts.add(f));
     }),
   )
@@ -38,6 +39,8 @@ export const pixelFont = 'WhimsyPixel';
 export const serifFont = 'WhimsySerif';
 // Clean, modern rounded sans for ingredient names + info notes
 export const roundFont = 'WhimsyRound';
+// Clean bold sans for the live Q&A captions (Montserrat, variable weight)
+export const liveCaptionFont = 'LiveCaption';
 
 export const C = {
   butter: '#FFF0A6', // soft butter yellow (captions)
