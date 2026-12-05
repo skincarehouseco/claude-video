@@ -7,6 +7,7 @@ clips.json entry:
   "keep": [[window, "first words", "last words"], ...]   kept phrases, in playback order
   "crop": [x, y, w, h]              9:16 window in the 720x1440 live frame (default 520x924 at 20,236)
   "blur": [[x, y, w, h], ...]       live-frame boxes to blur (burned-in live banners)
+  "banner": {"src": [x,y,w,h], "dst": [x,y,w]}   keep the live's promo banner sharp, re-placed in the output frame
   "fix": {"heard": "correct", "word@1459.7": "word?"}  caption fixes (all / one occurrence);  "drop": ["um"] words never shown
 
 Writes <public_dir>/live/<id>.mp4 (1080x1920, 30 fps, no audio), <public_dir>/live/<id>.wav (cleaned voice) and
@@ -39,6 +40,7 @@ for win, a, b, *opt in clip["keep"]:
     keep.append([round(s0, 2), round(e0, 2)])
 print(cid, "keep", keep)
 x, y, cw, ch = clip.get("crop", [20, 236, 520, 924])
+banner = clip.get("banner")  # {"src": [x, y, w, h] in the live frame, "dst": [x, y, w] in the 1080x1920 output}
 
 # ---------- video: crop 540x960 -> 1080x1920, blur burned-in banners, 30 fps ----------
 def build_graph(boxes):
@@ -54,8 +56,25 @@ def build_graph(boxes):
         mask_inputs += ["-loop", "1", "-i", mp]
         vf.append(f"[v{i}]split[base{i}][b{i}];[b{i}]crop={bw}:{bh}:{bx}:{by},gblur=sigma=38:steps=3,format=yuva420p[bb{i}];"
                   f"[{i + 1}:v]format=gray[m{i}];[bb{i}][m{i}]alphamerge[bm{i}];[base{i}][bm{i}]overlay={bx}:{by}:shortest=1[v{i+1}]")
-    post = f"crop={cw}:{ch}:{x}:{y},scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,fps=30,format=yuv420p"
-    return ";".join(["[0:v]null[v0]"] + vf + [f"[v{len(vf)}]{post}[vout]"]), mask_inputs
+    post = f"crop={cw}:{ch}:{x}:{y},scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,fps=30"
+    n = len(vf)
+    if not banner:
+        return ";".join(["[0:v]null[v0]"] + vf + [f"[v{n}]{post},format=yuv420p[vout]"]), mask_inputs
+    # keep the live's own promo banner sharp: lift it from the un-blurred frame, scale it into the top of
+    # the 9:16 frame and feather it over the frosted band (graphics move below it, see LiveClip topY)
+    (sx, sy, sw, sh), (dx, dy, dw) = banner["src"], banner["dst"]
+    dh = round(dw * sh / sw / 2) * 2
+    FB = 16
+    m = Image.new("L", (dw, dh), 0)
+    ImageDraw.Draw(m).rounded_rectangle([FB, FB, dw - 1 - FB, dh - 1 - FB], radius=28, fill=255)
+    mp = os.path.join(tempfile.gettempdir(), f"{cid}_banner_{dw}x{dh}.png")
+    m.filter(ImageFilter.GaussianBlur(FB / 2.3)).save(mp)
+    mask_inputs += ["-loop", "1", "-i", mp]
+    return ";".join(["[0:v]split[v0][bsrc]"] + vf + [
+        f"[v{n}]{post}[main]",
+        f"[bsrc]crop={sw}:{sh}:{sx}:{sy},scale={dw}:{dh}:flags=lanczos,unsharp=5:5:0.5,fps=30,format=yuva420p[bn]",
+        f"[{n + 1}:v]format=gray[bm]", "[bn][bm]alphamerge[ba]",
+        f"[main][ba]overlay={dx}:{dy}:shortest=1,format=yuv420p[vout]"]), mask_inputs
 
 def boxes_for(t):
     """the live's overlay layout changed during the stream: "blur_from": [[t, boxes], ...] overrides "blur" from t on"""

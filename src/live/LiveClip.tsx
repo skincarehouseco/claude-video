@@ -24,8 +24,8 @@ import {Card, Chunk, ClipData, ClipDesign, Note, NoteIcon} from './types';
  */
 
 /* ---------------- per-clip timing context ---------------- */
-type Ctx = {speed: number; sec: (s: number) => number; srcTime: (f: number) => number; total: number};
-const ClipCtx = createContext<Ctx>({speed: 1, sec: (s) => s * FPS, srcTime: (f) => f / FPS, total: 1});
+type Ctx = {speed: number; sec: (s: number) => number; srcTime: (f: number) => number; total: number; topY: number; topScale: number};
+const ClipCtx = createContext<Ctx>({speed: 1, sec: (s) => s * FPS, srcTime: (f) => f / FPS, total: 1, topY: 0, topScale: 1});
 const useClip = () => useContext(ClipCtx);
 export const clipFrames = (d: ClipData, design: ClipDesign) => Math.round((d.duration * FPS) / design.speed);
 
@@ -54,6 +54,7 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const headingShadow = '0 3px 0 rgba(91,70,54,0.75), 0 6px 22px rgba(40,25,30,0.5)';
 const TOP_ZONE_Y = SAFE.top + 6;
 const ZONE_W = SAFE.right - SAFE.left;
+const BANNER_BOTTOM = 400; // must match the banner "dst" box in scripts/live/clips.json (y + height)
 
 const icon = (k: NoteIcon | undefined, size = 44) => {
   switch (k) {
@@ -83,19 +84,21 @@ const icon = (k: NoteIcon | undefined, size = 44) => {
 /* ---------------- top-zone building blocks ---------------- */
 const TopZone: React.FC<{children: React.ReactNode}> = ({children}) => {
   const ex = useExit();
+  const {topY, topScale} = useClip();
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <div
         style={{
           position: 'absolute',
-          top: TOP_ZONE_Y,
+          top: topY,
           left: SAFE.left,
           width: ZONE_W,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           opacity: ex,
-          transform: `scale(${0.9 + 0.1 * ex}) translateY(${(1 - ex) * -24}px)`,
+          transform: `scale(${(0.9 + 0.1 * ex) * topScale}) translateY(${(1 - ex) * -24}px)`,
+          transformOrigin: '50% 0%',
         }}
       >
         {children}
@@ -768,6 +771,9 @@ export const LiveClip: React.FC<{data: ClipData; design: ClipDesign}> = ({data, 
       sec: (s: number) => Math.round((s * FPS) / speed),
       srcTime: (f: number) => (f / FPS) * speed,
       total: clipFrames(data, design),
+      // clips that keep the live's FREE BOWL banner (baked into the cut, top of frame) push the graphics below it
+      topY: design.banner ? BANNER_BOTTOM + 14 : TOP_ZONE_Y,
+      topScale: design.banner ? 0.86 : 1,
     };
   }, [data, design]);
   const {sec} = ctx;

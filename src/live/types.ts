@@ -30,6 +30,7 @@ export type Card = {
 export type ClipDesign = {
   id: string;
   speed: number;
+  banner?: boolean; // the cut keeps the live's FREE BOWL banner at the top; graphics move below it
   hook: [string, string]; // two lines, pixel font
   hookSub: string; // serif italic line under the hook
   hookEnd: number;

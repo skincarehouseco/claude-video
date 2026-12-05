@@ -269,7 +269,7 @@ const designs: ClipDesign[] = [
         from: 23.7,
         to: 30.3,
         label: 'favourite dia',
-        a: ['Yello Snowmeric', C.butter],
+        a: ['Yello Snowmeric Serum', C.butter],
         kind: 'solo',
         icon: 'sparkle',
         notes: [{at: 24.8, text: 'paling laju nampak efek', color: C.mint, icon: 'check'}],
@@ -331,6 +331,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip07',
     speed: SPEED,
+    banner: true,
     hook: ['pakai hari-hari', 'jerawat naik?'],
     hookSub: 'kisah customer',
     hookEnd: 3.6,
@@ -390,6 +391,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip08',
     speed: SPEED,
+    banner: true,
     hook: ['cara bancuh', 'OTMS'],
     hookSub: 'tekstur yang betul',
     hookEnd: 2.4,
@@ -459,6 +461,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip09',
     speed: SPEED,
+    banner: true,
     hook: ['kuning lepas', 'pakai OTMS?'],
     hookSub: '3 cara hilangkan',
     hookEnd: 2.0,
@@ -521,6 +524,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip10',
     speed: SPEED,
+    banner: true,
     hook: ['mengandung', 'boleh pakai?'],
     hookSub: 'Yello OTMS',
     hookEnd: 2.85,
