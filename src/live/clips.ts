@@ -331,7 +331,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip07',
     speed: SPEED,
-    banner: true,
+    layout: {topY: 1085, topScale: 0.8, captionY: 1430},
     hook: ['pakai hari-hari', 'jerawat naik?'],
     hookSub: 'kisah customer',
     hookEnd: 3.6,
@@ -391,7 +391,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip08',
     speed: SPEED,
-    banner: true,
+    layout: {topY: 985, topScale: 0.8, captionY: 1430},
     hook: ['cara bancuh', 'OTMS'],
     hookSub: 'tekstur yang betul',
     hookEnd: 2.4,
@@ -461,7 +461,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip09',
     speed: SPEED,
-    banner: true,
+    layout: {topY: 1085, topScale: 0.8, captionY: 1430},
     hook: ['kuning lepas', 'pakai OTMS?'],
     hookSub: '3 cara hilangkan',
     hookEnd: 2.0,
@@ -524,7 +524,7 @@ const designs: ClipDesign[] = [
   {
     id: 'clip10',
     speed: SPEED,
-    banner: true,
+    layout: {topY: 1085, topScale: 0.8, captionY: 1430},
     hook: ['mengandung', 'boleh pakai?'],
     hookSub: 'Yello OTMS',
     hookEnd: 2.85,

@@ -24,8 +24,8 @@ import {Card, Chunk, ClipData, ClipDesign, Note, NoteIcon} from './types';
  */
 
 /* ---------------- per-clip timing context ---------------- */
-type Ctx = {speed: number; sec: (s: number) => number; srcTime: (f: number) => number; total: number; topY: number; topScale: number};
-const ClipCtx = createContext<Ctx>({speed: 1, sec: (s) => s * FPS, srcTime: (f) => f / FPS, total: 1, topY: 0, topScale: 1});
+type Ctx = {speed: number; sec: (s: number) => number; srcTime: (f: number) => number; total: number; topY: number; topScale: number; captionY: number};
+const ClipCtx = createContext<Ctx>({speed: 1, sec: (s) => s * FPS, srcTime: (f) => f / FPS, total: 1, topY: 0, topScale: 1, captionY: 1330});
 const useClip = () => useContext(ClipCtx);
 export const clipFrames = (d: ClipData, design: ClipDesign) => Math.round((d.duration * FPS) / design.speed);
 
@@ -54,7 +54,6 @@ const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const headingShadow = '0 3px 0 rgba(91,70,54,0.75), 0 6px 22px rgba(40,25,30,0.5)';
 const TOP_ZONE_Y = SAFE.top + 6;
 const ZONE_W = SAFE.right - SAFE.left;
-const BANNER_BOTTOM = 400; // must match the banner "dst" box in scripts/live/clips.json (y + height)
 
 const icon = (k: NoteIcon | undefined, size = 44) => {
   switch (k) {
@@ -624,7 +623,7 @@ const CAPTION_WIDTH = 820;
 const LiveCaptions: React.FC<{chunks: Chunk[]}> = ({chunks}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const {sec, srcTime} = useClip();
+  const {sec, srcTime, captionY} = useClip();
   const t = srcTime(frame);
   const chunk = chunks.find((c) => t >= c.start - 0.05 && t < c.end);
   if (!chunk) return null;
@@ -638,7 +637,7 @@ const LiveCaptions: React.FC<{chunks: Chunk[]}> = ({chunks}) => {
           position: 'absolute',
           left: SAFE_CENTER_X - CAPTION_WIDTH / 2,
           width: CAPTION_WIDTH,
-          top: CAPTION_CENTER_Y - 60,
+          top: captionY - 60,
           minHeight: 120,
           display: 'flex',
           justifyContent: 'center',
@@ -771,9 +770,10 @@ export const LiveClip: React.FC<{data: ClipData; design: ClipDesign}> = ({data, 
       sec: (s: number) => Math.round((s * FPS) / speed),
       srcTime: (f: number) => (f / FPS) * speed,
       total: clipFrames(data, design),
-      // clips that keep the live's FREE BOWL banner (baked into the cut, top of frame) push the graphics below it
-      topY: design.banner ? BANNER_BOTTOM + 14 : TOP_ZONE_Y,
-      topScale: design.banner ? 0.86 : 1,
+      // live-look clips keep the live's own banner at the top, so the graphics sit under the face instead
+      topY: design.layout?.topY ?? TOP_ZONE_Y,
+      topScale: design.layout?.topScale ?? 1,
+      captionY: design.layout?.captionY ?? CAPTION_CENTER_Y,
     };
   }, [data, design]);
   const {sec} = ctx;
