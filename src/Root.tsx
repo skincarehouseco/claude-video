@@ -7,6 +7,7 @@ import {DURATION as YELLOW_DURATION} from './yellow/theme';
 import {OtmsTest, TEST_DURATION} from './otms/TestEdit';
 import {OtmsEdit, OTMS_DURATION} from './otms/OtmsEdit';
 import {BluMarineEdit, BLUMARINE_DURATION} from './serum/BluMarineEdit';
+import {LashEdit, LASH_DURATION} from './lash/LashEdit';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -24,5 +25,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Kayman BluMarine tiny-bumps video + QC */}
     <Composition id="BluMarineEdit" component={BluMarineEdit} durationInFrames={BLUMARINE_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
     <Composition id="BluMarineQC" component={BluMarineEdit} durationInFrames={BLUMARINE_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+    {/* Pestana Jelly-Oil lash education video + QC */}
+    <Composition id="LashEdit" component={LashEdit} durationInFrames={LASH_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    <Composition id="LashQC" component={LashEdit} durationInFrames={LASH_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
   </>
 );
