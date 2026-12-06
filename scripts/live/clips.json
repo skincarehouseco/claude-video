@@ -772,5 +772,380 @@
    640,
    1138
   ]
+ },
+ {
+  "id": "clip11",
+  "windows": [
+   "wE"
+  ],
+  "crop": [
+   40,
+   220,
+   640,
+   1138
+  ],
+  "blur": [],
+  "keep": [
+   [
+    "wE",
+    "Dia kata original ke",
+    "sebab murah"
+   ],
+   [
+    "wE",
+    "Muntang muntang kita bagi",
+    "ragu ragu"
+   ],
+   [
+    "wE",
+    "Okey jangan risau tau",
+    "original awak"
+   ],
+   [
+    "wE",
+    "Saya bagi awak packaging baru",
+    "expired date"
+   ],
+   [
+    "wE",
+    "saya ada letter of",
+    "authorization"
+   ],
+   [
+    "wE",
+    "saya ada gambar dengan",
+    "dengan founder",
+    702
+   ],
+   [
+    "wE",
+    "Kalau fake mana datang",
+    "sayang"
+   ],
+   [
+    "wE",
+    "Kenapa murah",
+    "banyak orang tanya"
+   ],
+   [
+    "wE",
+    "Kalau saya jual harga",
+    "awak beli dengan HQ",
+    741
+   ],
+   [
+    "wE",
+    "Ada extra free gift",
+    "lebih customer"
+   ],
+   [
+    "wE",
+    "So dekat sini kita orang korbankan",
+    "margin kita orang"
+   ],
+   [
+    "wE",
+    "It's marketing lah",
+    "sikit customer"
+   ],
+   [
+    "wE",
+    "Okay jangan risau kita punya",
+    "original",
+    780
+   ]
+  ],
+  "fix": {
+   "Muntang": "Mentang",
+   "-muntang,": "-mentang,",
+   "awak.@681.9": "awak!",
+   "sebab@667.9": "sebab",
+   "Seal.": "Sealed.",
+   "date.": "date.",
+   "HQ?@745.4": "HQ?",
+   "tanya.@733.1": "tanya.",
+   "attract.": "",
+   "murah?@730.8": "murah?",
+   "original.@781.6": "original!",
+   "Ha@731.5": "",
+   "ha@731.6": "",
+   "soalan@731.8": "Soalan"
+  },
+  "drop": []
+ },
+ {
+  "id": "clip12",
+  "windows": [
+   "wV",
+   "wX"
+  ],
+  "blur": [
+   [
+    0,
+    300,
+    204,
+    200
+   ],
+   [
+    0,
+    560,
+    184,
+    136
+   ]
+  ],
+  "keep": [
+   [
+    "wV",
+    "kalau you tak pernah pakai vitamin",
+    "beli dulu"
+   ],
+   [
+    "wV",
+    "Sebab dia punya vitamin C",
+    "Tinggi"
+   ],
+   [
+    "wV",
+    "saya ada tim marketing",
+    "best kan"
+   ],
+   [
+    "wV",
+    "Tapi dia tak pernah pakai serum",
+    "sebelum ni"
+   ],
+   [
+    "wV",
+    "Dia tak pakai vitamin C lah",
+    "naik jerawat"
+   ],
+   [
+    "wV",
+    "So yang ni untuk orang",
+    "dah biasa"
+   ],
+   [
+    "wX",
+    "Bagus untuk orang ada jeragat",
+    "sangat sangat degil"
+   ]
+  ],
+  "fix": {
+   "kalau@2005.3": "Kalau",
+   "persen": "",
+   "tim": "team",
+   "lima": "15%",
+   "belas": "",
+   "C@2006.9": "C",
+   "degil.": "degil."
+  },
+  "drop": []
+ },
+ {
+  "id": "clip13",
+  "windows": [
+   "wP"
+  ],
+  "crop": [
+   40,
+   190,
+   640,
+   1138
+  ],
+  "blur": [],
+  "keep": [
+   [
+    "wP",
+    "Kalau pakai OTMS ni pedih",
+    "normal ke"
+   ],
+   [
+    "wP",
+    "Normal kalau you ada jerawat",
+    "ada jerawat"
+   ],
+   [
+    "wP",
+    "siapa yang ada luka",
+    "untuk pedih"
+   ],
+   [
+    "wP",
+    "Sebab dalam ni ada garam",
+    "garam Pedih"
+   ],
+   [
+    "wP",
+    "Kalau you gosok takut",
+    "ada irritation"
+   ],
+   [
+    "wP",
+    "Jangan tekan muka",
+    "muka jangan"
+   ],
+   [
+    "wP",
+    "Letak tangan atas muka",
+    "je tangan"
+   ]
+  ],
+  "fix": {
+   "bum": "bump",
+   "Mengelupas": "mengelupas,",
+   "-lupas": "",
+   "jerawat@4007.2": "jerawat,",
+   "pedih@4008.4": "pedih.",
+   "garam@4012.0": "garam.",
+   "garam@4013.6": "garam,",
+   "Pedih@4014.0": "pedih.",
+   "-luka": "-luka,",
+   "jangan.": "jangan.",
+   "siapa@4001.8": "Siapa"
+  },
+  "drop": []
+ },
+ {
+  "id": "clip14",
+  "windows": [
+   "wTm"
+  ],
+  "crop": [
+   24,
+   236,
+   504,
+   896
+  ],
+  "blur": [
+   [
+    0,
+    236,
+    720,
+    250
+   ]
+  ],
+  "keep": [
+   [
+    "wTm",
+    "Kalau kulit rasa panas",
+    "kenapa"
+   ],
+   [
+    "wTm",
+    "Selalunya kalau you pakai produk",
+    "sekejap sahaja"
+   ],
+   [
+    "wTm",
+    "tu ada masalah skin barrier",
+    "dekat situ"
+   ],
+   [
+    "wTm",
+    "maybe skin barrier time",
+    "tak okay ke"
+   ],
+   [
+    "wTm",
+    "Kalau contoh you pakai skincare",
+    "tak rasa panas dah"
+   ],
+   [
+    "wTm",
+    "Kalau macam tu selalunya",
+    "tak okay"
+   ]
+  ],
+  "fix": {
+   "Ah,": "",
+   "pedas": "",
+   "Pedih": "pedih,",
+   "Lepas@4724.5": "",
+   "Tapi@4723.5": "tapi",
+   "je@4724.5": "je.",
+   "absorb": "absorb,",
+   "Dah@4726.5": "dah",
+   "dah@4727.5": "dah.",
+   "kenapa": "kenapa?",
+   "macam@4722.0": "macam,",
+   "tu@4720.5": "tu",
+   "tu@4728.9": "tu,",
+   "Selalunya@4729.1": "selalunya",
+   "you.@4730.9": "you."
+  },
+  "drop": []
+ },
+ {
+  "id": "clip15",
+  "windows": [
+   "wM"
+  ],
+  "crop": [
+   24,
+   236,
+   504,
+   896
+  ],
+  "blur": [
+   [
+    0,
+    236,
+    720,
+    250
+   ]
+  ],
+  "keep": [
+   [
+    "wM",
+    "Macam mana nak hilangkan parut",
+    "kat pipi",
+    4860
+   ],
+   [
+    "wM",
+    "Parut dia tu parut merah",
+    "parut gelap"
+   ],
+   [
+    "wM",
+    "Sebenarnya kalau ikutkan",
+    "susah hilang"
+   ],
+   [
+    "wM",
+    "And then parut merah",
+    "jadi parut gelap"
+   ],
+   [
+    "wM",
+    "Untuk yang orang ada parut gelap",
+    "macam tu"
+   ],
+   [
+    "wM",
+    "Parut gelap yang degil",
+    "cukup kuat"
+   ],
+   [
+    "wM",
+    "You kena pergi cari",
+    "acid"
+   ],
+   [
+    "wM",
+    "Kalau macam saya",
+    "serum yang ni"
+   ]
+  ],
+  "fix": {
+   "agni": "",
+   "zarzublum": "Zarzou Bloom",
+   "snowmery.": "Snowmeric.",
+   "yellow@4895.4": "Yello",
+   "tranezimic": "tranexamic",
+   "pipi,@4862.1": "pipi,",
+   "degilnya": "degil"
+  },
+  "drop": []
  }
 ]

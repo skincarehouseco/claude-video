@@ -1,0 +1,479 @@
+{
+ "id": "clip13",
+ "duration": 25.14,
+ "cuts": [
+  2.12,
+  4.01,
+  10.97,
+  14.85,
+  19.97,
+  21.89
+ ],
+ "captions": [
+  {
+   "start": 0.06,
+   "end": 1.08,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 0.06,
+     "end": 0.22
+    },
+    {
+     "text": "pakai",
+     "start": 0.22,
+     "end": 0.44
+    },
+    {
+     "text": "OTMS",
+     "start": 0.44,
+     "end": 0.9
+    },
+    {
+     "text": "ni",
+     "start": 0.9,
+     "end": 1.08
+    }
+   ]
+  },
+  {
+   "start": 1.08,
+   "end": 2.22,
+   "words": [
+    {
+     "text": "pedih",
+     "start": 1.08,
+     "end": 1.4
+    },
+    {
+     "text": "normal",
+     "start": 1.4,
+     "end": 1.62
+    },
+    {
+     "text": "ke?",
+     "start": 1.62,
+     "end": 1.9
+    }
+   ]
+  },
+  {
+   "start": 2.22,
+   "end": 3.48,
+   "words": [
+    {
+     "text": "Normal",
+     "start": 2.22,
+     "end": 2.74
+    },
+    {
+     "text": "kalau",
+     "start": 2.74,
+     "end": 3.14
+    },
+    {
+     "text": "you",
+     "start": 3.14,
+     "end": 3.4
+    },
+    {
+     "text": "ada",
+     "start": 3.4,
+     "end": 3.48
+    }
+   ]
+  },
+  {
+   "start": 3.48,
+   "end": 4.11,
+   "words": [
+    {
+     "text": "jerawat.",
+     "start": 3.48,
+     "end": 3.88
+    }
+   ]
+  },
+  {
+   "start": 4.11,
+   "end": 5.09,
+   "words": [
+    {
+     "text": "Siapa",
+     "start": 4.11,
+     "end": 4.71
+    },
+    {
+     "text": "yang",
+     "start": 4.71,
+     "end": 4.91
+    },
+    {
+     "text": "ada",
+     "start": 4.91,
+     "end": 5.09
+    }
+   ]
+  },
+  {
+   "start": 5.09,
+   "end": 5.65,
+   "words": [
+    {
+     "text": "luka-luka,",
+     "start": 5.09,
+     "end": 5.65
+    }
+   ]
+  },
+  {
+   "start": 5.65,
+   "end": 6.95,
+   "words": [
+    {
+     "text": "muka",
+     "start": 5.65,
+     "end": 6.25
+    },
+    {
+     "text": "kering",
+     "start": 6.25,
+     "end": 6.79
+    },
+    {
+     "text": "yang",
+     "start": 6.79,
+     "end": 6.95
+    }
+   ]
+  },
+  {
+   "start": 6.95,
+   "end": 7.93,
+   "words": [
+    {
+     "text": "mengelupas,",
+     "start": 6.95,
+     "end": 7.43
+    }
+   ]
+  },
+  {
+   "start": 8.19,
+   "end": 9.35,
+   "words": [
+    {
+     "text": "baru",
+     "start": 8.19,
+     "end": 8.79
+    },
+    {
+     "text": "lepas",
+     "start": 8.79,
+     "end": 9.01
+    },
+    {
+     "text": "picit",
+     "start": 9.01,
+     "end": 9.35
+    }
+   ]
+  },
+  {
+   "start": 9.35,
+   "end": 9.75,
+   "words": [
+    {
+     "text": "jerawat,",
+     "start": 9.35,
+     "end": 9.75
+    }
+   ]
+  },
+  {
+   "start": 9.75,
+   "end": 11.41,
+   "words": [
+    {
+     "text": "normal",
+     "start": 9.75,
+     "end": 10.17
+    },
+    {
+     "text": "untuk",
+     "start": 10.17,
+     "end": 10.55
+    },
+    {
+     "text": "pedih.",
+     "start": 10.55,
+     "end": 10.93
+    }
+   ]
+  },
+  {
+   "start": 11.41,
+   "end": 12.33,
+   "words": [
+    {
+     "text": "Sebab",
+     "start": 11.41,
+     "end": 12.01
+    },
+    {
+     "text": "dalam",
+     "start": 12.01,
+     "end": 12.15
+    },
+    {
+     "text": "ni",
+     "start": 12.15,
+     "end": 12.29
+    },
+    {
+     "text": "ada",
+     "start": 12.29,
+     "end": 12.33
+    }
+   ]
+  },
+  {
+   "start": 12.33,
+   "end": 12.73,
+   "words": [
+    {
+     "text": "garam.",
+     "start": 12.33,
+     "end": 12.73
+    }
+   ]
+  },
+  {
+   "start": 12.73,
+   "end": 13.93,
+   "words": [
+    {
+     "text": "Awak-awak",
+     "start": 12.73,
+     "end": 13.31
+    },
+    {
+     "text": "luka",
+     "start": 13.31,
+     "end": 13.69
+    },
+    {
+     "text": "kena",
+     "start": 13.69,
+     "end": 13.93
+    }
+   ]
+  },
+  {
+   "start": 13.93,
+   "end": 14.33,
+   "words": [
+    {
+     "text": "garam,",
+     "start": 13.93,
+     "end": 14.33
+    }
+   ]
+  },
+  {
+   "start": 14.33,
+   "end": 14.91,
+   "words": [
+    {
+     "text": "pedih.",
+     "start": 14.33,
+     "end": 14.81
+    }
+   ]
+  },
+  {
+   "start": 14.91,
+   "end": 16.89,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 14.91,
+     "end": 15.37
+    },
+    {
+     "text": "you",
+     "start": 15.37,
+     "end": 15.63
+    },
+    {
+     "text": "gosok",
+     "start": 15.63,
+     "end": 16.23
+    },
+    {
+     "text": "takut",
+     "start": 16.29,
+     "end": 16.89
+    }
+   ]
+  },
+  {
+   "start": 16.89,
+   "end": 17.83,
+   "words": [
+    {
+     "text": "you",
+     "start": 16.89,
+     "end": 16.97
+    },
+    {
+     "text": "punya",
+     "start": 16.97,
+     "end": 17.23
+    },
+    {
+     "text": "tiny",
+     "start": 17.23,
+     "end": 17.49
+    },
+    {
+     "text": "bump",
+     "start": 17.49,
+     "end": 17.83
+    }
+   ]
+  },
+  {
+   "start": 17.83,
+   "end": 19.23,
+   "words": [
+    {
+     "text": "tu",
+     "start": 17.83,
+     "end": 18.05
+    },
+    {
+     "text": "pecah",
+     "start": 18.05,
+     "end": 18.61
+    },
+    {
+     "text": "boleh",
+     "start": 18.61,
+     "end": 18.97
+    },
+    {
+     "text": "ada",
+     "start": 18.97,
+     "end": 19.23
+    }
+   ]
+  },
+  {
+   "start": 19.23,
+   "end": 20.05,
+   "words": [
+    {
+     "text": "irritation.",
+     "start": 19.23,
+     "end": 19.75
+    }
+   ]
+  },
+  {
+   "start": 20.05,
+   "end": 21.41,
+   "words": [
+    {
+     "text": "Jangan",
+     "start": 20.05,
+     "end": 20.33
+    },
+    {
+     "text": "tekan",
+     "start": 20.37,
+     "end": 20.97
+    },
+    {
+     "text": "muka",
+     "start": 20.97,
+     "end": 21.41
+    }
+   ]
+  },
+  {
+   "start": 21.41,
+   "end": 21.99,
+   "words": [
+    {
+     "text": "jangan.",
+     "start": 21.41,
+     "end": 21.67
+    }
+   ]
+  },
+  {
+   "start": 21.99,
+   "end": 23.31,
+   "words": [
+    {
+     "text": "Letak",
+     "start": 21.99,
+     "end": 22.51
+    },
+    {
+     "text": "tangan",
+     "start": 22.51,
+     "end": 22.87
+    },
+    {
+     "text": "atas",
+     "start": 22.87,
+     "end": 23.11
+    },
+    {
+     "text": "muka",
+     "start": 23.11,
+     "end": 23.31
+    }
+   ]
+  },
+  {
+   "start": 23.31,
+   "end": 24.09,
+   "words": [
+    {
+     "text": "pusing",
+     "start": 23.31,
+     "end": 23.73
+    },
+    {
+     "text": "je.",
+     "start": 23.73,
+     "end": 23.95
+    }
+   ]
+  },
+  {
+   "start": 24.09,
+   "end": 25.14,
+   "words": [
+    {
+     "text": "Pusing",
+     "start": 24.09,
+     "end": 24.41
+    },
+    {
+     "text": "je",
+     "start": 24.41,
+     "end": 24.63
+    },
+    {
+     "text": "tangan.",
+     "start": 24.63,
+     "end": 25.05
+    }
+   ]
+  }
+ ]
+}

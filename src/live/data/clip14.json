@@ -1,0 +1,576 @@
+{
+ "id": "clip14",
+ "duration": 22.95,
+ "cuts": [
+  1.56,
+  4.65,
+  7.9,
+  10.27,
+  18.71
+ ],
+ "captions": [
+  {
+   "start": 0.0,
+   "end": 0.54,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 0.0,
+     "end": 0.12
+    },
+    {
+     "text": "kulit",
+     "start": 0.12,
+     "end": 0.4
+    },
+    {
+     "text": "rasa",
+     "start": 0.4,
+     "end": 0.54
+    }
+   ]
+  },
+  {
+   "start": 0.54,
+   "end": 1.66,
+   "words": [
+    {
+     "text": "panas-panas",
+     "start": 0.54,
+     "end": 1.12
+    },
+    {
+     "text": "tu",
+     "start": 1.12,
+     "end": 1.18
+    },
+    {
+     "text": "kenapa?",
+     "start": 1.18,
+     "end": 1.52
+    }
+   ]
+  },
+  {
+   "start": 1.66,
+   "end": 2.46,
+   "words": [
+    {
+     "text": "Selalunya",
+     "start": 1.66,
+     "end": 2.1
+    },
+    {
+     "text": "kalau",
+     "start": 2.1,
+     "end": 2.26
+    },
+    {
+     "text": "you",
+     "start": 2.26,
+     "end": 2.46
+    }
+   ]
+  },
+  {
+   "start": 2.46,
+   "end": 3.6,
+   "words": [
+    {
+     "text": "pakai",
+     "start": 2.46,
+     "end": 2.6
+    },
+    {
+     "text": "produk",
+     "start": 2.6,
+     "end": 2.94
+    },
+    {
+     "text": "dia",
+     "start": 2.94,
+     "end": 3.2
+    },
+    {
+     "text": "panas",
+     "start": 3.2,
+     "end": 3.6
+    }
+   ]
+  },
+  {
+   "start": 3.6,
+   "end": 4.65,
+   "words": [
+    {
+     "text": "dia",
+     "start": 3.6,
+     "end": 3.7
+    },
+    {
+     "text": "sekejap",
+     "start": 3.7,
+     "end": 4.22
+    },
+    {
+     "text": "sahaja.",
+     "start": 4.22,
+     "end": 4.6
+    }
+   ]
+  },
+  {
+   "start": 4.65,
+   "end": 5.37,
+   "words": [
+    {
+     "text": "Tu",
+     "start": 4.65,
+     "end": 4.75
+    },
+    {
+     "text": "ada",
+     "start": 4.75,
+     "end": 4.87
+    },
+    {
+     "text": "masalah",
+     "start": 4.87,
+     "end": 5.15
+    },
+    {
+     "text": "skin",
+     "start": 5.15,
+     "end": 5.37
+    }
+   ]
+  },
+  {
+   "start": 5.37,
+   "end": 6.05,
+   "words": [
+    {
+     "text": "barrier.",
+     "start": 5.37,
+     "end": 5.61
+    }
+   ]
+  },
+  {
+   "start": 6.05,
+   "end": 7.23,
+   "words": [
+    {
+     "text": "Ada",
+     "start": 6.05,
+     "end": 6.49
+    },
+    {
+     "text": "skin",
+     "start": 6.49,
+     "end": 6.67
+    },
+    {
+     "text": "barrier",
+     "start": 6.67,
+     "end": 6.91
+    },
+    {
+     "text": "issue",
+     "start": 6.91,
+     "end": 7.23
+    }
+   ]
+  },
+  {
+   "start": 7.23,
+   "end": 7.9,
+   "words": [
+    {
+     "text": "dekat",
+     "start": 7.23,
+     "end": 7.49
+    },
+    {
+     "text": "situ.",
+     "start": 7.49,
+     "end": 7.69
+    }
+   ]
+  },
+  {
+   "start": 7.9,
+   "end": 8.56,
+   "words": [
+    {
+     "text": "Maybe",
+     "start": 7.9,
+     "end": 8.1
+    },
+    {
+     "text": "skin",
+     "start": 8.1,
+     "end": 8.32
+    },
+    {
+     "text": "barrier",
+     "start": 8.32,
+     "end": 8.56
+    }
+   ]
+  },
+  {
+   "start": 8.56,
+   "end": 9.48,
+   "words": [
+    {
+     "text": "time",
+     "start": 8.56,
+     "end": 8.9
+    },
+    {
+     "text": "tu",
+     "start": 8.9,
+     "end": 9.12
+    },
+    {
+     "text": "tengah",
+     "start": 9.12,
+     "end": 9.36
+    },
+    {
+     "text": "tak",
+     "start": 9.36,
+     "end": 9.48
+    }
+   ]
+  },
+  {
+   "start": 9.48,
+   "end": 10.31,
+   "words": [
+    {
+     "text": "okay",
+     "start": 9.48,
+     "end": 9.88
+    },
+    {
+     "text": "ke.",
+     "start": 9.88,
+     "end": 10.16
+    }
+   ]
+  },
+  {
+   "start": 10.31,
+   "end": 11.27,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 10.31,
+     "end": 10.67
+    },
+    {
+     "text": "contoh",
+     "start": 10.67,
+     "end": 11.01
+    },
+    {
+     "text": "you",
+     "start": 11.01,
+     "end": 11.09
+    },
+    {
+     "text": "pakai",
+     "start": 11.09,
+     "end": 11.27
+    }
+   ]
+  },
+  {
+   "start": 11.27,
+   "end": 12.47,
+   "words": [
+    {
+     "text": "skincare",
+     "start": 11.27,
+     "end": 11.53
+    },
+    {
+     "text": "tu",
+     "start": 11.53,
+     "end": 11.73
+    },
+    {
+     "text": "okay",
+     "start": 11.73,
+     "end": 12.01
+    },
+    {
+     "text": "je.",
+     "start": 12.01,
+     "end": 12.47
+    }
+   ]
+  },
+  {
+   "start": 12.47,
+   "end": 13.07,
+   "words": [
+    {
+     "text": "Hari",
+     "start": 12.47,
+     "end": 12.61
+    },
+    {
+     "text": "ni",
+     "start": 12.61,
+     "end": 12.85
+    },
+    {
+     "text": "you",
+     "start": 12.85,
+     "end": 12.89
+    },
+    {
+     "text": "rasa",
+     "start": 12.89,
+     "end": 13.07
+    }
+   ]
+  },
+  {
+   "start": 13.07,
+   "end": 13.73,
+   "words": [
+    {
+     "text": "macam,",
+     "start": 13.07,
+     "end": 13.23
+    }
+   ]
+  },
+  {
+   "start": 14.19,
+   "end": 14.59,
+   "words": [
+    {
+     "text": "pedih,",
+     "start": 14.19,
+     "end": 14.59
+    }
+   ]
+  },
+  {
+   "start": 14.59,
+   "end": 16.05,
+   "words": [
+    {
+     "text": "tapi",
+     "start": 14.59,
+     "end": 15.09
+    },
+    {
+     "text": "sekejap",
+     "start": 15.09,
+     "end": 15.51
+    },
+    {
+     "text": "je.",
+     "start": 15.51,
+     "end": 15.55
+    }
+   ]
+  },
+  {
+   "start": 16.07,
+   "end": 17.17,
+   "words": [
+    {
+     "text": "Macam",
+     "start": 16.07,
+     "end": 16.67
+    },
+    {
+     "text": "produk",
+     "start": 16.67,
+     "end": 16.85
+    },
+    {
+     "text": "tu",
+     "start": 16.85,
+     "end": 17.05
+    },
+    {
+     "text": "dah",
+     "start": 17.05,
+     "end": 17.17
+    }
+   ]
+  },
+  {
+   "start": 17.17,
+   "end": 17.57,
+   "words": [
+    {
+     "text": "start",
+     "start": 17.17,
+     "end": 17.33
+    },
+    {
+     "text": "absorb,",
+     "start": 17.33,
+     "end": 17.57
+    }
+   ]
+  },
+  {
+   "start": 17.57,
+   "end": 18.55,
+   "words": [
+    {
+     "text": "dah",
+     "start": 17.57,
+     "end": 17.83
+    },
+    {
+     "text": "tak",
+     "start": 17.83,
+     "end": 17.93
+    },
+    {
+     "text": "rasa",
+     "start": 17.93,
+     "end": 18.13
+    },
+    {
+     "text": "panas",
+     "start": 18.13,
+     "end": 18.55
+    }
+   ]
+  },
+  {
+   "start": 18.55,
+   "end": 18.81,
+   "words": [
+    {
+     "text": "dah.",
+     "start": 18.55,
+     "end": 18.67
+    }
+   ]
+  },
+  {
+   "start": 18.81,
+   "end": 19.63,
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 18.81,
+     "end": 19.05
+    },
+    {
+     "text": "macam",
+     "start": 19.05,
+     "end": 19.31
+    },
+    {
+     "text": "tu,",
+     "start": 19.31,
+     "end": 19.55
+    }
+   ]
+  },
+  {
+   "start": 19.63,
+   "end": 20.41,
+   "words": [
+    {
+     "text": "selalunya",
+     "start": 19.63,
+     "end": 20.23
+    },
+    {
+     "text": "adalah",
+     "start": 20.23,
+     "end": 20.41
+    }
+   ]
+  },
+  {
+   "start": 20.41,
+   "end": 21.07,
+   "words": [
+    {
+     "text": "tanda-tanda",
+     "start": 20.41,
+     "end": 20.93
+    },
+    {
+     "text": "skin",
+     "start": 20.93,
+     "end": 21.07
+    }
+   ]
+  },
+  {
+   "start": 21.07,
+   "end": 21.63,
+   "words": [
+    {
+     "text": "barrier",
+     "start": 21.07,
+     "end": 21.37
+    },
+    {
+     "text": "you.",
+     "start": 21.37,
+     "end": 21.59
+    }
+   ]
+  },
+  {
+   "start": 21.63,
+   "end": 22.19,
+   "words": [
+    {
+     "text": "Skin",
+     "start": 21.63,
+     "end": 21.77
+    },
+    {
+     "text": "barrier",
+     "start": 21.77,
+     "end": 22.03
+    },
+    {
+     "text": "you",
+     "start": 22.03,
+     "end": 22.19
+    }
+   ]
+  },
+  {
+   "start": 22.19,
+   "end": 22.95,
+   "words": [
+    {
+     "text": "tengah",
+     "start": 22.19,
+     "end": 22.41
+    },
+    {
+     "text": "tak",
+     "start": 22.41,
+     "end": 22.49
+    },
+    {
+     "text": "okay.",
+     "start": 22.49,
+     "end": 22.73
+    }
+   ]
+  }
+ ]
+}

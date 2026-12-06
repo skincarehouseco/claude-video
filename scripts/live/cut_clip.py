@@ -94,7 +94,7 @@ offs, acc = [], 0.0
 for s, e in keep:
     offs.append((s, e, acc)); acc += e - s
 cuts = [round(o[2], 3) for o in offs[1:]]
-PROPER = {"yello", "otms", "tata", "galtier", "snowmeric", "zarzou", "bloom", "hq", "ttc", "i", "bha", "aha", "ha", "nurin",
+PROPER = {"yello", "otms", "tata", "galtier", "snowmeric", "zarzou", "bloom", "zarzoubloom", "hq", "ttc", "i", "bha", "aha", "ha", "nurin",
           "allah", "kishi", "korean", "indonesian", "thailand", "vitamin", "c", "pie", "pih", "spf"}
 words = []
 for s, e, o in offs:  # in playback order
