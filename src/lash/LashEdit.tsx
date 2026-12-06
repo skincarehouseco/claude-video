@@ -78,23 +78,26 @@ const PHOTOS: Photo[] = [
   {a: 26.76, b: 28.52, src: 'step2.jpg', w: 600, h: 254, emoji: '💧'}, // official step 2: drip excess back
   {a: 28.52, b: 30.26, src: 'step3.jpg', w: 600, h: 211, emoji: '✨'}, // official step 3: apply lightly
 ];
-type Meme = {a: number; b: number; src: string; text: string[]};
-const MEMES: Meme[] = [
-  {a: 17.66, b: 19.46, src: 'meme_stare.jpg', text: ['Bacteria bila lash', 'you tak clean: 👀']},
-  {a: 30.68, b: 32.98, src: 'meme_facepalm.jpg', text: ['Me over apply sebab', 'nak cepat panjang 🥲']},
+// infographic cards (designed in-house, pieces appear on her words)
+const WHY: [number, number] = [17.66, 21.1]; // bacteria + kotoran + serum = sumbat
+const WHY_ITEMS = [
+  {at: 18.1, icon: '🦠', label: 'Bacteria'},
+  {at: 18.74, icon: '💄', label: 'Kotoran'},
+  {at: 20.24, icon: '💧', label: 'Serum'},
 ];
+const WHY_END = 20.64;
+const DOSE: [number, number] = [30.68, 32.98]; // thin coat vs over apply
+const DOSE_END = 32.46;
 type Part = {at: number; text: string};
 type Block = {a: number; b: number; title: string; lines?: Part[][]};
 const BLOCKS: Block[] = [
   {a: 5.6, b: 9.16, title: 'Bukan product ❌', lines: [[{at: 7.12, text: 'tapi cara apply ✅'}]]},
   {a: 11.92, b: 12.9, title: 'Clean lash area 🧼'},
   {a: 13.14, b: 15.16, title: 'Clean betul² ✨', lines: [[{at: 14.08, text: 'before apply serum'}]]},
-  {a: 17.66, b: 19.46, title: 'Bacteria 🦠', lines: [[{at: 18.74, text: '+ kotoran'}]]},
-  {a: 19.46, b: 22.66, title: 'Bercampur + serum', lines: [[{at: 21.72, text: '= follicle sumbat 🚫'}]]},
+  {a: 21.1, b: 22.66, title: 'Sumbat! 🚫'},
   {a: 23.68, b: 24.67, title: 'Control amount 💧'},
   {a: 26.76, b: 28.52, title: 'Buang excess 💧'},
   {a: 28.52, b: 30.26, title: 'Apply lightly ✨'},
-  {a: 30.68, b: 32.98, title: 'Over apply? ❌', lines: [[{at: 32.14, text: '= sumbat 🚫'}]]},
   {a: 33.42, b: 37.4, title: 'Cara betul ✅', lines: [[{at: 35.62, text: '🧼 Clean dulu'}], [{at: 36.5, text: '💧 Apply sikit je'}]]},
 ];
 // official product name + key actives, pestanabeauty.com (Pestana Jelly Lash Oil)
@@ -117,7 +120,7 @@ const POPS = Array.from(
   new Set(
     [
       0, 15.34, ...LABELS.map((l) => l.at), ...TIPS.map((x) => x.a),
-      ...PHOTOS.map((p) => p.a), ...MEMES.map((m) => m.a),
+      ...PHOTOS.map((p) => p.a), WHY[0], ...WHY_ITEMS.map((x) => x.at), WHY_END, DOSE[0], DOSE_END,
       ...BLOCKS.flatMap((b) => [b.a, ...(b.lines ?? []).flat().map((p) => p.at)]),
       ...NAME.map((n) => n[0]),
     ].map((s) => fr(s)),
@@ -236,6 +239,54 @@ const BehindLayer: React.FC = () => {
   );
 };
 
+/* ============ infographic cards ============ */
+const ink = (size: number, color = '#222', weight = 800): React.CSSProperties => ({fontFamily: `${FONT}, ${EMOJI}`, fontWeight: weight, fontSize: size, lineHeight: 1.1, color, whiteSpace: 'nowrap', textAlign: 'center'});
+const Panel: React.FC<{a: number; title: string; children: React.ReactNode}> = ({a, title, children}) => (
+  <Mo a={a} kind="pop" style={{position: 'absolute', top: 236, left: CX - 300, width: 600}}>
+    <div style={{background: '#fff', borderRadius: 26, overflow: 'hidden', boxShadow: '0 10px 26px rgba(0,0,0,0.35)'}}>
+      <div style={{background: PINK, padding: '12px 0 10px', display: 'flex', justifyContent: 'center'}}>
+        <Txt style={ink(44, '#fff')}>{title}</Txt>
+      </div>
+      <div style={{padding: '18px 22px 20px'}}>{children}</div>
+    </div>
+  </Mo>
+);
+const WhyCard: React.FC<{t: number}> = ({t}) => (
+  <Panel a={WHY[0]} title="Kenapa sumbat? 🤔">
+    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, height: 180}}>
+      {WHY_ITEMS.map((x, i) => (
+        <React.Fragment key={x.label}>
+          {i > 0 && <Txt style={{...ink(48, '#bbb'), visibility: after(t, x.at) ? 'visible' : 'hidden'}}>+</Txt>}
+          <Mo a={x.at} kind="pop" style={{visibility: after(t, x.at) ? 'visible' : 'hidden', width: 160, display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#FFF0F7', borderRadius: 20, padding: '14px 0 12px'}}>
+            <Deco style={{fontFamily: EMOJI, fontSize: 88, lineHeight: 1}}>{x.icon}</Deco>
+            <Txt style={{...ink(34), marginTop: 8}}>{x.label}</Txt>
+          </Mo>
+        </React.Fragment>
+      ))}
+    </div>
+    <Mo a={WHY_END} kind="rise" style={{visibility: after(t, WHY_END) ? 'visible' : 'hidden', marginTop: 14, display: 'flex', justifyContent: 'center'}}>
+      <Txt style={{...ink(42, '#fff'), background: '#C8232C', borderRadius: 16, padding: '8px 22px'}}>➜ Follicle sumbat 🚫</Txt>
+    </Mo>
+  </Panel>
+);
+const DoseCard: React.FC<{t: number}> = ({t}) => {
+  const col = (ok: boolean, a: number) => (
+    <Mo a={a} kind={ok ? 'slideL' : 'slideR'} style={{visibility: after(t, a) ? 'visible' : 'hidden', width: 262, display: 'flex', flexDirection: 'column', alignItems: 'center', border: `5px solid ${ok ? '#2E9E5B' : '#C8232C'}`, borderRadius: 22, padding: '12px 0 14px', background: ok ? '#EEFAF2' : '#FFF0F0'}}>
+      <Txt style={ink(40, ok ? '#2E9E5B' : '#C8232C')}>{ok ? '✅ Nipis' : '❌ Banyak'}</Txt>
+      <Deco style={{fontFamily: EMOJI, fontSize: ok ? 88 : 64, lineHeight: 1.2, margin: '8px 0 4px'}}>{ok ? '💧' : '💧💧💧'}</Deco>
+      <Txt style={{...ink(36), visibility: ok || after(t, DOSE_END) ? 'visible' : 'hidden'}}>{ok ? '1 lapisan je' : 'Sumbat 🚫'}</Txt>
+    </Mo>
+  );
+  return (
+    <Panel a={DOSE[0]} title="Berapa banyak? 💧">
+      <div style={{display: 'flex', justifyContent: 'center', gap: 20}}>
+        {col(true, DOSE[0] + 0.2)}
+        {col(false, DOSE[0] + 0.5)}
+      </div>
+    </Panel>
+  );
+};
+
 /* ============ top zone ============ */
 const Card: React.FC<{a: number; w: number; h: number; src: string; red?: boolean; emoji?: string; t: number; kind: Kind}> = ({a, w, h, src, red, emoji, t, kind}) => (
   <Mo a={a} kind={kind} style={{position: 'absolute', top: 236, left: CX - w / 2, width: w, height: h}}>
@@ -275,20 +326,8 @@ const TopZone: React.FC = () => {
         </Col>
       )}
       {p && <Card key={p.src} a={p.a} w={p.w} h={p.h} src={p.src} red={p.red} emoji={p.emoji} t={t} kind={pi % 2 ? 'slideR' : 'slideL'} />}
-      {MEMES.filter((m) => on(t, m.a, m.b)).map((m) => (
-        <Mo key={m.a} a={m.a} kind="pop" style={{position: 'absolute', top: 236, left: CX - 285, width: 570}}>
-          <div style={{transform: `rotate(${MEMES.indexOf(m) % 2 ? 1.5 : -1.5}deg)`, background: '#fff', borderRadius: 14, overflow: 'hidden', boxShadow: '0 8px 22px rgba(0,0,0,0.35)'}}>
-            <div style={{padding: '14px 20px 12px', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-              {m.text.map((l) => (
-                <Txt key={l} style={{fontFamily: `${FONT}, ${EMOJI}`, fontWeight: 800, fontSize: 42, lineHeight: 1.18, color: '#111', whiteSpace: 'nowrap'}}>{l}</Txt>
-              ))}
-            </div>
-            <Deco style={{width: 570, height: 323}}>
-              <Img src={staticFile(`lash/assets/${m.src}`)} style={{width: 570, height: 323, objectFit: 'cover', display: 'block'}} />
-            </Deco>
-          </div>
-        </Mo>
-      ))}
+      {on(t, ...WHY) && <WhyCard t={t} />}
+      {on(t, ...DOSE) && <DoseCard t={t} />}
       {NAME.filter(([a, b]) => on(t, a, b)).map(([a]) => (
         <Col key={a} top={236} width={960}>
           <Mo a={a} kind="pop"><Txt style={heavy(120, PINK)}>Pestana</Txt></Mo>
