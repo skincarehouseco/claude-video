@@ -211,11 +211,6 @@ const BehindLayer: React.FC = () => {
   const t = useCurrentFrame() / 30;
   return (
     <>
-      {on(t, 8.4, 11.56) && (
-        <Col top={236} width={960}>
-          {after(t, 8.7) && <Mo a={8.7} kind="emerge"><Txt style={heavy(124, ROSE)}>Merah²?</Txt></Mo>}
-        </Col>
-      )}
       {on(t, 21.34, 22.56) && (
         <Col top={236} width={960}>
           <Mo a={21.34} kind="emerge"><Txt style={heavy(84)}>Time</Txt></Mo>
@@ -271,6 +266,11 @@ const TopZone: React.FC = () => {
             <Img src={staticFile('otms2/assets/otms_cut.png')} style={{width: 420, height: 272}} />
           </Deco>
         </Mo>
+      )}
+      {on(t, 8.7, 11.56) && (
+        <Col top={236} width={960}>
+          <Mo a={8.7} kind="pop"><Txt style={heavy(124, ROSE)}>Merah²?</Txt></Mo>
+        </Col>
       )}
       {on(t, ...FUNCS) && <FuncCard t={t} />}
       {on(t, ...NAME) && (
