@@ -8,6 +8,7 @@ import {OtmsTest, TEST_DURATION} from './otms/TestEdit';
 import {OtmsEdit, OTMS_DURATION} from './otms/OtmsEdit';
 import {BluMarineEdit, BLUMARINE_DURATION} from './serum/BluMarineEdit';
 import {LashEdit, LASH_DURATION} from './lash/LashEdit';
+import {Otms2Edit, OTMS2_DURATION} from './otms2/Otms2Edit';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -28,5 +29,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Pestana Jelly-Oil lash education video + QC */}
     <Composition id="LashEdit" component={LashEdit} durationInFrames={LASH_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
     <Composition id="LashQC" component={LashEdit} durationInFrames={LASH_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+    {/* Yello OTMS #2 (jerawat, in-store) + QC */}
+    <Composition id="Otms2Edit" component={Otms2Edit} durationInFrames={OTMS2_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    <Composition id="Otms2QC" component={Otms2Edit} durationInFrames={OTMS2_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
   </>
 );
