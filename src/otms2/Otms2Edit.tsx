@@ -60,16 +60,16 @@ const ROSE = '#FF6B8A';
 type Move = {a: number; b: number; kind: 'punch' | 'push' | 'drift'; to?: number; origin?: string};
 const MOVES: Move[] = [
   {a: 2.9, b: 4.68, kind: 'punch', to: 1.12}, // "boleh sangat-sangat-sangat-sangat"
-  {a: 8.4, b: 11.56, kind: 'drift', to: 1.06}, // redness — oat scene
+  {a: 8.4, b: 11.56, kind: 'drift', to: 1.06}, // redness — real acne photo
   {a: 14.94, b: 19.22, kind: 'push', to: 1.08}, // official functions card
   {a: 21.34, b: 24.26, kind: 'drift', to: 1.05}, // period / tidur lambat scenes
   {a: 24.32, b: 26.96, kind: 'punch', to: 1.12}, // "dia boleh bantu control jerawat"
   {a: 30.36, b: 32.74, kind: 'punch', to: 1.1}, // "start pakai Yello OTMS ni ok?"
 ];
 const BEATS = [0, 1.42, 2.9, 4.68, 5.66, 7.02, 8.4, 11.6, 12.54, 13.22, 14.94, 19.42, 20.54, 21.34, 24.32, 26.96, 28.64, 30.36, 32.74];
-type Scene = {a: number; b: number; kind: 'oat' | 'period' | 'night'};
+type Scene = {a: number; b: number; kind: 'period' | 'night'};
+const FADE = 0.2; // cross-fade into, between and out of the scenes
 const SCENES: Scene[] = [
-  {a: 8.4, b: 11.56, kind: 'oat'}, // merah-merah: oatmeal is the calming base
   {a: 21.34, b: 22.56, kind: 'period'},
   {a: 22.56, b: 24.26, kind: 'night'}, // "tidur lambat"
 ];
@@ -79,7 +79,7 @@ const BLOCKS: Block[] = [
   {a: 3.32, b: 4.68, title: 'Boleh sangat²! 💯'},
   {a: 5.18, b: 7.02, title: 'Bantu jerawat ✅'},
   {a: 7.02, b: 8.4, title: 'Tiny bumps ✅'},
-  {a: 9.4, b: 11.56, title: 'Oat = calming 🌾', lines: [[{at: 10.58, text: 'kurangkan merah ✅'}]]},
+  {a: 8.7, b: 11.56, title: 'Merah-merah? 😣', lines: [[{at: 10.58, text: 'kurangkan merah ✅'}]]},
   {a: 12.54, b: 14.74, title: 'Dah tak jerawat?', lines: [[{at: 14.3, text: 'pakai lagi boleh ✅'}]]},
   {a: 19.9, b: 21.34, title: 'Kurang naik 📉'},
   {a: 24.88, b: 26.96, title: 'Kawal jerawat 🛡️'},
@@ -97,10 +97,16 @@ const FUNC_ROWS = [
   {at: 18.68, text: '✨ Exfoliate dead skin'},
 ];
 const NAME: [number, number] = [30.36, 32.74];
+// real acne photos (Wikimedia Commons, see assets/CREDITS.txt)
+type Photo = {a: number; b: number; src: string; emoji: string};
+const PHOTOS: Photo[] = [
+  {a: 8.4, b: 11.56, src: 'acne_red.jpg', emoji: '😣'}, // "kalau ada merah-merah dekat muka"
+  {a: 27.48, b: 30.36, src: 'acne_face.jpg', emoji: '😩'}, // "untuk orang yang selalu naik jerawat banyak"
+];
 
 const POPS = Array.from(
   new Set(
-    [0, 8.7, 21.8, 23.34, PRODUCT[0], FUNCS[0], ...FUNC_ROWS.map((r) => r.at), NAME[0], ...BLOCKS.flatMap((b) => [b.a, ...(b.lines ?? []).flat().map((p) => p.at)])].map((s) => fr(s)),
+    [0, 21.8, 23.34, PRODUCT[0], ...PHOTOS.map((p) => p.a), FUNCS[0], ...FUNC_ROWS.map((r) => r.at), NAME[0], ...BLOCKS.flatMap((b) => [b.a, ...(b.lines ?? []).flat().map((p) => p.at)])].map((s) => fr(s)),
   ),
 ).sort((x, y) => x - y);
 
@@ -150,13 +156,16 @@ const Footage: React.FC = () => {
     </Cam>
   );
 };
+const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+const sceneOp = (t: number, sc: Scene) => Math.min(clamp01((t - (sc.a - FADE)) / FADE), clamp01((sc.b + FADE - t) / FADE));
 const Matte: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / 30;
-  if (useQC() || !SCENES.some((x) => on(t, x.a, x.b))) return null;
+  const op = Math.max(0, ...SCENES.map((x) => sceneOp(t, x)));
+  if (useQC() || op <= 0) return null;
   return (
     <Cam>
-      <Img src={staticFile(`otms2/cut/c_${String(frame).padStart(4, '0')}.webp`)} style={{width: 1080, height: 1920}} />
+      <Img src={staticFile(`otms2/cut/c_${String(frame).padStart(4, '0')}.webp`)} style={{width: 1080, height: 1920, opacity: op}} />
     </Cam>
   );
 };
@@ -177,19 +186,8 @@ const Rising: React.FC<{n: number; f: number; emoji: string; min: number; max: n
     })}
   </>
 );
-const Background: React.FC = () => {
-  const frame = useCurrentFrame();
-  const t = frame / 30;
-  const sc = SCENES.find((x) => on(t, x.a, x.b));
-  if (useQC() || !sc) return null;
-  const f = frame - firstFrame(sc.a);
-  if (sc.kind === 'oat')
-    return (
-      <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFF9EA 0%, #F5E6BF 60%, #E8CF95 100%)', overflow: 'hidden'}}>
-        <Rising n={16} f={f} emoji="🌾" min={70} max={160} speed={2.5} />
-      </AbsoluteFill>
-    );
-  if (sc.kind === 'period')
+const SceneArt: React.FC<{kind: Scene['kind']; f: number}> = ({kind, f}) => {
+  if (kind === 'period')
     return (
       <AbsoluteFill style={{background: 'linear-gradient(180deg, #FFE6EE 0%, #FFB9CB 60%, #FF8FAE 100%)', overflow: 'hidden'}}>
         <Rising n={9} f={f} emoji="📅" min={80} max={150} speed={3} />
@@ -199,10 +197,28 @@ const Background: React.FC = () => {
   return (
     <AbsoluteFill style={{background: 'linear-gradient(180deg, #0E1A3D 0%, #22356B 60%, #3C4F8E 100%)', overflow: 'hidden'}}>
       {Array.from({length: 22}).map((_, i) => (
-        <div key={i} style={{position: 'absolute', left: rnd(i) * 1080, top: rnd(i + 20) * 1200, fontFamily: EMOJI, fontSize: 26 + rnd(i + 40) * 30, opacity: 0.5 + 0.5 * Math.abs(Math.sin((f + i * 9) / 6))}}>✨</div>
+        <div key={i} style={{position: 'absolute', left: rnd(i) * 1080, top: rnd(i + 20) * 1200, fontFamily: EMOJI, fontSize: 26 + rnd(i + 40) * 30, opacity: 0.55 + 0.45 * Math.abs(Math.sin((f + i * 9) / 14))}}>✨</div>
       ))}
-      <div style={{position: 'absolute', left: 90, top: 640 - f * 1.2, fontFamily: EMOJI, fontSize: 200, lineHeight: 1}}>🌙</div>
+      <div style={{position: 'absolute', left: 90, top: 640 - f * 0.6, fontFamily: EMOJI, fontSize: 200, lineHeight: 1}}>🌙</div>
     </AbsoluteFill>
+  );
+};
+const Background: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  if (useQC()) return null;
+  return (
+    <>
+      {SCENES.map((sc) => {
+        const op = sceneOp(t, sc);
+        if (op <= 0) return null;
+        return (
+          <AbsoluteFill key={sc.kind} style={{opacity: op}}>
+            <SceneArt kind={sc.kind} f={frame - firstFrame(sc.a - FADE)} />
+          </AbsoluteFill>
+        );
+      })}
+    </>
   );
 };
 
@@ -267,11 +283,20 @@ const TopZone: React.FC = () => {
           </Deco>
         </Mo>
       )}
-      {on(t, 8.7, 11.56) && (
-        <Col top={236} width={960}>
-          <Mo a={8.7} kind="pop"><Txt style={heavy(124, ROSE)}>Merah²?</Txt></Mo>
-        </Col>
-      )}
+      {PHOTOS.filter((p) => on(t, p.a, p.b)).map((p, i) => (
+        <Mo key={p.src} a={p.a} kind={i % 2 ? 'slideR' : 'slideL'} style={{position: 'absolute', top: 236, left: CX - 300, width: 600, height: 338}}>
+          <Deco style={{width: 600, height: 338, position: 'relative'}}>
+            <div style={{width: '100%', height: '100%', border: '6px solid #fff', boxShadow: '0 6px 18px rgba(0,0,0,0.35)', overflow: 'hidden', boxSizing: 'border-box'}}>
+              <Img src={staticFile(`otms2/assets/${p.src}`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+            </div>
+            {after(t, p.a + 0.2) && (
+              <Mo a={p.a + 0.2} kind="pop" style={{position: 'absolute', right: -30, bottom: -60}}>
+                <div style={{fontFamily: EMOJI, fontSize: 120, lineHeight: 1}}>{p.emoji}</div>
+              </Mo>
+            )}
+          </Deco>
+        </Mo>
+      ))}
       {on(t, ...FUNCS) && <FuncCard t={t} />}
       {on(t, ...NAME) && (
         <Col top={236} width={960}>
