@@ -1,0 +1,389 @@
+{
+ "clip1": {
+  "title": "Jerawat & tiny bumps",
+  "segments": [
+   [
+    72.85,
+    75.25
+   ],
+   [
+    77.04,
+    78.95
+   ],
+   [
+    81.0,
+    84.95
+   ],
+   [
+    88.0,
+    89.5
+   ],
+   [
+    93.85,
+    98.9
+   ],
+   [
+    102.95,
+    105.8
+   ],
+   [
+    108.88,
+    110.7
+   ],
+   [
+    111.12,
+    112.1
+   ],
+   [
+    113.85,
+    117.3
+   ],
+   [
+    117.52,
+    118.45
+   ]
+  ],
+  "fix": {
+   "mas": "mask",
+   "jerawatkan": "jerawat kan",
+   "bum": "bump",
+   "emas": "mask"
+  },
+  "keys": [
+   "jerawat",
+   "tiny",
+   "bump",
+   "clear",
+   "kecut",
+   "filter",
+   "dahi"
+  ],
+  "phrases": [
+   [
+    "siapa yang dia jerawat kan",
+    "siapa yang ada jerawat kan"
+   ]
+  ]
+ },
+ "clip3": {
+  "title": "Bau gulai lemak?!",
+  "segments": [
+   [
+    387.35,
+    392.45
+   ],
+   [
+    392.65,
+    397.75
+   ],
+   [
+    399.85,
+    404.15
+   ],
+   [
+    405.22,
+    408.3
+   ],
+   [
+    410.55,
+    412.4
+   ],
+   [
+    413.2,
+    415.35
+   ],
+   [
+    420.82,
+    421.9
+   ],
+   [
+    423.45,
+    425.45
+   ],
+   [
+    428.3,
+    431.62
+   ]
+  ],
+  "fix": {},
+  "keys": [
+   "bau",
+   "kunyit",
+   "gulai",
+   "lemak",
+   "kuning",
+   "busuk",
+   "hidup",
+   "otms"
+  ],
+  "phrases": [
+   [
+    "negara negeri",
+    "negeri"
+   ]
+  ]
+ },
+ "clip5": {
+  "title": "5 ingredient je",
+  "segments": [
+   [
+    1175.44,
+    1176.95
+   ],
+   [
+    1159.5,
+    1164.45
+   ],
+   [
+    1165.22,
+    1175.32
+   ],
+   [
+    1177.55,
+    1178.35
+   ],
+   [
+    1181.15,
+    1184.8
+   ]
+  ],
+  "fix": {},
+  "keys": [
+   "oat",
+   "garam",
+   "nasi",
+   "coconut",
+   "kunyit",
+   "lima",
+   "simple"
+  ],
+  "phrases": [
+   [
+    "i i bagitahu",
+    "I bagitahu"
+   ]
+  ]
+ },
+ "clip2": {
+  "title": "Cara bancuh OTMS",
+  "segments": [
+   [
+    120.55,
+    122.85
+   ],
+   [
+    160.15,
+    165.55
+   ],
+   [
+    173.55,
+    175.4
+   ],
+   [
+    188.05,
+    189.5
+   ],
+   [
+    198.2,
+    200.15
+   ],
+   [
+    204.7,
+    207.95
+   ],
+   [
+    249.1,
+    253.45
+   ],
+   [
+    254.48,
+    257.3
+   ],
+   [
+    260.25,
+    262.42
+   ],
+   [
+    263.62,
+    267.62
+   ],
+   [
+    271.66,
+    275.4
+   ],
+   [
+    290.5,
+    298.5
+   ]
+  ],
+  "fix": {
+   "emas": "mask",
+   "scoop": "scoop"
+  },
+  "keys": [
+   "dua",
+   "scoop",
+   "toner",
+   "gaul",
+   "air",
+   "cair",
+   "texture",
+   "meleleh",
+   "jerawat",
+   "muka",
+   "10",
+   "15",
+   "minit",
+   "malas"
+  ],
+  "phrases": []
+ },
+ "clip4": {
+  "title": "Kulit kering tips",
+  "segments": [
+   [
+    1010.7,
+    1013.42
+   ],
+   [
+    1013.45,
+    1017.55
+   ],
+   [
+    1018.95,
+    1019.6
+   ],
+   [
+    1023.3,
+    1025.82
+   ],
+   [
+    1026.4,
+    1031.1
+   ],
+   [
+    1042.45,
+    1051.12
+   ],
+   [
+    1051.12,
+    1054.9
+   ],
+   [
+    1058.7,
+    1061.3
+   ],
+   [
+    1065.78,
+    1069.4
+   ],
+   [
+    1071.3,
+    1075.3
+   ]
+  ],
+  "fix": {},
+  "keys": [
+   "kering",
+   "air",
+   "kosong",
+   "garam",
+   "salt",
+   "greek",
+   "yogurt",
+   "aloe",
+   "vera",
+   "gel",
+   "toner",
+   "berminyak",
+   "plain",
+   "strawberry",
+   "mango",
+   "dry"
+  ],
+  "phrases": []
+ },
+ "clip6": {
+  "title": "Filter ke? Result 2 minggu",
+  "segments": [
+   [
+    892.15,
+    894.3
+   ],
+   [
+    896.85,
+    898.6
+   ],
+   [
+    898.7,
+    904.75
+   ],
+   [
+    918.8,
+    920.9
+   ],
+   [
+    922.3,
+    923.0
+   ],
+   [
+    925.25,
+    930.7
+   ],
+   [
+    1112.75,
+    1115.32
+   ],
+   [
+    1116.1,
+    1118.82
+   ],
+   [
+    1121.9,
+    1126.3
+   ],
+   [
+    1132.3,
+    1139.95
+   ],
+   [
+    1140.8,
+    1142.95
+   ]
+  ],
+  "fix": {
+   "bum": "bump",
+   "otfs": "OTMS"
+  },
+  "keys": [
+   "filter",
+   "zoom",
+   "dahi",
+   "clear",
+   "tiny",
+   "bump",
+   "konsisten",
+   "dua",
+   "minggu",
+   "pertama",
+   "skip",
+   "period",
+   "consistent",
+   "jerebu"
+  ],
+  "phrases": [
+   [
+    "break up jerawat",
+    "break out jerawat"
+   ],
+   [
+    "break up sebab",
+    "break out sebab"
+   ],
+   [
+    "se -zoom -zoom -zoomnya",
+    "se-zoom-zoomnya"
+   ]
+  ]
+ }
+}
