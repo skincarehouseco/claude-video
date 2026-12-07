@@ -64,7 +64,7 @@ export const clip1Spec: ClipSpec = {
 export const clip3Spec: ClipSpec = {
   data: clip3 as ClipData,
   matteFrames: [[309, 362]],
-  behind: [{text: 'LEMAK?!', start: 10.3, end: 12.07, top: 395, size: 300, color: TURMERIC, slam: true, stagger: 0.025, shadow: cocoaShadow(8)}],
+  behind: [{text: 'LEMAK?!', start: 10.3, end: 12.07, top: 520, size: 300, color: TURMERIC, slam: true, stagger: 0.025, shadow: cocoaShadow(8)}],
   zoom: [
     [10.25, 1.0],
     [10.33, 1.1],
@@ -77,7 +77,7 @@ export const clip3Spec: ClipSpec = {
     {type: 'sticker', char: '🙅‍♀️', start: 5.2, end: 7.3, x: 760, y: 720, size: 150, rot: 6},
     {type: 'vignette', start: 9.2, end: 10.3},
     {type: 'flash', at: 10.3, strength: 0.7},
-    {type: 'meme', src: 'yello/memes/surprised_pikachu.jpg', start: 12.8, end: 14.5, x: 700, y: 520, w: 320, h: 270, pos: '50% 60%', caption: 'bau gulai lemak?!', rot: 5},
+    {type: 'meme', src: 'yello/memes/surprised_pikachu.jpg', start: 12.8, end: 14.5, x: 30, y: 380, w: 340, h: 290, pos: '50% 60%', caption: 'bau gulai lemak?!', rot: 5},
     {type: 'rain', char: '🍛', start: 14.5, end: 17.5, count: 16, size: 110},
     {type: 'hand', text: 'bau skincare', emoji: '✨', start: 21.6, end: 22.65, x: 620, y: 760, size: 64, rot: -6},
     {type: 'heavy', text: 'TAK BUSUK ✓', start: 22.7, end: 24.65, x: 420, y: 345, size: 92, color: '#FFE27A', rot: -6},
