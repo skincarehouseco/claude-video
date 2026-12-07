@@ -21,7 +21,7 @@ const boxOf = (e) => {
     case 'card': {
       const w = e.w ?? 900;
       const rows = e.tiles ? 1 : Math.ceil(e.rows.length / (e.cols ?? 1));
-      return [e.x ?? (1020 - w) / 2, e.y, w, 70 + rows * (e.tiles ? 150 : 66)];
+      return [e.x ?? (1020 - w) / 2, e.y, w, 80 + rows * (e.tiles ? 190 : 66)];
     }
     default: return null;
   }
