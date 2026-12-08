@@ -148,9 +148,41 @@ const Cam: React.FC<{children: React.ReactNode}> = ({children}) => {
 const Footage: React.FC = () => {
   if (useQC()) return <AbsoluteFill style={{background: '#000'}} />;
   return (
-    <Cam>
-      <OffthreadVideo src={staticFile('serum2/main.mp4')} muted style={{width: 1080, height: 1920}} />
-    </Cam>
+    <>
+      <Cam>
+        <OffthreadVideo src={staticFile('serum2/main.mp4')} muted style={{width: 1080, height: 1920}} />
+      </Cam>
+      {BROLL.map((r) => (
+        <BrollShot key={r.a} r={r} />
+      ))}
+    </>
+  );
+};
+// product b-roll inserts (her voice continues underneath); 0.2 s cross-fade in (also between adjacent shots) and out
+type Roll = {a: number; b: number; src: number};
+const BROLL: Roll[] = [
+  {a: 5.1, b: 6.83, src: 2.6}, // taking the bottle out of the box — name card
+  {a: 6.83, b: 9.12, src: 10.8}, // turning to the ingredients label — actives card
+  {a: 17.52, b: 19.3, src: 14.9}, // dropper out — "mencerahkan"
+  {a: 19.3, b: 21.13, src: 20.6}, // drop onto skin — "repairing, soothing"
+  {a: 21.13, b: 23.4, src: 6.0}, // bottle hero — "all in one serum"
+];
+const BrollShot: React.FC<{r: Roll}> = ({r}) => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const touchesNext = BROLL.some((o) => Math.abs(o.a - r.b) < 0.01);
+  const fi = clamp01((t - (r.a - FADE)) / FADE);
+  const fo = touchesNext ? (t < r.b ? 1 : 0) : clamp01((r.b + FADE - t) / FADE);
+  const op = Math.min(fi, fo);
+  if (op <= 0) return null;
+  const from = fr(r.a - FADE);
+  const z = 1.02 + 0.04 * clamp01((t - r.a) / (r.b - r.a)); // slow, gentle push
+  return (
+    <Sequence from={from} layout="none">
+      <AbsoluteFill style={{opacity: op, transform: `scale(${z})`}}>
+        <OffthreadVideo src={staticFile('serum2/broll.mp4')} startFrom={fr(r.src - FADE)} muted style={{width: 1080, height: 1920}} />
+      </AbsoluteFill>
+    </Sequence>
   );
 };
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
