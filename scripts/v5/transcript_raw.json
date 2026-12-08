@@ -1,0 +1,474 @@
+[
+ {
+  "start": 0.0,
+  "end": 1.98,
+  "text": " Yang mana lagi better untuk hilangkan parut jerawat?",
+  "words": [
+   {
+    "w": " Yang",
+    "s": 0.0,
+    "e": 0.1
+   },
+   {
+    "w": " mana",
+    "s": 0.1,
+    "e": 0.26
+   },
+   {
+    "w": " lagi",
+    "s": 0.26,
+    "e": 0.5
+   },
+   {
+    "w": " better",
+    "s": 0.5,
+    "e": 0.76
+   },
+   {
+    "w": " untuk",
+    "s": 0.76,
+    "e": 1.02
+   },
+   {
+    "w": " hilangkan",
+    "s": 1.02,
+    "e": 1.44
+   },
+   {
+    "w": " parut",
+    "s": 1.44,
+    "e": 1.66
+   },
+   {
+    "w": " jerawat?",
+    "s": 1.66,
+    "e": 1.98
+   }
+  ]
+ },
+ {
+  "start": 2.12,
+  "end": 5.0,
+  "text": " Untuk hilangkan parut jerawat, parut gelap, hyperpigmentation,",
+  "words": [
+   {
+    "w": " Untuk",
+    "s": 2.12,
+    "e": 2.42
+   },
+   {
+    "w": " hilangkan",
+    "s": 2.42,
+    "e": 2.82
+   },
+   {
+    "w": " parut",
+    "s": 2.82,
+    "e": 3.08
+   },
+   {
+    "w": " jerawat,",
+    "s": 3.08,
+    "e": 3.4
+   },
+   {
+    "w": " parut",
+    "s": 3.46,
+    "e": 3.74
+   },
+   {
+    "w": " gelap,",
+    "s": 3.74,
+    "e": 4.12
+   },
+   {
+    "w": " hyperpigmentation,",
+    "s": 4.12,
+    "e": 5.0
+   }
+  ]
+ },
+ {
+  "start": 5.1,
+  "end": 6.78,
+  "text": " sesuai sangat untuk pakai serum ni.",
+  "words": [
+   {
+    "w": " sesuai",
+    "s": 5.1,
+    "e": 5.78
+   },
+   {
+    "w": " sangat",
+    "s": 5.78,
+    "e": 5.9
+   },
+   {
+    "w": " untuk",
+    "s": 5.9,
+    "e": 6.08
+   },
+   {
+    "w": " pakai",
+    "s": 6.08,
+    "e": 6.32
+   },
+   {
+    "w": " serum",
+    "s": 6.32,
+    "e": 6.5
+   },
+   {
+    "w": " ni.",
+    "s": 6.5,
+    "e": 6.78
+   }
+  ]
+ },
+ {
+  "start": 6.78,
+  "end": 8.76,
+  "text": " Serum ni ada 5 jenis brightening ingredients.",
+  "words": [
+   {
+    "w": " Serum",
+    "s": 6.78,
+    "e": 7.1
+   },
+   {
+    "w": " ni",
+    "s": 7.1,
+    "e": 7.22
+   },
+   {
+    "w": " ada",
+    "s": 7.22,
+    "e": 7.3
+   },
+   {
+    "w": " 5",
+    "s": 7.3,
+    "e": 7.72
+   },
+   {
+    "w": " jenis",
+    "s": 7.72,
+    "e": 8.12
+   },
+   {
+    "w": " brightening",
+    "s": 8.12,
+    "e": 8.46
+   },
+   {
+    "w": " ingredients.",
+    "s": 8.46,
+    "e": 8.76
+   }
+  ]
+ },
+ {
+  "start": 9.12,
+  "end": 11.6,
+  "text": " Bukan satu, bukan dua, tapi lima.",
+  "words": [
+   {
+    "w": " Bukan",
+    "s": 9.12,
+    "e": 9.6
+   },
+   {
+    "w": " satu,",
+    "s": 9.6,
+    "e": 9.82
+   },
+   {
+    "w": " bukan",
+    "s": 10.02,
+    "e": 10.3
+   },
+   {
+    "w": " dua,",
+    "s": 10.3,
+    "e": 10.62
+   },
+   {
+    "w": " tapi",
+    "s": 10.72,
+    "e": 11.08
+   },
+   {
+    "w": " lima.",
+    "s": 11.08,
+    "e": 11.6
+   }
+  ]
+ },
+ {
+  "start": 11.62,
+  "end": 14.54,
+  "text": " And the best part, kalau korang tak sesuai dengan niacinamide,",
+  "words": [
+   {
+    "w": " And",
+    "s": 11.62,
+    "e": 11.84
+   },
+   {
+    "w": " the",
+    "s": 11.84,
+    "e": 11.96
+   },
+   {
+    "w": " best",
+    "s": 11.96,
+    "e": 12.24
+   },
+   {
+    "w": " part,",
+    "s": 12.24,
+    "e": 12.52
+   },
+   {
+    "w": " kalau",
+    "s": 12.68,
+    "e": 12.84
+   },
+   {
+    "w": " korang",
+    "s": 12.84,
+    "e": 13.26
+   },
+   {
+    "w": " tak",
+    "s": 13.26,
+    "e": 13.34
+   },
+   {
+    "w": " sesuai",
+    "s": 13.34,
+    "e": 13.74
+   },
+   {
+    "w": " dengan",
+    "s": 13.74,
+    "e": 13.94
+   },
+   {
+    "w": " niacinamide,",
+    "s": 13.94,
+    "e": 14.54
+   }
+  ]
+ },
+ {
+  "start": 14.62,
+  "end": 15.54,
+  "text": " you can try this serum.",
+  "words": [
+   {
+    "w": " you",
+    "s": 14.62,
+    "e": 14.76
+   },
+   {
+    "w": " can",
+    "s": 14.76,
+    "e": 14.88
+   },
+   {
+    "w": " try",
+    "s": 14.88,
+    "e": 15.14
+   },
+   {
+    "w": " this",
+    "s": 15.14,
+    "e": 15.3
+   },
+   {
+    "w": " serum.",
+    "s": 15.3,
+    "e": 15.54
+   }
+  ]
+ },
+ {
+  "start": 15.7,
+  "end": 17.4,
+  "text": " Sebab dalam ni tak ada niacinamide.",
+  "words": [
+   {
+    "w": " Sebab",
+    "s": 15.7,
+    "e": 16.04
+   },
+   {
+    "w": " dalam",
+    "s": 16.04,
+    "e": 16.22
+   },
+   {
+    "w": " ni",
+    "s": 16.22,
+    "e": 16.46
+   },
+   {
+    "w": " tak",
+    "s": 16.46,
+    "e": 16.66
+   },
+   {
+    "w": " ada",
+    "s": 16.66,
+    "e": 16.78
+   },
+   {
+    "w": " niacinamide.",
+    "s": 16.78,
+    "e": 17.4
+   }
+  ]
+ },
+ {
+  "start": 17.52,
+  "end": 20.76,
+  "text": " So kalau korang mencari serum untuk mencerahkan, repairing and soothing,",
+  "words": [
+   {
+    "w": " So",
+    "s": 17.52,
+    "e": 17.66
+   },
+   {
+    "w": " kalau",
+    "s": 17.66,
+    "e": 17.9
+   },
+   {
+    "w": " korang",
+    "s": 17.9,
+    "e": 18.22
+   },
+   {
+    "w": " mencari",
+    "s": 18.22,
+    "e": 18.58
+   },
+   {
+    "w": " serum",
+    "s": 18.58,
+    "e": 18.82
+   },
+   {
+    "w": " untuk",
+    "s": 18.82,
+    "e": 19.04
+   },
+   {
+    "w": " mencerahkan,",
+    "s": 19.04,
+    "e": 19.74
+   },
+   {
+    "w": " repairing",
+    "s": 19.74,
+    "e": 20.1
+   },
+   {
+    "w": " and",
+    "s": 20.1,
+    "e": 20.42
+   },
+   {
+    "w": " soothing,",
+    "s": 20.42,
+    "e": 20.76
+   }
+  ]
+ },
+ {
+  "start": 20.98,
+  "end": 23.18,
+  "text": " korang boleh grab this serum all in one serum.",
+  "words": [
+   {
+    "w": " korang",
+    "s": 20.98,
+    "e": 21.28
+   },
+   {
+    "w": " boleh",
+    "s": 21.28,
+    "e": 21.38
+   },
+   {
+    "w": " grab",
+    "s": 21.38,
+    "e": 21.72
+   },
+   {
+    "w": " this",
+    "s": 21.72,
+    "e": 21.88
+   },
+   {
+    "w": " serum",
+    "s": 21.88,
+    "e": 22.24
+   },
+   {
+    "w": " all",
+    "s": 22.24,
+    "e": 22.52
+   },
+   {
+    "w": " in",
+    "s": 22.52,
+    "e": 22.74
+   },
+   {
+    "w": " one",
+    "s": 22.74,
+    "e": 22.92
+   },
+   {
+    "w": " serum.",
+    "s": 22.92,
+    "e": 23.18
+   }
+  ]
+ },
+ {
+  "start": 23.4,
+  "end": 24.42,
+  "text": " Tekan dekat back kuning sekarang.",
+  "words": [
+   {
+    "w": " Tekan",
+    "s": 23.4,
+    "e": 23.74
+   },
+   {
+    "w": " dekat",
+    "s": 23.74,
+    "e": 23.92
+   },
+   {
+    "w": " back",
+    "s": 23.92,
+    "e": 24.02
+   },
+   {
+    "w": " kuning",
+    "s": 24.02,
+    "e": 24.26
+   },
+   {
+    "w": " sekarang.",
+    "s": 24.26,
+    "e": 24.42
+   }
+  ]
+ }
+]

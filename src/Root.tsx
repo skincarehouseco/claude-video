@@ -9,6 +9,7 @@ import {OtmsEdit, OTMS_DURATION} from './otms/OtmsEdit';
 import {BluMarineEdit, BLUMARINE_DURATION} from './serum/BluMarineEdit';
 import {LashEdit, LASH_DURATION} from './lash/LashEdit';
 import {Otms2Edit, OTMS2_DURATION} from './otms2/Otms2Edit';
+import {Serum2Edit, SERUM2_DURATION} from './serum2/Serum2Edit';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -32,5 +33,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Yello OTMS #2 (jerawat, in-store) + QC */}
     <Composition id="Otms2Edit" component={Otms2Edit} durationInFrames={OTMS2_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
     <Composition id="Otms2QC" component={Otms2Edit} durationInFrames={OTMS2_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
+    {/* Tatagaltier Celaney serum + QC */}
+    <Composition id="Serum2Edit" component={Serum2Edit} durationInFrames={SERUM2_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: false}} />
+    <Composition id="Serum2QC" component={Serum2Edit} durationInFrames={SERUM2_DURATION} fps={30} width={1080} height={1920} defaultProps={{qc: true}} />
   </>
 );
