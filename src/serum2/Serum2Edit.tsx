@@ -6,7 +6,7 @@ import {Deco, QCContext, Txt, useQC} from '../yellow/theme';
 
 /*
  * Tatagaltier Celaney Fortifying Serum — "parut jerawat? 5 brightening ingredients, tak ada niacinamide", on the Skincarehouse benchmark system.
- * Facts only from tatagaltier.com (product page: key ingredients, benefits; official before/after images). "5 brightening
+ * Facts only from tatagaltier.com (product page: key ingredients, benefits; one official skin image as an acne-mark example). "5 brightening
  * ingredients" is her claim; the card lists the brighteners the brand names. No niacinamide checked against the full INCI list.
  * Hook from frame 0; one background scene (bottle-safe BiRefNet cut-out) with behind-the-head counting; infographic cards;
  * one-word captions; camera punch-ins; voice + soft pops, no music. All text centred on X = 540 inside the TikTok safe zone.
@@ -80,9 +80,8 @@ const BLOCKS: Block[] = [
   {a: 23.4, b: 24.8, title: 'Tekan beg kuning 🛒', lines: [[{at: 24.26, text: 'sekarang! 👇'}]]},
 ];
 const HOOK: [number, number] = [0, 2.3];
-// official before/after (tatagaltier.com product images)
+// example of acne marks (official tatagaltier.com image, label cropped; no before/after per TikTok policy)
 const BA: [number, number] = [2.3, 5.1];
-const AFTER_AT = 4.12;
 // official product name
 const NAME: [number, number][] = [[5.1, 6.83], [21.13, 23.4]];
 // brighteners the brand names on its product page
@@ -103,7 +102,7 @@ const BEN_ITEMS = [
 
 const POPS = Array.from(
   new Set(
-    [0, 0.5, 9.6, 10.3, 11.08, BA[0], AFTER_AT, ...NAME.map((n) => n[0]), ACTIVES[0], ...ACTIVE_ROWS.map((r) => r.at), NIA_AT, BENEFITS[0], ...BEN_ITEMS.map((b) => b.at),
+    [0, 0.5, 9.6, 10.3, 11.08, BA[0], ...NAME.map((n) => n[0]), ACTIVES[0], ...ACTIVE_ROWS.map((r) => r.at), NIA_AT, BENEFITS[0], ...BEN_ITEMS.map((b) => b.at),
       ...BLOCKS.flatMap((b) => [b.a, ...(b.lines ?? []).flat().map((p) => p.at)])].map((s) => fr(s)),
   ),
 ).sort((x, y) => x - y);
@@ -287,12 +286,10 @@ const TopZone: React.FC = () => {
         </>
       )}
       {on(t, ...BA) && (
-        <Mo a={BA[0]} kind="slideL" style={{position: 'absolute', top: 236, left: CX - 300, width: 600, height: 300, display: 'flex', gap: 12}}>
-          {['before', 'after'].map((k) => (
-            <Deco key={k} style={{width: 294, height: 294, border: '6px solid #fff', boxShadow: '0 6px 18px rgba(0,0,0,0.35)', overflow: 'hidden', boxSizing: 'border-box', visibility: k === 'before' || after(t, AFTER_AT) ? 'visible' : 'hidden'}}>
-              <Img src={staticFile(`serum2/assets/${k}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-            </Deco>
-          ))}
+        <Mo a={BA[0]} kind="slideL" style={{position: 'absolute', top: 236, left: CX - 170, width: 340, height: 340}}>
+          <Deco style={{width: 340, height: 340, border: '6px solid #fff', borderRadius: 22, boxShadow: '0 6px 18px rgba(0,0,0,0.35)', overflow: 'hidden', boxSizing: 'border-box'}}>
+            <Img src={staticFile('serum2/assets/scars.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+          </Deco>
         </Mo>
       )}
       {NAME.filter(([a, b]) => on(t, a, b)).map(([a]) => (
