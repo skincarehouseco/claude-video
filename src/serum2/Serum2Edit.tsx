@@ -74,7 +74,7 @@ type Block = {a: number; b: number; title: string; lines?: Part[][]};
 const BLOCKS: Block[] = [
   {a: 2.82, b: 5.1, title: 'Untuk hilangkan:', lines: [[{at: 2.82, text: '✅ parut jerawat'}], [{at: 3.46, text: '✅ parut gelap'}], [{at: 4.12, text: '✅ hyperpigmentation'}]]},
   {a: 5.1, b: 5.77, title: 'Sesuai sangat! 💯'},
-  {a: 12.68, b: 14.62, title: 'Tak sesuai niacinamide?'},
+  {a: 12.68, b: 14.62, title: 'Tak sesuai', lines: [[{at: 13.94, text: 'niacinamide? 🤔'}]]},
   {a: 14.62, b: 15.7, title: 'Try this serum ✅'},
   {a: 21.13, b: 23.18, title: 'All in one serum 💛'},
   {a: 23.4, b: 24.8, title: 'Tekan beg kuning 🛒', lines: [[{at: 24.26, text: 'sekarang! 👇'}]]},
@@ -210,7 +210,7 @@ const Background: React.FC = () => {
 /* ============ behind the matte: "bukan 1, bukan 2, tapi 5" ============ */
 const BehindLayer: React.FC = () => {
   const t = useCurrentFrame() / 30;
-  if (!on(t, 9.12, 11.6)) return null;
+  if (!on(t, 9.12, 10.72)) return null;
   const word = after(t, 10.72) ? 'Tapi 5! ✨' : after(t, 10.02) ? 'Bukan 2' : 'Bukan 1';
   const a = after(t, 10.72) ? 10.72 : after(t, 10.02) ? 10.02 : 9.12;
   return (
@@ -303,6 +303,11 @@ const TopZone: React.FC = () => {
           </Mo>
         </Col>
       ))}
+      {on(t, 10.72, 11.6) && (
+        <Col top={262} width={960}>
+          <Mo a={10.72} kind="stamp"><Txt style={heavy(136)}>Tapi 5! ✨</Txt></Mo>
+        </Col>
+      )}
       {on(t, ...ACTIVES) && <ActivesCard t={t} />}
       {on(t, ...NIA) && <NiaBadge t={t} />}
       {on(t, ...BENEFITS) && <BenefitsCard t={t} />}
