@@ -80,7 +80,18 @@ for (const name of process.argv.slice(3)) {
     const overKeep = keep.some((k) => e.end > k[4] && e.start < k[5] && inter(b, k) > 0.05 * b[2] * b[3]);
     if (worst > 0.02 || offSafe || overKeep) {
       problems++;
-      const s = suggest(e, b, faces, keep);
+      let s = suggest(e, b, faces, keep);
+      // FIX mode: shrink until a clean spot exists, print the new placement
+      if (process.env.FIX && 'size' in e || process.env.FIX && e.type === 'product') {
+        const key = e.type === 'product' ? 'w' : 'size';
+        let k = 1, e2 = {...e};
+        while ((!s || s.c > 0.05) && k > 0.62) {
+          k -= 0.08; e2 = {...e, [key]: Math.round(e[key] * k)};
+          s = suggest(e2, boxOf(e2), faces, keep);
+        }
+        if (s) console.log(`FIX ${spec.data.id} ${e.type} ${e.start} ${e.end} x=${s.x} y=${s.y} ${key}=${e2[key]}`);
+      }
+      if (!s) { console.log(`  #${i} ${e.type} [${e.start}-${e.end}] no safe spot at all`); return; }
       console.log(`  #${i} ${e.type} ${e.text ?? e.char ?? e.src ?? e.title ?? ''} [${e.start}-${e.end}] box=${b.map(Math.round)}` +
         (worst > 0.02 ? ` covers ${Math.round(worst * 100)}% of face core at t=${at.t} core=${at.core}` : '') + (offSafe ? ' (outside safe zone)' : '') + (overKeep ? ' (covers live banner)' : '') +
         `\n      -> suggest x=${s.x} y=${s.y}` + (s.c > 0.05 ? `  (still cost ${s.c.toFixed(2)}: no clean spot, shorten/resize)` : ''));
