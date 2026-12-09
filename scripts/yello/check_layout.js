@@ -35,13 +35,13 @@ const inter = (a, b) => {
 };
 // regions to keep clear (live-stream graphics that must stay visible) per clip: [x,y,w,h,tStart,tEnd]
 const KEEP = {
-  all: [[60, 170, 470, 170, 0, 1e9]], // 12.12 SALE banner
+  all: [[60, 140, 720, 200, 0, 1e9]], // 12.12 CHAMPION SALE banner (full width of the lettering)
   clip1: [[40, 400, 800, 310, 0, 21.0]], // FREE BOWL / YELLO OTMS / LIVE stickers
   // LM source has burned-in overlays: comment screenshots, COMPANY SHUTDOWN, 'I beli dari sebelum kawin weh'
   clip8: [[160, 400, 820, 1060, 3.8, 9.7], [150, 760, 780, 340, 10.5, 12.2], [180, 290, 720, 110, 24.85, 27.85], [150, 400, 600, 230, 48.2, 49.8]],
 };
 // TikTok UI: top bar, bottom description, right action icons (x>=940 from y~760), small side margins
-const safeOk = (b) => b[1] >= 210 && b[1] + b[3] <= 1440 && b[0] >= 90 && b[0] + b[2] <= 990 && (b[1] + b[3] <= 760 || b[0] + b[2] <= 940);
+const safeOk = (b) => b[1] >= 210 && b[1] + b[3] <= 1390 && b[0] >= 90 && b[0] + b[2] <= 990 && (b[1] + b[3] <= 760 || b[0] + b[2] <= 940);
 const cost = (b, e, faces, keep) => {
   let c = 0;
   for (const f of faces) {
@@ -53,7 +53,7 @@ const cost = (b, e, faces, keep) => {
 };
 const suggest = (e, b, faces, keep) => {
   let best = null;
-  for (let y = 210; y + b[3] <= 1440; y += 20)
+  for (let y = 210; y + b[3] <= 1390; y += 20)
     for (let x = 90; x + b[2] <= 990; x += 20) {
       const nb = [x, y, b[2], b[3]];
       if (!safeOk(nb)) continue;
