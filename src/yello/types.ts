@@ -32,6 +32,7 @@ export type Ev =
   | (Base & {type: 'heavy'; text: string; x: number; y: number; size: number; color?: string; rot?: number; font?: 'heavy' | 'condensed' | 'serif'; align?: 'left' | 'center'; width?: number})
   | (Base & {type: 'arrow'; d: string; head: [number, number, number]; color?: string})
   | (Base & {type: 'rain'; char: string; count?: number; size?: number})
+  | (Base & {type: 'checklist'; title?: string; items: {at: number; text: string}[]; x: number; y: number; w: number})
   | (Base & {type: 'vignette'})
   | {type: 'flash'; at: number; strength?: number};
 

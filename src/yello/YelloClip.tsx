@@ -387,6 +387,51 @@ const Vignette: React.FC<{e: Extract<Ev, {type: 'vignette'}>}> = ({e}) => {
   return <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 42%, transparent 36%, rgba(20,10,10,0.6) 100%)', opacity: v}} />;
 };
 
+/* checklist: rows slide in, box pops, green tick draws on */
+const Checklist: React.FC<{e: Extract<Ev, {type: 'checklist'}>}> = ({e}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  if (frame < f(e.start) || frame >= f(e.end)) return null;
+  const sp = spring({frame: frame - f(e.start), fps, config: {damping: 15, stiffness: 140, mass: 0.8}});
+  const exit = interpolate(frame, [f(e.end - 0.22), f(e.end)], [1, 0], {...clamp, easing: inE});
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: e.x,
+        top: e.y,
+        width: e.w,
+        background: YC.cream,
+        borderRadius: 34,
+        boxShadow: '0 10px 34px rgba(46,35,30,0.22), 0 2px 6px rgba(46,35,30,0.10)',
+        padding: '22px 36px 28px',
+        boxSizing: 'border-box',
+        color: YC.cocoa,
+        fontFamily: sans,
+        opacity: Math.min(1, sp * 1.4) * exit,
+        transform: `translateY(${(1 - sp) * -18}px) scale(${0.94 + 0.06 * sp})`,
+      }}
+    >
+      {e.title && <div style={{fontWeight: 800, fontSize: 32, letterSpacing: 4, color: '#C9867A', textAlign: 'center', marginBottom: 14}}>{e.title}</div>}
+      {e.items.map((it, i) => {
+        const p = interpolate(frame, [f(e.start) + 3 + i * 3, f(e.start) + 10 + i * 3], [0, 1], {...clamp, easing: out});
+        const box = frame < f(it.at) ? 1 : spring({frame: frame - f(it.at), fps, from: 0.7, to: 1, config: {damping: 8, stiffness: 240, mass: 0.6}});
+        const tick = interpolate(frame, [f(it.at) + 4, f(it.at) + 11], [0, 1], {...clamp, easing: out});
+        return (
+          <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, margin: '10px 0', opacity: p, transform: `translateX(${(1 - p) * -30}px)`}}>
+            <div style={{width: 62, height: 62, flex: '0 0 62px', borderRadius: 14, border: '5px solid #2E9E5B', background: tick > 0 ? '#E3F6EA' : '#fff', transform: `scale(${box})`, boxSizing: 'border-box', position: 'relative'}}>
+              <svg width={62} height={62} viewBox="0 0 62 62" style={{position: 'absolute', left: -5, top: -9, overflow: 'visible'}}>
+                <path d="M12 32 L26 46 L54 12" fill="none" stroke="#2E9E5B" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={70} strokeDashoffset={70 * (1 - tick)} />
+              </svg>
+            </div>
+            <div style={{fontWeight: 900, fontSize: 50, lineHeight: 1.05, opacity: 0.55 + 0.45 * tick}}>{it.text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const Event: React.FC<{e: Ev}> = ({e}) => {
   switch (e.type) {
     case 'hand':
@@ -426,6 +471,8 @@ const Event: React.FC<{e: Ev}> = ({e}) => {
       return <DrawArrow d={e.d} head={e.head} start={e.start} end={e.end} color={e.color ?? '#fff'} />;
     case 'rain':
       return <Rain e={e} />;
+    case 'checklist':
+      return <Checklist e={e} />;
     case 'vignette':
       return <Vignette e={e} />;
     case 'flash':

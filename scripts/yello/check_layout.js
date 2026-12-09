@@ -24,6 +24,7 @@ const boxOf = (e) => {
       const rows = e.tiles ? 1 : Math.ceil(e.rows.length / (e.cols ?? 1));
       return [e.x ?? (1020 - w) / 2, e.y, w, 80 + rows * (e.tiles ? 190 : 66)];
     }
+    case 'checklist': return [e.x, e.y, e.w, 100 + e.items.length * 82];
     default: return null;
   }
 };
