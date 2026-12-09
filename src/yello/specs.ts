@@ -330,9 +330,9 @@ export const clip7Spec: ClipSpec = {
   ],
   events: [
     {type: 'heavy', text: 'YES! ✅', start: 2.08, end: 3.0, x: 70, y: 300, size: 120, color: '#FFE27A', rot: -6},
-    {type: 'hand', text: 'OTMS hari-hari', emoji: '✔', start: 3.5, end: 4.9, x: 80, y: 330, size: 74, rot: -5},
-    {type: 'hand', text: 'tak ada active ingredient', start: 6.1, end: 7.6, x: 70, y: 330, size: 66, rot: -4},
-    {type: 'hand', text: 'boleh setiap hari', emoji: '☀️', start: 7.75, end: 9.2, x: 120, y: 330, size: 70, rot: -5},
+    {type: 'heavy', text: 'OTMS HARI-HARI ✔', start: 3.5, end: 4.9, x: 70, y: 330, size: 64, rot: -4},
+    {type: 'heavy', text: 'TAK ADA ACTIVE\nINGREDIENT', start: 6.1, end: 7.6, x: 70, y: 300, size: 64, rot: -4},
+    {type: 'heavy', text: 'BOLEH SETIAP HARI ☀️', start: 7.75, end: 9.2, x: 70, y: 330, size: 60, rot: -4},
     {
       type: 'card',
       title: 'DALAM OTMS ADA…',
@@ -350,7 +350,7 @@ export const clip7Spec: ClipSpec = {
         {at: 12.0, icon: '🍚', text: 'Rice powder'},
       ],
     },
-    {type: 'hand', text: 'setiap hari ✔', start: 12.8, end: 13.95, x: 140, y: 330, size: 74, rot: -5},
+    {type: 'heavy', text: 'SETIAP HARI ✔', start: 12.8, end: 13.95, x: 120, y: 330, size: 66, rot: -4},
     {type: 'vignette', start: 14.0, end: 15.95},
     {type: 'heavy', text: 'JANGAN\nSCRUB! ❌', start: 14.25, end: 15.95, x: 60, y: 230, size: 112, color: '#FF5A5A', rot: -5},
     {
@@ -367,8 +367,6 @@ export const clip7Spec: ClipSpec = {
         {at: 17.1, icon: '🧽', text: 'Scrub: 1–3x seminggu je'},
       ],
     },
-    {type: 'meme', src: 'yello/memes/harold.jpg', start: 17.95, end: 19.45, x: 40, y: 190, w: 300, h: 330, pos: '50% 30%', caption: 'scrub hari-hari 🙂', rot: -5},
-    {type: 'meme', src: 'yello/memes/this_is_fine.jpg', start: 19.5, end: 21.57, x: 330, y: 180, w: 560, h: 272, pos: '0% 50%', caption: 'skin barrier lepas scrub hari-hari', rot: 4},
     {type: 'heavy', text: 'ROSAK 💥', start: 20.4, end: 21.57, x: 70, y: 1120, size: 118, color: '#FF5A5A', rot: -5},
   ],
   sfx: [
@@ -385,8 +383,6 @@ export const clip7Spec: ClipSpec = {
     [14.0, 'scratch', 0.4],
     [14.25, 'impact', 0.35],
     [16.15, 'pop', 0.26],
-    [17.95, 'pop', 0.32],
-    [19.5, 'pop', 0.32],
     [20.4, 'impact', 0.32],
   ],
 };
