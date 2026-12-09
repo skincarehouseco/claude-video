@@ -67,6 +67,18 @@ const useCamera = (spec: ClipSpec) => {
   return {transform: `translate(${sx}px, ${sy}px) scale(${z})`, transformOrigin: `${o.x}px ${o.y}px`};
 };
 
+const useGrade = (spec: ClipSpec) => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  let k = 0;
+  for (const g of spec.grades ?? []) {
+    const a = g.amount ?? 1;
+    k = Math.max(k, a * Math.min(clamp01((t - g.start) / 0.3), clamp01((g.end - t) / 0.3)));
+  }
+  return k > 0 ? `grayscale(${k}) contrast(${1 + 0.25 * k}) brightness(${1 - 0.08 * k})` : undefined;
+};
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+
 /* ------------------------------------------------------------------ masks */
 const useMaskReady = (src: string | null) => {
   const handle = useMemo(() => (src ? delayRender(`mask ${src}`, {timeoutInMilliseconds: 60000}) : null), [src]);
@@ -88,8 +100,9 @@ const ClipVideo: React.FC<{id: string}> = ({id}) => (
 
 const Base: React.FC<{spec: ClipSpec}> = ({spec}) => {
   const cam = useCamera(spec);
+  const grade = useGrade(spec);
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: '#000', filter: grade}}>
       <AbsoluteFill style={{transform: cam.transform, transformOrigin: cam.transformOrigin}}>
         <ClipVideo id={spec.data.id} />
       </AbsoluteFill>
@@ -100,11 +113,13 @@ const Base: React.FC<{spec: ClipSpec}> = ({spec}) => {
 const Subject: React.FC<{spec: ClipSpec}> = ({spec}) => {
   const frame = useCurrentFrame();
   const cam = useCamera(spec);
+  const grade = useGrade(spec);
   const has = spec.matteFrames.some(([a, b]) => frame >= a && frame <= b);
   const src = has ? staticFile(`yello/matte_${spec.data.id}/a_${String(frame).padStart(4, '0')}.png`) : null;
   useMaskReady(src);
   if (!src) return null;
   const mask = {
+    filter: grade,
     WebkitMaskImage: `url(${src})`,
     maskImage: `url(${src})`,
     WebkitMaskSize: '1080px 1920px',
@@ -419,9 +434,13 @@ const Checklist: React.FC<{e: Extract<Ev, {type: 'checklist'}>}> = ({e}) => {
         const tick = interpolate(frame, [f(it.at) + 4, f(it.at) + 11], [0, 1], {...clamp, easing: out});
         return (
           <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, margin: '10px 0', opacity: p, transform: `translateX(${(1 - p) * -30}px)`}}>
-            <div style={{width: 62, height: 62, flex: '0 0 62px', borderRadius: 14, border: '5px solid #2E9E5B', background: tick > 0 ? '#E3F6EA' : '#fff', transform: `scale(${box})`, boxSizing: 'border-box', position: 'relative'}}>
+            <div style={{width: 62, height: 62, flex: '0 0 62px', borderRadius: 14, border: `5px solid ${e.mark === 'x' ? '#E0413A' : '#2E9E5B'}`, background: tick > 0 ? (e.mark === 'x' ? '#FBE3E1' : '#E3F6EA') : '#fff', transform: `scale(${box})`, boxSizing: 'border-box', position: 'relative'}}>
               <svg width={62} height={62} viewBox="0 0 62 62" style={{position: 'absolute', left: -5, top: -9, overflow: 'visible'}}>
-                <path d="M12 32 L26 46 L54 12" fill="none" stroke="#2E9E5B" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={70} strokeDashoffset={70 * (1 - tick)} />
+                {e.mark === 'x' ? (
+                  <path d="M16 18 L46 48 M46 18 L16 48" fill="none" stroke="#E0413A" strokeWidth={9} strokeLinecap="round" strokeDasharray={90} strokeDashoffset={90 * (1 - tick)} transform="translate(5 9)" />
+                ) : (
+                  <path d="M12 32 L26 46 L54 12" fill="none" stroke="#2E9E5B" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={70} strokeDashoffset={70 * (1 - tick)} />
+                )}
               </svg>
             </div>
             <div style={{fontWeight: 900, fontSize: 50, lineHeight: 1.05, opacity: 0.55 + 0.45 * tick}}>{it.text}</div>
@@ -556,7 +575,7 @@ export const YelloClip: React.FC<{spec: ClipSpec}> = ({spec}) => (
     </AbsoluteFill>
     <Captions spec={spec} />
     <Audio src={staticFile(`yello/${spec.data.id}_voice.wav`)} />
-    <Audio src={staticFile('cherpaire/audio2/music.wav')} volume={spec.musicVolume ?? 0.05} loop />
+    <Audio src={staticFile(spec.music ?? 'cherpaire/audio2/music.wav')} volume={spec.musicVolume ?? 0.05} loop />
     {spec.sfx.map(([s, name, vol], i) => (
       <Sequence key={i} from={f(s)} durationInFrames={45} layout="none">
         <Audio src={staticFile(`cherpaire/audio2/${name}.wav`)} volume={vol} />

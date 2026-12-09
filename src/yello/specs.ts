@@ -6,6 +6,7 @@ import clip2 from './data/clip2.json';
 import clip4 from './data/clip4.json';
 import clip6 from './data/clip6.json';
 import clip7 from './data/clip7.json';
+import clip8 from './data/clip8.json';
 
 // Product facts used on screen come only from yelloskincare.com (OTMS product page):
 //  ingredients: Avena Sativa (Oatmeal), Magnesium Sulphate (Epsom salt), Oryza Sativa (Rice), Cocos Nucifera (Coconut), Curcuma Longa (Turmeric)
@@ -382,4 +383,97 @@ export const clip7Spec: ClipSpec = {
   ],
 };
 
-export const SPECS: Record<string, ClipSpec> = {1: clip1Spec, 2: clip2Spec, 3: clip3Spec, 4: clip4Spec, 5: clip5Spec, 6: clip6Spec, 7: clip7Spec};
+/* =========================================================== CLIP 8 — LM Cosmetics brushes (54.7 s, dramatic cut) */
+// Not a Yello video: separate client edit that reuses the engine. Every on-screen line is the speaker's own words.
+// The source already has burned-in overlays (comment screenshots 3.8–9.6 s, "COMPANY SHUTDOWN" 10.6–12.1 s,
+// "I beli dari sebelum kawin weh" 24.9–27.8 s, LM brush insert 15.2–16.4 s); nothing is placed over them.
+const LM_PINK = '#FF3FA4';
+export const clip8Spec: ClipSpec = {
+  data: clip8 as ClipData,
+  origin: {x: 540, y: 780},
+  music: 'lm/drama_bed.wav',
+  musicVolume: 0.1,
+  zoom: [
+    [0, 1.0], [3.6, 1.08], [3.8, 1.0], [11.45, 1.0], [11.55, 1.16], [12.6, 1.16], [12.85, 1.0],
+    [17.3, 1.0], [17.4, 1.1], [18.6, 1.1], [18.8, 1.0], [33.3, 1.0], [33.4, 1.1], [34.4, 1.1], [34.6, 1.0],
+    [38.2, 1.0], [38.3, 1.12], [39.6, 1.12], [39.8, 1.0], [41.0, 1.0], [44.6, 1.1], [45.0, 1.0], [50.8, 1.0], [54.7, 1.18],
+  ],
+  shakes: [11.5, 23.92, 33.36, 38.3],
+  grades: [{start: 11.45, end: 12.7}, {start: 41.0, end: 44.6, amount: 0.7}, {start: 50.9, end: 54.8}],
+  matteFrames: [[715, 750], [1198, 1232]],
+  behind: [
+    {text: 'x4', start: 23.9, end: 24.95, top: 200, size: 360, color: LM_PINK, shadow: cocoaShadow(8), slam: true},
+    {text: 'TAHAN', start: 39.95, end: 41.05, top: 330, size: 280, color: '#FFFFFF', shadow: cocoaShadow(7)},
+  ],
+  events: [
+    {type: 'vignette', start: 0, end: 3.7},
+    {type: 'heavy', text: 'TOO GOOD\nSAMPAI TUTUP?! 😱', start: 0.15, end: 3.7, x: 140, y: 230, width: 800, align: 'center', size: 80, color: '#FFE27A', rot: -3},
+    {type: 'vignette', start: 11.45, end: 12.7},
+    {type: 'flash', at: 11.5, strength: 0.6},
+    {type: 'heavy', text: 'BELI SEKALI JE. 😭', start: 13.1, end: 14.8, x: 140, y: 250, width: 800, align: 'center', size: 74, rot: -3},
+    {type: 'flash', at: 15.2, strength: 0.7},
+    {type: 'heavy', text: 'BANYAK GILA 🤯', start: 17.0, end: 18.7, x: 140, y: 250, width: 800, align: 'center', size: 84, color: LM_PINK, rot: -3},
+    {type: 'heavy', text: 'TAHAN LAMA 💪', start: 27.9, end: 29.7, x: 140, y: 250, width: 800, align: 'center', size: 84, color: '#FFE27A', rot: -3},
+    {type: 'heavy', text: 'SUSAH NAK ROSAK', start: 30.8, end: 32.4, x: 140, y: 250, width: 800, align: 'center', size: 76, rot: -3},
+    {type: 'heavy', text: 'CLUMSY 🤦‍♀️', start: 33.0, end: 34.4, x: 140, y: 250, width: 800, align: 'center', size: 84, color: LM_PINK, rot: -4},
+    {
+      type: 'checklist',
+      mark: 'x',
+      title: 'PANTANG LARANG CUCI BRUSH',
+      start: 35.5,
+      end: 38.2,
+      x: 140,
+      y: 1172,
+      w: 800,
+      items: [
+        {at: 37.0, text: 'Tak boleh rendam'},
+        {at: 37.75, text: 'Tak boleh apa-apa'},
+      ],
+    },
+    {type: 'heavy', text: 'I TARAM JE 😤', start: 38.2, end: 39.7, x: 140, y: 1180, width: 800, align: 'center', size: 96, color: '#FF5A5A', rot: -4},
+    {type: 'vignette', start: 41.0, end: 44.6},
+    {type: 'heavy', text: "IT'S SO GOOD 🥹", start: 43.95, end: 45.0, x: 140, y: 250, width: 800, align: 'center', size: 80, color: '#FFE27A', rot: -3},
+    {
+      type: 'card',
+      title: 'NAK TRY? MULA DENGAN 👇',
+      big: true,
+      start: 46.6,
+      end: 48.25,
+      x: 140,
+      y: 1170,
+      w: 800,
+      rows: [{at: 47.35, icon: '🖌️', text: 'LM Angled Foundation Brush'}],
+    },
+    {type: 'vignette', start: 50.9, end: 54.7},
+    {type: 'heavy', text: 'LM, PLEASE\nJANGAN TUTUP 🥺', start: 51.3, end: 54.7, x: 140, y: 230, width: 800, align: 'center', size: 80, color: LM_PINK, rot: -3},
+  ],
+  sfx: [
+    [0.15, 'boom', 0.35],
+    [9.9, 'swell', 0.32],
+    [11.5, 'boom', 0.5],
+    [13.1, 'pop', 0.25],
+    [15.2, 'whoosh', 0.3],
+    [15.3, 'sparkle', 0.25],
+    [17.0, 'impact', 0.3],
+    [23.92, 'boom', 0.4],
+    [27.9, 'pop', 0.25],
+    [30.8, 'pop', 0.22],
+    [33.36, 'scratch', 0.35],
+    [35.5, 'pop', 0.25],
+    [37.0, 'click', 0.28],
+    [37.75, 'click', 0.28],
+    [38.25, 'impact', 0.45],
+    [39.95, 'whoosh', 0.28],
+    [41.1, 'heartbeat', 0.45],
+    [42.1, 'heartbeat', 0.4],
+    [43.95, 'sparkle', 0.25],
+    [46.6, 'pop', 0.25],
+    [47.35, 'ding', 0.25],
+    [50.9, 'swell', 0.22],
+    [51.3, 'heartbeat', 0.45],
+    [52.3, 'heartbeat', 0.4],
+    [53.5, 'sparkle', 0.3],
+  ],
+};
+
+export const SPECS: Record<string, ClipSpec> = {1: clip1Spec, 2: clip2Spec, 3: clip3Spec, 4: clip4Spec, 5: clip5Spec, 6: clip6Spec, 7: clip7Spec, 8: clip8Spec};

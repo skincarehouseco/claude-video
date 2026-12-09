@@ -415,5 +415,42 @@
    "break",
    "out"
   ]
+ },
+ "clip8": {
+  "segments": [
+   [
+    0.0,
+    54.7
+   ]
+  ],
+  "vf": "scale=1080:1920:flags=lanczos",
+  "fix": {
+   "lm": "LM",
+   "taram": "taram"
+  },
+  "keys": [
+   "elektrik",
+   "shut",
+   "down.",
+   "lm",
+   "brushes",
+   "gila",
+   "empat.",
+   "four.",
+   "tahan",
+   "lama",
+   "rosak.",
+   "clumsy.",
+   "pantang",
+   "larang",
+   "rendam",
+   "taram",
+   "tutup",
+   "good.",
+   "angle",
+   "foundation",
+   "brush",
+   "love"
+  ]
  }
 }

@@ -37,6 +37,8 @@ const inter = (a, b) => {
 const KEEP = {
   all: [[60, 170, 470, 170, 0, 1e9]], // 12.12 SALE banner
   clip1: [[40, 400, 800, 310, 0, 21.0]], // FREE BOWL / YELLO OTMS / LIVE stickers
+  // LM source has burned-in overlays: comment screenshots, COMPANY SHUTDOWN, 'I beli dari sebelum kawin weh'
+  clip8: [[160, 400, 820, 1060, 3.8, 9.7], [150, 760, 780, 340, 10.5, 12.2], [180, 290, 720, 110, 24.85, 27.85], [150, 400, 600, 230, 48.2, 49.8]],
 };
 // TikTok UI: top bar, bottom description, right action icons (x>=940 from y~760), small side margins
 const safeOk = (b) => b[1] >= 210 && b[1] + b[3] <= 1440 && b[0] >= 90 && b[0] + b[2] <= 990 && (b[1] + b[3] <= 760 || b[0] + b[2] <= 940);

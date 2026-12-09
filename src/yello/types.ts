@@ -32,7 +32,7 @@ export type Ev =
   | (Base & {type: 'heavy'; text: string; x: number; y: number; size: number; color?: string; rot?: number; font?: 'heavy' | 'condensed' | 'serif'; align?: 'left' | 'center'; width?: number})
   | (Base & {type: 'arrow'; d: string; head: [number, number, number]; color?: string})
   | (Base & {type: 'rain'; char: string; count?: number; size?: number})
-  | (Base & {type: 'checklist'; title?: string; items: {at: number; text: string}[]; x: number; y: number; w: number})
+  | (Base & {type: 'checklist'; title?: string; mark?: 'tick' | 'x'; items: {at: number; text: string}[]; x: number; y: number; w: number})
   | (Base & {type: 'vignette'})
   | {type: 'flash'; at: number; strength?: number};
 
@@ -50,7 +50,7 @@ export type BehindWord = {
   letterSpacing?: number;
 };
 
-export type Sfx = [number, 'pop' | 'whoosh' | 'shutter' | 'impact' | 'ding' | 'click' | 'scratch' | 'riser' | 'sparkle', number];
+export type Sfx = [number, 'pop' | 'whoosh' | 'shutter' | 'impact' | 'ding' | 'click' | 'scratch' | 'riser' | 'sparkle' | 'boom' | 'heartbeat' | 'swell', number];
 
 export type ClipSpec = {
   data: ClipData;
@@ -64,6 +64,10 @@ export type ClipSpec = {
   events: Ev[];
   sfx: Sfx[];
   musicVolume?: number;
+  /** music bed under public/ (default: cherpaire/audio2/music.wav) */
+  music?: string;
+  /** dramatic desaturated grade windows (fades in/out over 0.3 s); amount 0-1 */
+  grades?: {start: number; end: number; amount?: number}[];
   /** full-screen B-roll cutaways (voice keeps playing); src under public/, from = seconds into the B-roll */
   broll?: {src: string; start: number; end: number; from?: number; zoom?: [number, number]}[];
 };
