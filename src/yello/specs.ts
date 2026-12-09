@@ -400,9 +400,8 @@ export const clip8Spec: ClipSpec = {
   ],
   shakes: [11.5, 23.92, 33.36, 38.3],
   grades: [{start: 11.45, end: 12.7}, {start: 41.0, end: 44.6, amount: 0.7}, {start: 50.9, end: 54.8}],
-  matteFrames: [[715, 750], [1198, 1232]],
+  matteFrames: [[1198, 1232]],
   behind: [
-    {text: 'x4', start: 23.9, end: 24.95, top: 200, size: 360, color: LM_PINK, shadow: cocoaShadow(8), slam: true},
     {text: 'TAHAN', start: 39.95, end: 41.05, top: 330, size: 280, color: '#FFFFFF', shadow: cocoaShadow(7)},
   ],
   events: [
@@ -413,6 +412,7 @@ export const clip8Spec: ClipSpec = {
     {type: 'heavy', text: 'BELI SEKALI JE. 😭', start: 13.1, end: 14.8, x: 140, y: 250, width: 800, align: 'center', size: 74, rot: -3},
     {type: 'flash', at: 15.2, strength: 0.7},
     {type: 'heavy', text: 'BANYAK GILA 🤯', start: 17.0, end: 18.7, x: 140, y: 250, width: 800, align: 'center', size: 84, color: LM_PINK, rot: -3},
+    {type: 'heavy', text: 'x4 🖌️', start: 23.9, end: 24.8, x: 140, y: 240, width: 800, align: 'center', size: 150, color: LM_PINK, rot: -6},
     {type: 'heavy', text: 'TAHAN LAMA 💪', start: 27.9, end: 29.7, x: 140, y: 250, width: 800, align: 'center', size: 84, color: '#FFE27A', rot: -3},
     {type: 'heavy', text: 'SUSAH NAK ROSAK', start: 30.8, end: 32.4, x: 140, y: 250, width: 800, align: 'center', size: 76, rot: -3},
     {type: 'heavy', text: 'CLUMSY 🤦‍♀️', start: 33.0, end: 34.4, x: 140, y: 250, width: 800, align: 'center', size: 84, color: LM_PINK, rot: -4},
