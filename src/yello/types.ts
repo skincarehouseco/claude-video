@@ -62,4 +62,6 @@ export type ClipSpec = {
   events: Ev[];
   sfx: Sfx[];
   musicVolume?: number;
+  /** full-screen B-roll cutaways (voice keeps playing); src under public/, from = seconds into the B-roll */
+  broll?: {src: string; start: number; end: number; from?: number; zoom?: [number, number]}[];
 };

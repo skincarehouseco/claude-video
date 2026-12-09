@@ -5,6 +5,7 @@ import clip5 from './data/clip5.json';
 import clip2 from './data/clip2.json';
 import clip4 from './data/clip4.json';
 import clip6 from './data/clip6.json';
+import clip7 from './data/clip7.json';
 
 // Product facts used on screen come only from yelloskincare.com (OTMS product page):
 //  ingredients: Avena Sativa (Oatmeal), Magnesium Sulphate (Epsom salt), Oryza Sativa (Rice), Cocos Nucifera (Coconut), Curcuma Longa (Turmeric)
@@ -313,4 +314,79 @@ export const clip6Spec: ClipSpec = {
   ],
 };
 
-export const SPECS: Record<string, ClipSpec> = {1: clip1Spec, 2: clip2Spec, 3: clip3Spec, 4: clip4Spec, 5: clip5Spec, 6: clip6Spec};
+/* =========================================================== CLIP 7 — OTMS pakai hari-hari? (21.6 s, separate shoot, colour-graded) */
+// Usage card: official page — mask 10–15 min daily or every other day; scrub 1–3x a week.
+export const clip7Spec: ClipSpec = {
+  data: clip7 as ClipData,
+  origin: {x: 470, y: 800},
+  zoom: [[0, 1.0], [2.0, 1.0], [2.14, 1.08], [4.85, 1.08], [9.2, 1.0], [13.9, 1.0], [14.05, 1.14], [15.95, 1.14], [16.15, 1.0], [19.4, 1.0], [19.55, 1.1]],
+  shakes: [14.3, 20.4],
+  matteFrames: [[0, 62]],
+  behind: [{text: 'HARI-HARI?', start: 0.15, end: 2.05, top: 200, size: 205, color: TURMERIC, shadow: cocoaShadow(8), slam: true}],
+  broll: [
+    {src: 'yello/broll/powder.mp4', start: 4.92, end: 7.64, from: 0.2, zoom: [1.04, 1.12]},
+    {src: 'yello/broll/honey_hand.mp4', start: 7.64, end: 9.22, from: 0.4, zoom: [1.1, 1.0]},
+    {src: 'yello/broll/yogurt_mix.mp4', start: 12.78, end: 13.98, from: 1.4, zoom: [1.0, 1.08]},
+  ],
+  events: [
+    {type: 'heavy', text: 'YES! ✅', start: 2.08, end: 3.0, x: 70, y: 300, size: 120, color: '#FFE27A', rot: -6},
+    {type: 'hand', text: 'OTMS hari-hari', emoji: '✔', start: 3.5, end: 4.9, x: 80, y: 330, size: 74, rot: -5},
+    {type: 'hand', text: 'tak ada active ingredient', start: 6.1, end: 7.6, x: 70, y: 330, size: 66, rot: -4},
+    {type: 'hand', text: 'boleh setiap hari', emoji: '☀️', start: 7.75, end: 9.2, x: 120, y: 330, size: 70, rot: -5},
+    {
+      type: 'card',
+      title: 'DALAM OTMS ADA…',
+      start: 9.3,
+      end: 12.75,
+      y: 1060,
+      w: 860,
+      x: 80,
+      cols: 3,
+      tiles: true,
+      rows: [
+        {at: 10.45, icon: '🌾', text: 'Oat'},
+        {at: 11.05, icon: '🧂', text: 'Epsom salt'},
+        {at: 12.0, icon: '🍚', text: 'Rice powder'},
+      ],
+    },
+    {type: 'hand', text: 'setiap hari ✔', start: 12.8, end: 13.95, x: 140, y: 330, size: 74, rot: -5},
+    {type: 'vignette', start: 14.0, end: 15.95},
+    {type: 'heavy', text: 'JANGAN\nSCRUB! ❌', start: 14.25, end: 15.95, x: 60, y: 230, size: 112, color: '#FF5A5A', rot: -5},
+    {
+      type: 'card',
+      title: 'CARA GUNA · OFFICIAL',
+      start: 16.15,
+      end: 19.45,
+      y: 1110,
+      w: 880,
+      x: 70,
+      rows: [
+        {at: 16.3, icon: '🧖‍♀️', text: 'Mask: setiap hari / selang sehari'},
+        {at: 17.1, icon: '🧽', text: 'Scrub: 1–3x seminggu je'},
+      ],
+    },
+    {type: 'meme', src: 'yello/memes/harold.jpg', start: 17.95, end: 19.45, x: 40, y: 190, w: 300, h: 330, pos: '50% 30%', caption: 'scrub hari-hari 🙂', rot: -5},
+    {type: 'meme', src: 'yello/memes/this_is_fine.jpg', start: 19.5, end: 21.57, x: 330, y: 180, w: 560, h: 272, pos: '0% 50%', caption: 'skin barrier lepas scrub hari-hari', rot: 4},
+    {type: 'heavy', text: 'ROSAK 💥', start: 20.4, end: 21.57, x: 70, y: 1120, size: 118, color: '#FF5A5A', rot: -5},
+  ],
+  sfx: [
+    [0.15, 'impact', 0.32],
+    [2.08, 'ding', 0.32],
+    [3.5, 'pop', 0.25],
+    [4.9, 'whoosh', 0.3],
+    [7.62, 'whoosh', 0.22],
+    [9.3, 'pop', 0.26],
+    [10.45, 'click', 0.22],
+    [11.05, 'click', 0.22],
+    [12.0, 'click', 0.22],
+    [12.76, 'whoosh', 0.22],
+    [14.0, 'scratch', 0.4],
+    [14.25, 'impact', 0.35],
+    [16.15, 'pop', 0.26],
+    [17.95, 'pop', 0.32],
+    [19.5, 'pop', 0.32],
+    [20.4, 'impact', 0.32],
+  ],
+};
+
+export const SPECS: Record<string, ClipSpec> = {1: clip1Spec, 2: clip2Spec, 3: clip3Spec, 4: clip4Spec, 5: clip5Spec, 6: clip6Spec, 7: clip7Spec};

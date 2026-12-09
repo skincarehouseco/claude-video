@@ -71,7 +71,8 @@ for (const name of process.argv.slice(3)) {
       const ov = inter(b, f.core) / (f.core[2] * f.core[3]);
       if (ov > worst) { worst = ov; at = f; }
     }
-    const keep = [...KEEP.all, ...(KEEP[spec.data.id] ?? [])];
+    const live = /^clip[1-6]$/.test(spec.data.id); // the 12.12 banner only exists in the live-stream clips
+    const keep = [...(live ? KEEP.all : []), ...(KEEP[spec.data.id] ?? [])];
     const offSafe = !safeOk(b);
     const overKeep = keep.some((k) => e.end > k[4] && e.start < k[5] && inter(b, k) > 0.05 * b[2] * b[3]);
     if (worst > 0.02 || offSafe || overKeep) {

@@ -433,6 +433,23 @@ const Event: React.FC<{e: Ev}> = ({e}) => {
   }
 };
 
+/* ------------------------------------------------------------------ B-roll cutaways */
+const BRoll: React.FC<{b: NonNullable<ClipSpec['broll']>[number]}> = ({b}) => {
+  const frame = useCurrentFrame();
+  const len = f(b.end) - f(b.start);
+  const k = frame / Math.max(1, len);
+  const [z0, z1] = b.zoom ?? [1.06, 1.0];
+  const pin = interpolate(frame, [0, 5], [0, 1], {...clamp, easing: out});
+  const pout = interpolate(frame, [len - 4, len], [0, 1], {...clamp, easing: inE});
+  return (
+    <AbsoluteFill style={{overflow: 'hidden', opacity: pin * (1 - pout)}}>
+      <AbsoluteFill style={{transform: `scale(${(z0 + (z1 - z0) * k) * (1.08 - 0.08 * pin)})`}}>
+        <OffthreadVideo src={staticFile(b.src)} startFrom={f(b.from ?? 0)} muted style={{width: 1080, height: 1920, objectFit: 'cover'}} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 /* ------------------------------------------------------------------ captions (reference style) */
 const stroke = ['0 0 3px rgba(43,30,26,0.9)', '0 0 1px rgba(43,30,26,1)', '0 4px 0 rgba(43,30,26,0.55)', '0 8px 18px rgba(0,0,0,0.35)'].join(', ');
 const Captions: React.FC<{spec: ClipSpec}> = ({spec}) => {
@@ -480,6 +497,11 @@ export const YelloClip: React.FC<{spec: ClipSpec}> = ({spec}) => (
       ))}
     </AbsoluteFill>
     <Subject spec={spec} />
+    {(spec.broll ?? []).map((b, i) => (
+      <Sequence key={i} from={f(b.start)} durationInFrames={f(b.end) - f(b.start)} layout="none">
+        <BRoll b={b} />
+      </Sequence>
+    ))}
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       {spec.events.map((e, i) => (
         <Event key={i} e={e} />

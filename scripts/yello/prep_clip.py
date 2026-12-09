@@ -11,6 +11,8 @@ import glob, json, os, re, subprocess, sys
 cid, src, trdir = sys.argv[1], sys.argv[2], sys.argv[3]
 cfg = json.load(open('src/yello/cuts.json'))[cid]
 segs = cfg['segments']
+# per-clip picture chain (default: 720x1440 live recording -> 1080x1920); may include a colour grade
+vf = cfg.get('vf', 'scale=1080:2160:flags=lanczos,crop=1080:1920:0:120')
 os.makedirs('public/yello', exist_ok=True)
 os.makedirs('src/yello/data', exist_ok=True)
 
@@ -20,7 +22,7 @@ vparts, aparts, fc, inputs = [], [], [], []
 for i, (s, e) in enumerate(segs):
     d = e - s
     inputs += ['-ss', f'{s:.3f}', '-t', f'{d + 0.05:.3f}', '-i', src]
-    fc.append(f"[{i}:v]trim=duration={d:.3f},setpts=PTS-STARTPTS,fps=30,scale=1080:2160:flags=lanczos,crop=1080:1920:0:120,setsar=1[v{i}]")
+    fc.append(f"[{i}:v]trim=duration={d:.3f},setpts=PTS-STARTPTS,fps=30,{vf},setsar=1[v{i}]")
     fc.append(f"[{i}:a]atrim=duration={d:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st={max(0, d - 0.015):.3f}:d=0.015[a{i}]")
     vparts.append(f"[v{i}]"); aparts.append(f"[a{i}]")
 fc.append(''.join(vparts) + f"concat=n={len(segs)}:v=1:a=0[vout]")
