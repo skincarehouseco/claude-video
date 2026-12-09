@@ -322,7 +322,7 @@ export const clip7Spec: ClipSpec = {
   zoom: [[0, 1.0], [2.0, 1.0], [2.14, 1.08], [4.85, 1.08], [9.2, 1.0], [13.9, 1.0], [14.05, 1.14], [15.95, 1.14], [16.15, 1.0], [19.4, 1.0], [19.55, 1.1]],
   shakes: [14.3, 20.4],
   matteFrames: [[0, 62]],
-  behind: [{text: 'HARI-HARI?', start: 0.15, end: 2.05, top: 200, size: 205, color: TURMERIC, shadow: cocoaShadow(8), slam: true}],
+  behind: [{text: 'HARI-HARI?', start: 0.15, end: 2.05, top: 265, size: 215, color: TURMERIC, shadow: cocoaShadow(8), slam: true}],
   broll: [
     {src: 'yello/broll/powder.mp4', start: 4.92, end: 7.64, from: 0.2, zoom: [1.04, 1.12]},
     {src: 'yello/broll/honey_hand.mp4', start: 7.64, end: 9.22, from: 0.4, zoom: [1.1, 1.0]},
@@ -336,6 +336,7 @@ export const clip7Spec: ClipSpec = {
     {
       type: 'card',
       title: 'DALAM OTMS ADA…',
+      big: true,
       start: 9.3,
       end: 12.75,
       y: 1060,
@@ -355,6 +356,7 @@ export const clip7Spec: ClipSpec = {
     {
       type: 'card',
       title: 'CARA GUNA · OFFICIAL',
+      big: true,
       start: 16.15,
       end: 19.45,
       y: 1110,

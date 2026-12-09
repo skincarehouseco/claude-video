@@ -294,7 +294,7 @@ const Card: React.FC<{e: Extract<Ev, {type: 'card'}>}> = ({e}) => {
         transform: `translateY(${(1 - sp) * -18 + (1 - exit) * -10}px) scale(${0.94 + 0.06 * sp})`,
       }}
     >
-      <div style={{fontWeight: 800, fontSize: 26, letterSpacing: 4, color: '#C9867A', textAlign: 'center', marginBottom: 12}}>{e.title}</div>
+      <div style={{fontWeight: 800, fontSize: e.big ? 32 : 26, letterSpacing: 4, color: '#C9867A', textAlign: 'center', marginBottom: 12}}>{e.title}</div>
       <div style={{display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: '12px 18px'}}>
         {e.rows.map((r, i) => {
           const p = interpolate(frame, [f(r.at), f(r.at) + 9], [0, 1], {...clamp, easing: out});
@@ -302,8 +302,8 @@ const Card: React.FC<{e: Extract<Ev, {type: 'card'}>}> = ({e}) => {
             <div key={i} style={{display: 'flex', flexDirection: e.tiles ? 'column' : 'row', alignItems: 'center', textAlign: e.tiles ? 'center' : 'left', gap: e.tiles ? 6 : 12, opacity: p, transform: `translateY(${(1 - p) * 14}px) scale(${0.94 + 0.06 * p})`}}>
               <div
                 style={{
-                  minWidth: e.tiles ? 88 : 52,
-                  height: e.tiles ? 88 : 52,
+                  minWidth: e.tiles ? (e.big ? 104 : 88) : e.big ? 68 : 52,
+                  height: e.tiles ? (e.big ? 104 : 88) : e.big ? 68 : 52,
                   borderRadius: 36,
                   background: i % 2 ? '#F2D3CB' : '#F8E08E',
                   display: 'flex',
@@ -311,12 +311,12 @@ const Card: React.FC<{e: Extract<Ev, {type: 'card'}>}> = ({e}) => {
                   justifyContent: 'center',
                   fontFamily: r.icon ? emoji : serif,
                   fontStyle: r.icon ? 'normal' : 'italic',
-                  fontSize: r.icon ? (e.tiles ? 54 : 30) : 32,
+                  fontSize: r.icon ? (e.tiles ? (e.big ? 64 : 54) : e.big ? 40 : 30) : 32,
                 }}
               >
                 {r.icon ?? r.num ?? i + 1}
               </div>
-              <div style={{fontWeight: 800, fontSize: e.tiles ? 31 : 32, lineHeight: 1.08}}>
+              <div style={{fontWeight: 800, fontSize: e.big ? 40 : e.tiles ? 31 : 32, lineHeight: 1.08}}>
                 {r.text}
                 {r.sub && <div style={{fontWeight: 600, fontSize: e.tiles ? 26 : 22, color: '#6B5A50', marginTop: 2}}>{r.sub}</div>}
               </div>

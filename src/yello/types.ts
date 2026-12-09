@@ -27,6 +27,7 @@ export type Ev =
       w?: number;
       cols?: number;
       tiles?: boolean; // icon above label, all in one row
+      big?: boolean; // larger type for short cards
     })
   | (Base & {type: 'heavy'; text: string; x: number; y: number; size: number; color?: string; rot?: number; font?: 'heavy' | 'condensed' | 'serif'; align?: 'left' | 'center'; width?: number})
   | (Base & {type: 'arrow'; d: string; head: [number, number, number]; color?: string})
