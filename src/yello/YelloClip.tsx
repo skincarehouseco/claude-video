@@ -63,8 +63,34 @@ const useCamera = (spec: ClipSpec) => {
       sy += Math.sin(d * 55 + 1) * 8 * (1 - d / 0.3);
     }
   }
+  // camera roll
+  let rot = 0;
+  const tk = spec.tilts ?? [];
+  if (tk.length) {
+    rot = t < tk[0][0] ? tk[0][1] : tk[tk.length - 1][1];
+    for (let i = 0; i < tk.length - 1; i++) {
+      const [t0, r0] = tk[i];
+      const [t1, r1] = tk[i + 1];
+      if (t >= t0 && t < t1) {
+        const p = (t - t0) / (t1 - t0);
+        rot = r0 + (r1 - r0) * (t1 - t0 < 0.2 ? out(p) : smooth(p));
+        break;
+      }
+    }
+  }
+  // zoom-blur transition pulses
+  let blur = 0;
+  for (const at of spec.blurs ?? []) {
+    const d = Math.abs(t - at);
+    if (d < 0.12) blur = Math.max(blur, 1 - d / 0.12);
+  }
+  z *= 1 + 0.07 * blur;
   const o = spec.origin ?? {x: 540, y: 820};
-  return {transform: `translate(${sx}px, ${sy}px) scale(${z})`, transformOrigin: `${o.x}px ${o.y}px`};
+  return {
+    transform: `translate(${sx}px, ${sy}px) scale(${z}) rotate(${rot}deg)`,
+    transformOrigin: `${o.x}px ${o.y}px`,
+    blur: blur > 0.01 ? `blur(${(blur * 14).toFixed(1)}px)` : '',
+  };
 };
 
 const useGrade = (spec: ClipSpec) => {
@@ -102,7 +128,7 @@ const Base: React.FC<{spec: ClipSpec}> = ({spec}) => {
   const cam = useCamera(spec);
   const grade = useGrade(spec);
   return (
-    <AbsoluteFill style={{overflow: 'hidden', background: '#000', filter: grade}}>
+    <AbsoluteFill style={{overflow: 'hidden', background: '#000', filter: [grade, cam.blur].filter(Boolean).join(' ') || undefined}}>
       <AbsoluteFill style={{transform: cam.transform, transformOrigin: cam.transformOrigin}}>
         <ClipVideo id={spec.data.id} />
       </AbsoluteFill>
@@ -119,7 +145,7 @@ const Subject: React.FC<{spec: ClipSpec}> = ({spec}) => {
   useMaskReady(src);
   if (!src) return null;
   const mask = {
-    filter: grade,
+    filter: [grade, cam.blur].filter(Boolean).join(' ') || undefined,
     WebkitMaskImage: `url(${src})`,
     maskImage: `url(${src})`,
     WebkitMaskSize: '1080px 1920px',

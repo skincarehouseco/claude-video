@@ -59,6 +59,10 @@ export type ClipSpec = {
   punch?: number; // zoom used on alternate jump-cut segments (default 1.08)
   origin?: {x: number; y: number};
   shakes?: number[];
+  /** camera roll keys [t, degrees], interpolated like zoom */
+  tilts?: [number, number][];
+  /** zoom-blur transition pulses (blur + scale spike centred on t) */
+  blurs?: number[];
   matteFrames: [number, number][];
   behind: BehindWord[];
   events: Ev[];
