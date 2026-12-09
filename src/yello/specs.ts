@@ -314,7 +314,7 @@ export const clip6Spec: ClipSpec = {
   ],
 };
 
-/* =========================================================== CLIP 7 — OTMS pakai hari-hari? (21.6 s, separate shoot, colour-graded) */
+/* =========================================================== CLIP 7 — OTMS pakai hari-hari? (21.6 s, separate shoot, original lighting) */
 // Usage card: official page — mask 10–15 min daily or every other day; scrub 1–3x a week.
 export const clip7Spec: ClipSpec = {
   data: clip7 as ClipData,

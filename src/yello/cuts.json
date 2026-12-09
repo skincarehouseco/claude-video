@@ -393,7 +393,7 @@
     21.57
    ]
   ],
-  "vf": "curves=master='0/0.02 0.25/0.30 0.5/0.58 0.8/0.86 1/1',eq=saturation=1.15,colorbalance=rm=0.03:gm=0.01:bm=-0.03:rh=0.02:bh=-0.02,unsharp=5:5:0.35",
+  "vf": "scale=1080:1920:flags=lanczos",
   "fix": {
    "otms": "OTMS"
   },
