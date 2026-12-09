@@ -460,7 +460,7 @@ const Captions: React.FC<{spec: ClipSpec}> = ({spec}) => {
   if (idx < 0) return null;
   const chunk = ch[idx];
   return (
-    <div style={{position: 'absolute', left: 60, width: 900, bottom: 1920 - 1488, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-end', columnGap: 16}}>
+    <div style={{position: 'absolute', left: 110, width: 820, bottom: 1920 - 1488, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-end', columnGap: 16}}>
       {chunk.map((w, i) => {
         const p = interpolate(t, [w.s - 0.03, w.s + 0.09], [0, 1], clamp);
         return (

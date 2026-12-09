@@ -15,6 +15,7 @@ const boxOf = (e) => {
     case 'hand': return [e.x, e.y, (e.size ?? 64) * 0.46 * (e.text.length + (e.emoji ? 2 : 0)), (e.size ?? 64) * 1.1];
     case 'heavy': {
       const lines = e.text.split('\n');
+      if (e.width) return [e.x, e.y, e.width, e.size * 1.05 * lines.length];
       const k = e.font === 'condensed' ? 0.45 : 0.62;
       return [e.x, e.y, e.size * k * Math.max(...lines.map((l) => l.length)), e.size * 1.05 * lines.length];
     }
@@ -36,7 +37,8 @@ const KEEP = {
   all: [[60, 170, 470, 170, 0, 1e9]], // 12.12 SALE banner
   clip1: [[40, 400, 800, 310, 0, 21.0]], // FREE BOWL / YELLO OTMS / LIVE stickers
 };
-const safeOk = (b) => b[1] >= 160 && b[1] + b[3] <= 1395 && b[0] >= 20 && b[0] + b[2] <= 1050 && (b[1] + b[3] <= 880 || b[0] + b[2] <= 965);
+// TikTok UI: top bar, bottom description, right action icons (x>=940 from y~760), small side margins
+const safeOk = (b) => b[1] >= 210 && b[1] + b[3] <= 1440 && b[0] >= 90 && b[0] + b[2] <= 990 && (b[1] + b[3] <= 760 || b[0] + b[2] <= 940);
 const cost = (b, e, faces, keep) => {
   let c = 0;
   for (const f of faces) {
@@ -48,8 +50,8 @@ const cost = (b, e, faces, keep) => {
 };
 const suggest = (e, b, faces, keep) => {
   let best = null;
-  for (let y = 160; y + b[3] <= 1395; y += 20)
-    for (let x = 20; x + b[2] <= 1050; x += 20) {
+  for (let y = 210; y + b[3] <= 1440; y += 20)
+    for (let x = 90; x + b[2] <= 990; x += 20) {
       const nb = [x, y, b[2], b[3]];
       if (!safeOk(nb)) continue;
       const c = cost(nb, e, faces, keep) + Math.hypot(x - b[0], y - b[1]) / 4000;
