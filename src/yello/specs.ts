@@ -520,23 +520,12 @@ export const clip9Spec: ClipSpec = {
   matteFrames: [[0, 36]],
   behind: [{text: 'MOISTURIZER', start: 0.05, end: 1.3, top: 330, size: 190, color: TURMERIC, shadow: cocoaShadow(7), slam: true, font: 'condensed'}],
   captionLift: [{start: 21.6, end: 23.95, bottom: 430}],
+  // stock B-roll (Mixkit #50412, free licence): woman putting on a sheet mask, on "...ataupun face mask"
+  broll: [{src: 'yello/broll/sheetmask.mp4', start: 19.6, end: 21.0, from: 0.4, zoom: [1.0, 1.08]}],
   events: [
     {type: 'heavy', text: 'TIPS & TRICKS ✨', start: 2.35, end: 5.9, x: 140, y: 300, width: 800, align: 'center', size: 78, color: '#FFE27A', rot: -4},
     {type: 'heavy', text: '#1 FAHAM FUNGSI DIA', start: 6.22, end: 9.0, x: 140, y: 300, width: 800, align: 'center', size: 66, rot: -3},
-    {
-      type: 'card',
-      title: 'FUNGSI MOISTURIZER',
-      big: true,
-      start: 9.06,
-      end: 12.98,
-      y: 250,
-      x: 120,
-      w: 800,
-      rows: [
-        {at: 10.56, icon: '🔒', text: 'LOCK hydration'},
-        {at: 11.38, icon: '💧', text: 'SEAL kelembapan kulit'},
-      ],
-    },
+    {type: 'skin', start: 9.06, end: 12.98, lockAt: 10.56, sealAt: 11.38},
     {
       type: 'card',
       title: 'SUSUNAN BETUL',
@@ -555,6 +544,7 @@ export const clip9Spec: ClipSpec = {
     {
       type: 'card',
       title: 'PEACH PLUMP HYDRATING TONER',
+      big: true,
       start: 24.0,
       end: 30.9,
       y: 240,
@@ -589,6 +579,7 @@ export const clip9Spec: ClipSpec = {
     {
       type: 'card',
       title: 'CARA APPLY',
+      big: true,
       start: 45.4,
       end: 55.3,
       y: 240,

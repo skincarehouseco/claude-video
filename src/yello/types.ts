@@ -33,6 +33,7 @@ export type Ev =
   | (Base & {type: 'arrow'; d: string; head: [number, number, number]; color?: string})
   | (Base & {type: 'rain'; char: string; count?: number; size?: number})
   | (Base & {type: 'checklist'; title?: string; mark?: 'tick' | 'x'; items: {at: number; text: string}[]; x: number; y: number; w: number})
+  | (Base & {type: 'skin'; lockAt: number; sealAt: number})
   | (Base & {type: 'vignette'})
   | {type: 'flash'; at: number; strength?: number};
 

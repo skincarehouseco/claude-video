@@ -17,6 +17,7 @@ import {
 import {clamp, DrawArrow, Flash, HandText, inE, out, Sticker} from '../cherpaire2/Kit';
 import {C, condensed, dropShadow, emoji, f, hand, heavy, outlineShadow, sans, serif} from '../cherpaire2/theme';
 import {BehindWord, ClipSpec, Ev} from './types';
+import {SkinInfo} from './SkinInfo';
 import '../cherpaire2/theme'; // font loading side effect
 
 const smooth = Easing.bezier(0.45, 0, 0.55, 1);
@@ -518,6 +519,8 @@ const Event: React.FC<{e: Ev}> = ({e}) => {
       return <Rain e={e} />;
     case 'checklist':
       return <Checklist e={e} />;
+    case 'skin':
+      return <SkinInfo start={e.start} end={e.end} lockAt={e.lockAt} sealAt={e.sealAt} />;
     case 'vignette':
       return <Vignette e={e} />;
     case 'flash':
