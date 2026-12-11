@@ -551,8 +551,9 @@ const Captions: React.FC<{spec: ClipSpec}> = ({spec}) => {
   const idx = ch.findIndex((c, i) => t >= c[0].s && t < (i === ch.length - 1 ? c[c.length - 1].e + 0.6 : Math.min(ch[i + 1][0].s, c[c.length - 1].e + 1.2)));
   if (idx < 0) return null;
   const chunk = ch[idx];
+  const lift = spec.captionLift?.find((l) => t >= l.start && t < l.end);
   return (
-    <div style={{position: 'absolute', left: 110, width: 820, bottom: 1920 - 1488, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-end', columnGap: 16}}>
+    <div style={{position: 'absolute', left: 110, width: 820, bottom: 1920 - (lift ? lift.bottom : 1488), display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-end', columnGap: 16}}>
       {chunk.map((w, i) => {
         const p = interpolate(t, [w.s - 0.03, w.s + 0.09], [0, 1], clamp);
         return (

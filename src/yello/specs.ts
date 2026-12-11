@@ -7,6 +7,7 @@ import clip4 from './data/clip4.json';
 import clip6 from './data/clip6.json';
 import clip7 from './data/clip7.json';
 import clip8 from './data/clip8.json';
+import clip9 from './data/clip9.json';
 
 // Product facts used on screen come only from yelloskincare.com (OTMS product page):
 //  ingredients: Avena Sativa (Oatmeal), Magnesium Sulphate (Epsom salt), Oryza Sativa (Rice), Cocos Nucifera (Coconut), Curcuma Longa (Turmeric)
@@ -494,4 +495,147 @@ export const clip8Spec: ClipSpec = {
 };
 
 
-export const SPECS: Record<string, ClipSpec> = {1: clip1Spec, 2: clip2Spec, 3: clip3Spec, 4: clip4Spec, 5: clip5Spec, 6: clip6Spec, 7: clip7Spec, 8: clip8Spec};
+/* =========================================================== CLIP 9 — Tata Galtier: cara guna moisturizer (62.9 s)
+   Product facts on screen only from tatagaltier.com product pages:
+   Peach Plump Hydrating Toner — "lightweight hydration", "calm visible redness" (her own words: tak melekit, senang meresap)
+   Bertine Moisturising Gel Cream — "Locks in moisture", 5X Ceramides "strengthens skin barrier", Olive Squalane "without ... heavy or greasy"
+   Source has burned-in handwriting "peach plump hydrating toner" 21.7–23.95 s at y 1220–1550: captions lift to the top there. */
+export const clip9Spec: ClipSpec = {
+  data: clip9 as ClipData,
+  origin: {x: 540, y: 820},
+  zoom: [
+    [0, 1.16], [1.2, 1.04], [1.6, 1.0],
+    [6.1, 1.0], [6.22, 1.1], [8.4, 1.1], [8.55, 1.0],
+    [10.45, 1.0], [10.56, 1.1], [12.9, 1.1], [13.05, 1.0],
+    [18.15, 1.0], [18.26, 1.14], [20.6, 1.14], [20.75, 1.0],
+    [23.95, 1.0], [24.0, 1.1], [24.85, 1.1], [26.3, 1.0],
+    [30.95, 1.08], [33.3, 1.0], [36.05, 1.0], [36.16, 1.12], [36.8, 1.12], [36.9, 1.0],
+    [40.45, 1.0], [40.54, 1.14], [41.8, 1.14], [41.92, 1.0],
+    [45.27, 1.1], [46.9, 1.0], [47.0, 1.12], [48.0, 1.12], [48.1, 1.0],
+    [52.3, 1.0], [52.4, 1.1], [54.9, 1.1], [55.43, 1.0],
+    [61.6, 1.0], [61.74, 1.14], [62.88, 1.18],
+  ],
+  blurs: [6.18, 13.1, 23.95, 30.95, 36.82, 45.27, 55.43],
+  shakes: [18.26, 40.54],
+  matteFrames: [[0, 36]],
+  behind: [{text: 'MOISTURIZER', start: 0.05, end: 1.3, top: 330, size: 190, color: TURMERIC, shadow: cocoaShadow(7), slam: true, font: 'condensed'}],
+  captionLift: [{start: 21.6, end: 23.95, bottom: 430}],
+  events: [
+    {type: 'heavy', text: 'TIPS & TRICKS ✨', start: 2.35, end: 5.9, x: 140, y: 300, width: 800, align: 'center', size: 78, color: '#FFE27A', rot: -4},
+    {type: 'heavy', text: '#1 FAHAM FUNGSI DIA', start: 6.22, end: 9.0, x: 140, y: 300, width: 800, align: 'center', size: 66, rot: -3},
+    {
+      type: 'card',
+      title: 'FUNGSI MOISTURIZER',
+      big: true,
+      start: 9.06,
+      end: 12.98,
+      y: 250,
+      x: 120,
+      w: 800,
+      rows: [
+        {at: 10.56, icon: '🔒', text: 'LOCK hydration'},
+        {at: 11.38, icon: '💧', text: 'SEAL kelembapan kulit'},
+      ],
+    },
+    {
+      type: 'card',
+      title: 'SUSUNAN BETUL',
+      big: true,
+      start: 13.14,
+      end: 17.9,
+      y: 250,
+      x: 120,
+      w: 800,
+      rows: [
+        {at: 15.4, num: '1', text: 'Hydrating product dulu'},
+        {at: 17.16, num: '2', text: 'Baru moisturizer'},
+      ],
+    },
+    {type: 'heavy', text: 'PALING MALAS? 😴\nTONER / FACE MASK', start: 18.26, end: 20.6, x: 140, y: 270, width: 800, align: 'center', size: 64, rot: -3},
+    {
+      type: 'card',
+      title: 'PEACH PLUMP HYDRATING TONER',
+      start: 24.0,
+      end: 30.9,
+      y: 240,
+      x: 120,
+      w: 840,
+      cols: 2,
+      rows: [
+        {at: 24.88, icon: '✅', text: 'Hydrate kulit'},
+        {at: 26.26, icon: '✅', text: 'Soothe redness'},
+        {at: 28.26, icon: '✅', text: 'Tak melekit'},
+        {at: 30.32, icon: '✅', text: 'Senang meresap'},
+      ],
+    },
+    {type: 'heavy', text: '#2 PAKAI MASA KULIT\nMASIH LEMBAB 💦', start: 31.0, end: 35.9, x: 140, y: 270, width: 800, align: 'center', size: 62, rot: -3},
+    {type: 'heavy', text: 'DAMP SKIN ✔', start: 36.16, end: 36.8, x: 140, y: 290, width: 800, align: 'center', size: 104, color: '#FFE27A', rot: -5, font: 'condensed'},
+    {type: 'heavy', text: '#3 BARU NAK CUBA?', start: 36.9, end: 40.45, x: 140, y: 300, width: 800, align: 'center', size: 66, rot: -3},
+    {type: 'heavy', text: 'SIKIT DULU 🤏', start: 40.54, end: 41.85, x: 140, y: 290, width: 800, align: 'center', size: 104, color: '#FFE27A', rot: -5, font: 'condensed'},
+    {
+      type: 'card',
+      title: 'BERTINE MOISTURISING GEL CREAM · OFFICIAL',
+      start: 42.0,
+      end: 45.2,
+      y: 250,
+      x: 120,
+      w: 840,
+      rows: [
+        {at: 42.3, icon: '🔒', text: 'Locks in moisture'},
+        {at: 42.9, icon: '🧱', text: '5X Ceramides', sub: 'kuatkan skin barrier'},
+        {at: 43.5, icon: '🫒', text: 'Olive Squalane', sub: 'ringan, tak greasy'},
+      ],
+    },
+    {
+      type: 'card',
+      title: 'CARA APPLY',
+      start: 45.4,
+      end: 55.3,
+      y: 240,
+      x: 120,
+      w: 840,
+      cols: 2,
+      rows: [
+        {at: 47.04, num: '1', text: 'Pea size dulu'},
+        {at: 48.92, num: '2', text: 'Dots satu muka'},
+        {at: 50.64, num: '3', text: 'Spread rata'},
+        {at: 54.02, num: '4', text: 'Tak cukup? +1 layer'},
+      ],
+    },
+    {type: 'heavy', text: 'BARU TAHU BERAPA BANYAK\nKULIT YOU PERLU ✔', start: 55.5, end: 58.6, x: 140, y: 290, width: 800, align: 'center', size: 56, rot: -3},
+    {type: 'heavy', text: 'NAK LAGI TIPS?\nFOLLOW ➕', start: 58.7, end: 61.7, x: 140, y: 280, width: 800, align: 'center', size: 70, color: '#FFE27A', rot: -3},
+    {type: 'heavy', text: 'BYE! 👋', start: 61.74, end: 62.88, x: 140, y: 290, width: 800, align: 'center', size: 120, color: '#FFE27A', rot: -6, font: 'condensed'},
+  ],
+  sfx: [
+    [0.05, 'impact', 0.32],
+    [2.35, 'sparkle', 0.25],
+    [6.18, 'whoosh', 0.25],
+    [9.06, 'pop', 0.26],
+    [10.56, 'click', 0.3],
+    [11.38, 'ding', 0.2],
+    [13.1, 'whoosh', 0.22],
+    [15.4, 'pop', 0.22],
+    [17.16, 'pop', 0.22],
+    [18.26, 'impact', 0.25],
+    [23.95, 'whoosh', 0.28],
+    [24.88, 'ding', 0.18],
+    [26.26, 'ding', 0.18],
+    [28.26, 'ding', 0.18],
+    [30.32, 'ding', 0.18],
+    [30.95, 'whoosh', 0.25],
+    [36.16, 'pop', 0.28],
+    [36.82, 'whoosh', 0.22],
+    [40.54, 'impact', 0.25],
+    [42.0, 'pop', 0.24],
+    [45.27, 'whoosh', 0.28],
+    [47.04, 'ding', 0.18],
+    [48.92, 'ding', 0.18],
+    [50.64, 'ding', 0.18],
+    [54.02, 'ding', 0.18],
+    [55.43, 'whoosh', 0.25],
+    [58.7, 'pop', 0.26],
+    [61.74, 'sparkle', 0.28],
+  ],
+};
+
+export const SPECS: Record<string, ClipSpec> = {1: clip1Spec, 2: clip2Spec, 3: clip3Spec, 4: clip4Spec, 5: clip5Spec, 6: clip6Spec, 7: clip7Spec, 8: clip8Spec, 9: clip9Spec};

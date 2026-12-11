@@ -73,5 +73,7 @@ export type ClipSpec = {
   /** dramatic desaturated grade windows (fades in/out over 0.3 s); amount 0-1 */
   grades?: {start: number; end: number; amount?: number}[];
   /** full-screen B-roll cutaways (voice keeps playing); src under public/, from = seconds into the B-roll */
+  /** move captions up while burned-in source text sits in the caption band; bottom = caption baseline y */
+  captionLift?: {start: number; end: number; bottom: number}[];
   broll?: {src: string; start: number; end: number; from?: number; zoom?: [number, number]}[];
 };
