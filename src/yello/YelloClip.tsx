@@ -18,6 +18,7 @@ import {clamp, DrawArrow, Flash, HandText, inE, out, Sticker} from '../cherpaire
 import {C, condensed, dropShadow, emoji, f, hand, heavy, outlineShadow, sans, serif} from '../cherpaire2/theme';
 import {BehindWord, ClipSpec, Ev} from './types';
 import {SkinInfo} from './SkinInfo';
+import {FaceDots, PeaHand, useRipple, WaterFx} from './Water';
 import '../cherpaire2/theme'; // font loading side effect
 
 const smooth = Easing.bezier(0.45, 0, 0.55, 1);
@@ -128,9 +129,11 @@ const ClipVideo: React.FC<{id: string}> = ({id}) => (
 const Base: React.FC<{spec: ClipSpec}> = ({spec}) => {
   const cam = useCamera(spec);
   const grade = useGrade(spec);
+  const rip = useRipple(spec.ripples);
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: '#000', filter: [grade, cam.blur].filter(Boolean).join(' ') || undefined}}>
-      <AbsoluteFill style={{transform: cam.transform, transformOrigin: cam.transformOrigin}}>
+      {rip.defs}
+      <AbsoluteFill style={{transform: cam.transform, transformOrigin: cam.transformOrigin, filter: rip.filter || undefined}}>
         <ClipVideo id={spec.data.id} />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -521,6 +524,12 @@ const Event: React.FC<{e: Ev}> = ({e}) => {
       return <Checklist e={e} />;
     case 'skin':
       return <SkinInfo start={e.start} end={e.end} lockAt={e.lockAt} sealAt={e.sealAt} />;
+    case 'water':
+      return <WaterFx start={e.start} end={e.end} from={e.from} dir={e.dir} />;
+    case 'peahand':
+      return <PeaHand start={e.start} end={e.end} dropAt={e.dropAt} x={e.x} y={e.y} />;
+    case 'dots':
+      return <FaceDots start={e.start} end={e.end} spreadAt={e.spreadAt} data={e.data} />;
     case 'vignette':
       return <Vignette e={e} />;
     case 'flash':

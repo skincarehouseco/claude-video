@@ -34,6 +34,9 @@ export type Ev =
   | (Base & {type: 'rain'; char: string; count?: number; size?: number})
   | (Base & {type: 'checklist'; title?: string; mark?: 'tick' | 'x'; items: {at: number; text: string}[]; x: number; y: number; w: number})
   | (Base & {type: 'skin'; lockAt: number; sealAt: number})
+  | (Base & {type: 'water'; from: [number, number]; dir: number})
+  | (Base & {type: 'peahand'; dropAt: number; x: number; y: number})
+  | (Base & {type: 'dots'; spreadAt: number; data: {start: number; pts: [number, number][][]}})
   | (Base & {type: 'vignette'})
   | {type: 'flash'; at: number; strength?: number};
 
@@ -51,7 +54,7 @@ export type BehindWord = {
   letterSpacing?: number;
 };
 
-export type Sfx = [number, 'pop' | 'whoosh' | 'shutter' | 'impact' | 'ding' | 'click' | 'scratch' | 'riser' | 'sparkle' | 'boom' | 'heartbeat' | 'swell', number];
+export type Sfx = [number, 'pop' | 'whoosh' | 'shutter' | 'impact' | 'ding' | 'click' | 'scratch' | 'riser' | 'sparkle' | 'boom' | 'heartbeat' | 'swell' | 'spray', number];
 
 export type ClipSpec = {
   data: ClipData;
@@ -75,6 +78,8 @@ export type ClipSpec = {
   grades?: {start: number; end: number; amount?: number}[];
   /** full-screen B-roll cutaways (voice keeps playing); src under public/, from = seconds into the B-roll */
   /** move captions up while burned-in source text sits in the caption band; bottom = caption baseline y */
+  /** water-wobble displacement on the footage */
+  ripples?: {start: number; end: number}[];
   captionLift?: {start: number; end: number; bottom: number}[];
   broll?: {src: string; start: number; end: number; from?: number; zoom?: [number, number]}[];
 };

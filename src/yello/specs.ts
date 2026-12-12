@@ -8,6 +8,7 @@ import clip6 from './data/clip6.json';
 import clip7 from './data/clip7.json';
 import clip8 from './data/clip8.json';
 import clip9 from './data/clip9.json';
+import clip9Dots from './data/clip9_dots.json';
 
 // Product facts used on screen come only from yelloskincare.com (OTMS product page):
 //  ingredients: Avena Sativa (Oatmeal), Magnesium Sulphate (Epsom salt), Oryza Sativa (Rice), Cocos Nucifera (Coconut), Curcuma Longa (Turmeric)
@@ -520,12 +521,16 @@ export const clip9Spec: ClipSpec = {
   matteFrames: [[0, 36]],
   behind: [{text: 'MOISTURIZER', start: 0.05, end: 1.3, top: 330, size: 190, color: TURMERIC, shadow: cocoaShadow(7), slam: true, font: 'condensed'}],
   captionLift: [{start: 21.6, end: 23.95, bottom: 430}],
-  // stock B-roll (Mixkit #50412, free licence): woman putting on a sheet mask, on "...ataupun face mask"
-  broll: [{src: 'yello/broll/sheetmask.mp4', start: 19.6, end: 21.0, from: 0.4, zoom: [1.0, 1.08]}],
+  // watery wobble on the footage while the face mist is mentioned / sprayed
+  ripples: [{start: 19.3, end: 20.75}, {start: 24.7, end: 25.9}],
   events: [
     {type: 'heavy', text: 'TIPS & TRICKS ✨', start: 2.35, end: 5.9, x: 140, y: 300, width: 800, align: 'center', size: 78, color: '#FFE27A', rot: -4},
     {type: 'heavy', text: '#1 FAHAM FUNGSI DIA', start: 6.22, end: 9.0, x: 140, y: 300, width: 800, align: 'center', size: 66, rot: -3},
     {type: 'skin', start: 9.06, end: 12.98, lockAt: 10.56, sealAt: 11.38},
+    {type: 'water', start: 19.3, end: 20.75, from: [1010, 640], dir: 200},
+    {type: 'water', start: 24.7, end: 25.9, from: [880, 690], dir: 195},
+    {type: 'peahand', start: 46.55, end: 48.05, dropAt: 47.04, x: 110, y: 990},
+    {type: 'dots', start: 49.55, end: 51.1, spreadAt: 50.64, data: clip9Dots as {start: number; pts: [number, number][][]}},
     {
       type: 'card',
       title: 'SUSUNAN BETUL',
@@ -540,7 +545,7 @@ export const clip9Spec: ClipSpec = {
         {at: 17.16, num: '2', text: 'Baru moisturizer'},
       ],
     },
-    {type: 'heavy', text: 'PALING MALAS? 😴\nTONER / FACE MASK', start: 18.26, end: 20.6, x: 140, y: 270, width: 800, align: 'center', size: 64, rot: -3},
+    {type: 'heavy', text: 'PALING MALAS? 😴\nTONER / FACE MIST', start: 18.26, end: 20.6, x: 140, y: 270, width: 800, align: 'center', size: 64, rot: -3},
     {
       type: 'card',
       title: 'PEACH PLUMP HYDRATING TONER',
@@ -608,6 +613,8 @@ export const clip9Spec: ClipSpec = {
     [15.4, 'pop', 0.22],
     [17.16, 'pop', 0.22],
     [18.26, 'impact', 0.25],
+    [19.3, 'spray', 0.4],
+    [24.72, 'spray', 0.4],
     [23.95, 'whoosh', 0.28],
     [24.88, 'ding', 0.18],
     [26.26, 'ding', 0.18],
@@ -619,7 +626,12 @@ export const clip9Spec: ClipSpec = {
     [40.54, 'impact', 0.25],
     [42.0, 'pop', 0.24],
     [45.27, 'whoosh', 0.28],
+    [46.55, 'whoosh', 0.2],
     [47.04, 'ding', 0.18],
+    [47.26, 'pop', 0.28],
+    [49.55, 'pop', 0.16],
+    [49.79, 'pop', 0.16],
+    [50.03, 'pop', 0.16],
     [48.92, 'ding', 0.18],
     [50.64, 'ding', 0.18],
     [54.02, 'ding', 0.18],
