@@ -1,0 +1,144 @@
+{
+ "days": {
+  "1": {
+   "hero": "panda2",
+   "support": [
+    "mosque1",
+    "gx_xijie",
+    "djy_scenic"
+   ],
+   "video": [
+    "panda2",
+    "redpanda",
+    "mosque1",
+    "gx_xijie",
+    "djy_irr"
+   ]
+  },
+  "2": {
+   "hero": "xl_rime",
+   "support": [
+    "xl_trail",
+    "xl_squirrel"
+   ],
+   "video": [
+    "cd_snowsky",
+    "xl_trail",
+    "xl_rime",
+    "xl_squirrel"
+   ]
+  },
+  "3": {
+   "hero": "xl_ridge",
+   "support": [
+    "xl_forest",
+    "xiling_dxt"
+   ],
+   "video": [
+    "xl_ridge",
+    "xl_forest",
+    "xiling_dxt"
+   ]
+  },
+  "4": {
+   "hero": "sc_snow",
+   "support": [
+    "djy_weir",
+    "bipeng2"
+   ],
+   "video": [
+    "sc_snow",
+    "djy_weir",
+    "bipeng2"
+   ]
+  },
+  "5": {
+   "hero": "bipeng3",
+   "support": [
+    "bipeng1",
+    "bipeng2"
+   ],
+   "video": [
+    "bipeng3",
+    "bipeng1",
+    "bipeng2"
+   ]
+  },
+  "6": {
+   "hero": "jinjiang",
+   "support": [
+    "pp_heming",
+    "cd_snowsky"
+   ],
+   "video": [
+    "cd_snowsky",
+    "pp_heming",
+    "pp_tea",
+    "jinjiang"
+   ]
+  },
+  "7": {
+   "hero": "jinli1",
+   "support": [
+    "wuhou1",
+    "kz1",
+    "ifs_panda"
+   ],
+   "video": [
+    "wuhou1",
+    "jinli1",
+    "kz1",
+    "ifs2",
+    "ifs_panda"
+   ]
+  },
+  "8": {
+   "hero": "tfu1",
+   "support": [
+    "tfu2"
+   ],
+   "video": [
+    "jinjiang",
+    "tfu1",
+    "tfu2"
+   ]
+  }
+ },
+ "cover": {
+  "hero": "cd_snowsky",
+  "highlights": [
+   {
+    "photo": "panda2",
+    "label": "Pandas",
+    "day": "Day 1"
+   },
+   {
+    "photo": "xl_rime",
+    "label": "Xiling Snow",
+    "day": "Days 2–3"
+   },
+   {
+    "photo": "bipeng3",
+    "label": "Bipenggou",
+    "day": "Days 4–5"
+   },
+   {
+    "photo": "jinli1",
+    "label": "Chengdu",
+    "day": "Days 6–7"
+   }
+  ]
+ },
+ "essentials": "xl_forest",
+ "video": {
+  "intro": "xl_rime",
+  "map": "cd_snowsky",
+  "outro": [
+   "xl_ridge",
+   "panda2",
+   "bipeng3",
+   "jinli1",
+   "cd_snowsky"
+  ]
+ }
+}

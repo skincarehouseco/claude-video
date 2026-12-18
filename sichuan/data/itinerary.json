@@ -1,0 +1,311 @@
+{
+  "_source": "CHENGDU TRIP ITINERARY.pdf (10 pages). Every time, activity, transport label, hotel name and note below is copied verbatim from the PDF. Do not edit wording here without re-checking the PDF; run `python3 sichuan/scripts/validate.py <pdf>` after any change.",
+  "trip": {
+    "title": "SICHUAN WINTER TRIP",
+    "option": "OPTION B",
+    "dates": "28 December 2026 – 4 January 2027",
+    "datesShort": "28 Dec 2026 – 4 Jan 2027",
+    "duration": "8 Days • 7 Nights",
+    "durationShort": "8D7N",
+    "tagline": "Private Transport",
+    "route": ["Chengdu", "Dujiangyan", "Xiling Snow Mountain", "Bipenggou", "Chengdu"],
+    "closingTitle": "A Winter Journey Through Sichuan",
+    "planningChange": "Confirmed planning change: Xiling Top Mountain is fixed on Day 3 (30 December), with a full day in the scenic area. No Top Mountain visit is planned on Day 4 during the transfer to Bipenggou."
+  },
+  "accommodation": [
+    {"date": "28 Dec", "location": "Chengdu – Yunxi Suite Hotel", "nights": "1"},
+    {"date": "29–30 Dec", "location": "Xiling Xueshan Yangguang Holiday Hotel", "nights": "2"},
+    {"date": "31 Dec–1 Jan", "location": "Bipenggou", "nights": "2"},
+    {"date": "2–3 Jan", "location": "Chengdu", "nights": "2"},
+    {"date": "4 Jan", "location": "Flight back to Kuala Lumpur", "nights": "—"}
+  ],
+  "days": [
+    {
+      "day": 1,
+      "weekday": "Monday",
+      "date": "28 December 2026",
+      "dateShort": "28 Dec",
+      "title": "Chengdu Airport → Dujiangyan → Chengdu",
+      "theme": "Arrival, pandas & Dujiangyan",
+      "schedule": [
+        {"time": "5:00 AM", "activity": "Arrive Chengdu Tianfu International Airport (TFU).", "transport": ["Private Driver"]},
+        {"time": "6:00–7:00 AM", "activity": "Immigration, collect luggage and meet private driver.", "transport": ["Private Driver"]},
+        {"time": "7:00–7:30 AM", "activity": "Private transfer to Yunxi Suite Hotel, Chengdu.", "transport": ["Private Driver"]},
+        {"time": "7:30–8:00 AM", "activity": "Drop luggage, freshen up and buy snacks for breakfast.", "transport": []},
+        {"time": "8:00–9:30 AM", "activity": "Drive to Panda Valley.", "transport": ["DIDI"]},
+        {"time": "9:30–11:30 AM", "activity": "Visit Panda Valley; giant pandas and red pandas if visible.", "transport": []},
+        {"time": "11:30 AM–1:30 PM", "activity": "Dujiangyan Mosque area: lunch and prayer.", "transport": ["DIDI"]},
+        {"time": "1:30–3:30 PM", "activity": "Guanxian Ancient Town: sightseeing and window shopping.", "transport": ["DIDI"]},
+        {"time": "4:00–6:00 PM", "activity": "Dujiangyan Scenic Area and viewpoints.", "transport": ["DIDI"]},
+        {"time": "6:00–7:30 PM", "activity": "Prayer and dinner near mosque area.", "transport": ["DIDI"]},
+        {"time": "7:30–9:00 PM", "activity": "Return to Chengdu.", "transport": ["DIDI"]},
+        {"time": "9:00 PM", "activity": "Hotel check-in / rest / sleep.", "transport": []}
+      ],
+      "hotel": "Yunxi Suite Hotel, Chengdu",
+      "night": "Night 1",
+      "note": "Keep flexible after the early flight. Confirm Panda Valley opening and tickets.",
+      "video": {
+        "location": "Chengdu · Dujiangyan",
+        "highlights": [
+          {"time": "5:00 AM", "text": "Arrive Chengdu Tianfu (TFU)", "icon": "plane"},
+          {"time": "9:30 AM", "text": "Panda Valley", "icon": "panda"},
+          {"time": "11:30 AM", "text": "Dujiangyan Mosque · lunch & prayer", "icon": "mosque"},
+          {"time": "1:30 PM", "text": "Guanxian Ancient Town", "icon": "lantern"},
+          {"time": "4:00 PM", "text": "Dujiangyan Scenic Area", "icon": "river"}
+        ],
+        "special": "Giant pandas & red pandas, if visible",
+        "transport": ["Private Driver", "DIDI"]
+      }
+    },
+    {
+      "day": 2,
+      "weekday": "Tuesday",
+      "date": "29 December 2026",
+      "dateShort": "29 Dec",
+      "title": "Chengdu → Xiling Snow Mountain",
+      "theme": "Into the snow",
+      "schedule": [
+        {"time": "6:30 AM", "activity": "Wake up and Subuh prayer.", "transport": []},
+        {"time": "7:00–8:30 AM", "activity": "Breakfast, check out and buy packed food for the mountain.", "transport": []},
+        {"time": "8:30–11:30 AM", "activity": "Private transfer Chengdu → Xiling (estimated 3 hours).", "transport": ["Private Driver"]},
+        {"time": "11:30 AM–12:30 PM", "activity": "Arrive; arrange cable car / shuttle bus to hotel area.", "transport": ["Cable car / shuttle"]},
+        {"time": "12:30–1:30 PM", "activity": "Hotel check-in / luggage drop at Xiling Xueshan Yangguang Holiday Hotel; lunch (RTE / packed food).", "transport": []},
+        {"time": "1:30–3:30 PM", "activity": "Rest and prayer.", "transport": []},
+        {"time": "3:30–5:00 PM", "activity": "Snow play around hotel; ATV snow forest (RM60/person), subject to conditions.", "transport": [], "conditional": true},
+        {"time": "7:00 PM", "activity": "Dinner.", "transport": []},
+        {"time": "8:00–9:00 PM", "activity": "Free and easy.", "transport": []},
+        {"time": "9:00 PM", "activity": "Rest / sleep.", "transport": []}
+      ],
+      "hotel": "Xiling Xueshan Yangguang Holiday Hotel",
+      "night": "Night 1",
+      "note": "Confirm hotel location and cable-car / shuttle access.",
+      "conditionNote": "ATV snow forest (RM60/person) is subject to conditions; the price is a planning reference, not a guaranteed inclusion.",
+      "video": {
+        "location": "Xiling Snow Mountain",
+        "highlights": [
+          {"time": "8:30 AM", "text": "Private transfer to Xiling · approx. 3 h", "icon": "car"},
+          {"time": "11:30 AM", "text": "Cable car / shuttle to hotel area", "icon": "cablecar"},
+          {"time": "12:30 PM", "text": "Check in · Xiling Xueshan Yangguang", "icon": "hotel"},
+          {"time": "3:30 PM", "text": "Snow play · ATV snow forest", "icon": "snow", "tag": "Subject to conditions"}
+        ],
+        "special": "First snow day · ATV snow forest (RM60/person, subject to conditions)",
+        "transport": ["Private Driver", "Cable car / shuttle"]
+      }
+    },
+    {
+      "day": 3,
+      "weekday": "Wednesday",
+      "date": "30 December 2026",
+      "dateShort": "30 Dec",
+      "title": "Full Day Xiling Snow Mountain",
+      "theme": "Top Mountain day",
+      "schedule": [
+        {"time": "6:30 AM", "activity": "Wake up and prayer.", "transport": []},
+        {"time": "7:00–8:00 AM", "activity": "Breakfast.", "transport": []},
+        {"time": "8:00–9:00 AM", "activity": "Proceed to cable car / upper mountain area.", "transport": ["Cable car"]},
+        {"time": "9:00–11:00 AM", "activity": "Xiling Top Mountain viewpoint and sightseeing within the scenic area.", "transport": []},
+        {"time": "11:00 AM–12:00 PM", "activity": "Go back to the snow play area within the scenic area.", "transport": ["Cable car"]},
+        {"time": "12:00–2:00 PM", "activity": "Lunch, rest and prayer within the scenic area.", "transport": []},
+        {"time": "2:00–4:30 PM", "activity": "Explore the scenic area and enjoy available activities there.", "transport": []},
+        {"time": "4:30–5:30 PM", "activity": "Return to hotel from the scenic area.", "transport": []},
+        {"time": "7:00 PM", "activity": "Dinner.", "transport": []},
+        {"time": "8:00–9:00 PM", "activity": "Rest / free and easy.", "transport": []}
+      ],
+      "hotel": "Xiling Xueshan Yangguang Holiday Hotel",
+      "night": "Night 2",
+      "note": "Full day at the Xiling scenic area, including Top Mountain. Confirm cable-car operating times, weather and available activities.",
+      "video": {
+        "location": "Xiling Snow Mountain",
+        "highlights": [
+          {"time": "8:00 AM", "text": "Cable car to the upper mountain", "icon": "cablecar"},
+          {"time": "9:00 AM", "text": "Xiling Top Mountain viewpoint", "icon": "peak"},
+          {"time": "11:00 AM", "text": "Cable car back to the snow play area", "icon": "cablecar"},
+          {"time": "2:00 PM", "text": "Explore the scenic area", "icon": "snow"}
+        ],
+        "special": "The only scheduled Top Mountain day",
+        "transport": ["Cable car"]
+      }
+    },
+    {
+      "day": 4,
+      "weekday": "Thursday",
+      "date": "31 December 2026",
+      "dateShort": "31 Dec",
+      "title": "Xiling → Bipenggou",
+      "theme": "Mountain road transfer",
+      "schedule": [
+        {"time": "6:30 AM", "activity": "Wake up, prayer and light breakfast.", "transport": []},
+        {"time": "7:00–8:00 AM", "activity": "Pack, check out and transfer down to meet private driver. No Top Mountain visit today.", "transport": []},
+        {"time": "8:00–9:00 AM", "activity": "Meet driver, load luggage and depart when ready.", "transport": ["Private Driver"]},
+        {"time": "9:00 AM–12:00 PM", "activity": "Drive towards Dujiangyan (route-dependent estimate).", "transport": ["Private Driver"]},
+        {"time": "12:00–1:30 PM", "activity": "Lunch, prayer and rest stop in Dujiangyan if it suits the driver’s route.", "transport": []},
+        {"time": "1:30–5:00 PM", "activity": "Continue private transfer to Bipenggou.", "transport": ["Private Driver"]},
+        {"time": "5:00–6:00 PM", "activity": "Arrive and check in.", "transport": []},
+        {"time": "6:00 PM", "activity": "Dinner.", "transport": []},
+        {"time": "9:00 PM", "activity": "Rest / sleep.", "transport": []}
+      ],
+      "hotel": "Bipenggou",
+      "hotelNameNote": "Hotel name not specified in itinerary",
+      "night": "Night 1",
+      "note": "Target arrival around 5:00 PM. Confirm transfer route and lunch stop with driver; winter conditions may extend travel time.",
+      "video": {
+        "location": "Xiling → Bipenggou",
+        "highlights": [
+          {"time": "7:00 AM", "text": "Check out & descend · no Top Mountain today", "icon": "hotel"},
+          {"time": "8:00 AM", "text": "Private driver departs", "icon": "car"},
+          {"time": "12:00 PM", "text": "Dujiangyan lunch & prayer stop, if suitable", "icon": "mosque"},
+          {"time": "5:00 PM", "text": "Arrive Bipenggou (target)", "icon": "pin"}
+        ],
+        "special": "Scenic mountain-road transfer",
+        "transport": ["Private Driver"]
+      }
+    },
+    {
+      "day": 5,
+      "weekday": "Friday",
+      "date": "1 January 2027",
+      "dateShort": "1 Jan",
+      "title": "Full Day Bipenggou Valley",
+      "theme": "New Year in the valley",
+      "schedule": [
+        {"time": "6:30 AM", "activity": "Wake up and prayer.", "transport": []},
+        {"time": "7:00–8:00 AM", "activity": "Breakfast; prepare packed lunch / snacks.", "transport": []},
+        {"time": "8:00–8:30 AM", "activity": "Transfer to Bipenggou scenic entrance.", "transport": []},
+        {"time": "8:30 AM–12:00 PM", "activity": "Explore scenic area: official shuttle, snow mountains, lakes, forest and viewpoints.", "transport": ["Official shuttle"]},
+        {"time": "12:00–2:00 PM", "activity": "Lunch, rest and prayer.", "transport": []},
+        {"time": "2:00–4:00 PM", "activity": "Continue sightseeing and selected snow activities, including snowmobile (reference ¥100 / 15 min / 2 people), if operating.", "transport": [], "conditional": true},
+        {"time": "4:00–5:00 PM", "activity": "Exit scenic area and return towards hotel.", "transport": []},
+        {"time": "7:00 PM", "activity": "Dinner.", "transport": []},
+        {"time": "9:00 PM", "activity": "Rest / sleep.", "transport": []}
+      ],
+      "hotel": "Bipenggou",
+      "hotelNameNote": "Hotel name not specified in itinerary",
+      "night": "Night 2",
+      "note": "Confirm opening hours, shuttle / electric cart and activity availability. Snowmobile price is a reference from the planning price list; confirm current rate.",
+      "video": {
+        "location": "Bipenggou Valley",
+        "highlights": [
+          {"time": "8:30 AM", "text": "Official shuttle into the valley", "icon": "bus"},
+          {"time": "8:30 AM", "text": "Snow mountains · lakes · forest", "icon": "peak"},
+          {"time": "2:00 PM", "text": "Snow activities · snowmobile", "icon": "snow", "tag": "Optional · if operating"}
+        ],
+        "special": "Winter lakes & snow forest",
+        "transport": ["Official shuttle"]
+      }
+    },
+    {
+      "day": 6,
+      "weekday": "Saturday",
+      "date": "2 January 2027",
+      "dateShort": "2 Jan",
+      "title": "Bipenggou → Chengdu",
+      "theme": "Back to the city lights",
+      "schedule": [
+        {"time": "6:30 AM", "activity": "Wake up and prayer.", "transport": []},
+        {"time": "7:30–9:30 AM", "activity": "Breakfast, brief sightseeing near hotel if time permits, then check out.", "transport": []},
+        {"time": "10:00 AM–2:30 PM", "activity": "Direct private transfer to Chengdu (estimated 4.5 hours without planned sightseeing stops). Have packed lunch / snacks en route; short breaks as needed.", "transport": ["Private Driver"]},
+        {"time": "2:30–3:30 PM", "activity": "Hotel check-in and rest.", "transport": []},
+        {"time": "3:30–5:30 PM", "activity": "Chengdu Museum / Tianfu Square, if arrival allows.", "transport": ["DIDI"], "conditional": true},
+        {"time": "5:30–6:30 PM", "activity": "People’s Park / Heming Teahouse, optional.", "transport": ["DIDI"], "conditional": true},
+        {"time": "7:00–8:00 PM", "activity": "Tianfu Twin Towers light display, only if operating.", "transport": ["DIDI"], "conditional": true},
+        {"time": "8:30 PM", "activity": "Dinner halal and return to hotel.", "transport": ["DIDI"]},
+        {"time": "9:30 PM", "activity": "Rest.", "transport": []}
+      ],
+      "hotel": "Chengdu",
+      "hotelNameNote": "Hotel name not specified in itinerary",
+      "night": "Night 1 of 2",
+      "note": "Target arrival around 2:30 PM via direct transfer; actual timing depends on winter roads, traffic and short breaks. If late, prioritise check-in, prayer and dinner.",
+      "video": {
+        "location": "Bipenggou → Chengdu",
+        "highlights": [
+          {"time": "10:00 AM", "text": "Direct private transfer · approx. 4.5 h", "icon": "car"},
+          {"time": "3:30 PM", "text": "Chengdu Museum / Tianfu Square", "icon": "museum", "tag": "If arrival allows"},
+          {"time": "5:30 PM", "text": "People’s Park / Heming Teahouse", "icon": "tea", "tag": "Optional"},
+          {"time": "7:00 PM", "text": "Tianfu Twin Towers light display", "icon": "towers", "tag": "Only if operating"}
+        ],
+        "special": "City sights by DIDI after check-in",
+        "transport": ["Private Driver", "DIDI"]
+      }
+    },
+    {
+      "day": 7,
+      "weekday": "Sunday",
+      "date": "3 January 2027",
+      "dateShort": "3 Jan",
+      "title": "Full Day Chengdu Sightseeing",
+      "theme": "Heritage, teahouses & city lights",
+      "schedule": [
+        {"time": "6:30 AM", "activity": "Wake up and prayer.", "transport": []},
+        {"time": "7:30–8:30 AM", "activity": "Breakfast.", "transport": []},
+        {"time": "9:00–11:00 AM", "activity": "Wuhou Shrine.", "transport": ["DIDI"]},
+        {"time": "11:00 AM–12:30 PM", "activity": "Jinli Ancient Street, next to Wuhou Shrine.", "transport": ["DIDI"]},
+        {"time": "12:30–1:30 PM", "activity": "Lunch halal.", "transport": ["DIDI"]},
+        {"time": "1:30–2:30 PM", "activity": "People’s Park (optional if already visited Day 6).", "transport": ["DIDI"], "conditional": true},
+        {"time": "2:30–4:00 PM", "activity": "Kuanzhai Alley.", "transport": ["DIDI"]},
+        {"time": "4:00–5:00 PM", "activity": "Wenshu Monastery, subject to opening hours.", "transport": ["DIDI"], "conditional": true},
+        {"time": "5:30–7:30 PM", "activity": "Chunxi Road and IFS Panda sculpture / shopping.", "transport": ["DIDI"]},
+        {"time": "7:30–8:30 PM", "activity": "Dinner halal.", "transport": ["DIDI"]},
+        {"time": "8:30–9:30 PM", "activity": "Return hotel, pack luggage and rest.", "transport": ["DIDI"]}
+      ],
+      "hotel": "Chengdu",
+      "hotelNameNote": "Hotel name not specified in itinerary",
+      "night": "Night 2 of 2",
+      "note": "Wuhou Shrine and Jinli are next to each other. Skip People’s Park or Wenshu if the day feels too full.",
+      "video": {
+        "location": "Chengdu",
+        "highlights": [
+          {"time": "9:00 AM", "text": "Wuhou Shrine & Jinli Ancient Street", "icon": "temple"},
+          {"time": "1:30 PM", "text": "People’s Park", "icon": "tea", "tag": "Optional"},
+          {"time": "2:30 PM", "text": "Kuanzhai Alley · Wenshu Monastery", "icon": "lantern"},
+          {"time": "5:30 PM", "text": "Chunxi Road & the IFS Panda", "icon": "panda"}
+        ],
+        "special": "The IFS Panda on Chunxi Road",
+        "transport": ["DIDI"]
+      }
+    },
+    {
+      "day": 8,
+      "weekday": "Monday",
+      "date": "4 January 2027",
+      "dateShort": "4 Jan",
+      "title": "Chengdu → Kuala Lumpur",
+      "theme": "Homeward",
+      "schedule": [
+        {"time": "4:30 AM", "activity": "Wake up and prayer.", "transport": []},
+        {"time": "5:00 AM", "activity": "Check out and private transfer to airport.", "transport": ["Private Driver"]},
+        {"time": "6:00 AM", "activity": "Target airport arrival; check-in and immigration.", "transport": []},
+        {"time": "9:20 AM", "activity": "Flight Chengdu → Kuala Lumpur.", "transport": ["Flight"]},
+        {"time": "2:10 PM", "activity": "Estimated arrival in Kuala Lumpur, based on flight details shared.", "transport": []}
+      ],
+      "hotel": null,
+      "night": null,
+      "footer": "Flight back to Kuala Lumpur",
+      "note": "Confirm departure airport is Chengdu Tianfu International Airport (TFU). Adjust transfer time if ticket shows Shuangliu (CTU).",
+      "video": {
+        "location": "Chengdu → Kuala Lumpur",
+        "highlights": [
+          {"time": "5:00 AM", "text": "Private transfer to the airport", "icon": "car"},
+          {"time": "9:20 AM", "text": "Flight Chengdu → Kuala Lumpur", "icon": "plane"},
+          {"time": "2:10 PM", "text": "Estimated arrival in Kuala Lumpur", "icon": "pin"}
+        ],
+        "special": "Homeward",
+        "transport": ["Private Driver", "Flight"]
+      }
+    }
+  ],
+  "essentials": [
+    {"key": "transport", "title": "Private transport", "text": "Vehicle must fit 8 passengers plus all luggage. Confirm luggage capacity, driver accommodation, fuel, tolls, parking and overtime."},
+    {"key": "winter", "title": "Winter driving", "text": "Confirm driver experience on Sichuan mountain roads, winter tyres, snow chains if needed, road restrictions and actual route."},
+    {"key": "topmountain", "title": "Xiling Top Mountain", "text": "Fixed for Day 3 morning (30 Dec), with the full day at the scenic area. Confirm first cable car, last return, ticket inclusions and weather closures."},
+    {"key": "prices", "title": "Activity prices", "text": "Xiling and Bipenggou prices are references from social-media videos supplied during planning. Confirm 2026/27 prices, duration, per-person/per-vehicle basis and age/height limits."},
+    {"key": "halal", "title": "Halal food", "text": "Confirm restaurant opening hours and carry suitable food/snacks for mountain days where halal choices may be limited."},
+    {"key": "altitude", "title": "Altitude", "text": "Take headache, nausea, dizziness or breathlessness seriously. Avoid further ascent if unwell and seek medical advice before travel, especially for the child and older family members."},
+    {"key": "prayer", "title": "Prayer times", "text": "Use a prayer app set to the actual location (Chengdu, Xiling or Bipenggou) and preferred Asar method. Chengdu times should not be reused for mountain locations."}
+  ],
+  "optionalActivities": [
+    {"day": 2, "text": "ATV snow forest (RM60/person), subject to conditions."},
+    {"day": 5, "text": "Snowmobile (reference ¥100 / 15 min / 2 people), if operating."},
+    {"day": 6, "text": "Chengdu Museum / Tianfu Square, if arrival allows; People’s Park / Heming Teahouse, optional; Tianfu Twin Towers light display, only if operating."},
+    {"day": 7, "text": "People’s Park (optional if already visited Day 6); Wenshu Monastery, subject to opening hours."}
+  ]
+}
