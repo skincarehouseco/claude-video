@@ -81,13 +81,13 @@
    "hero": "jinli1",
    "support": [
     "wuhou1",
-    "kz1",
+    "kz2",
     "ifs_panda"
    ],
    "video": [
     "wuhou1",
     "jinli1",
-    "kz1",
+    "kz2",
     "ifs2",
     "ifs_panda"
    ]
@@ -131,8 +131,8 @@
  },
  "essentials": "xl_forest",
  "video": {
-  "intro": "xl_rime",
-  "map": "cd_snowsky",
+  "intro": "cd_snowsky",
+  "map": "xl_forest",
   "outro": [
    "xl_ridge",
    "panda2",

@@ -26,22 +26,6 @@
   "source": "https://commons.wikimedia.org/wiki/File:%E6%AF%95%E6%A3%9A%E6%B2%9F.jpg",
   "season": "autumn"
  },
- "xiling1": {
-  "file": "xiling1.jpg",
-  "place": "Xiling Snow Mountain",
-  "commonsTitle": "西岭雪山.jpg",
-  "author": "Lzylove",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1.jpg"
- },
- "xiling2": {
-  "file": "xiling2.jpg",
-  "place": "Xiling Snow Mountain",
-  "commonsTitle": "西岭雪山_-_panoramio.jpg",
-  "author": "landagent",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%B2%AD%E9%9B%AA%E5%B1%B1_-_panoramio.jpg"
- },
  "xiling_dxt": {
   "file": "xiling_dxt.jpg",
   "place": "Da Xue Tang, Xiling’s main peak (from Chengdu)",
@@ -57,14 +41,6 @@
   "author": "FISU",
   "license": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg"
- },
- "djy_nanqiao": {
-  "file": "djy_nanqiao.jpg",
-  "place": "Nanqiao Bridge, Dujiangyan",
-  "commonsTitle": "都江堰南桥_Dujiangyan_Nanqiao_Bridge.jpg",
-  "author": "JianEn Yu",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%8D%97%E6%A1%A5_Dujiangyan_Nanqiao_Bridge.jpg"
  },
  "djy_scenic": {
   "file": "djy_scenic.jpg",
@@ -90,22 +66,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Dujiang_Weir.jpg"
  },
- "djy_night": {
-  "file": "djy_night.jpg",
-  "place": "Nanqiao by night, Dujiangyan",
-  "commonsTitle": "Nanqiao_Riverside_Night_View_(南桥夜景).jpg",
-  "author": "Chensiyu2004",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Nanqiao_Riverside_Night_View_%28%E5%8D%97%E6%A1%A5%E5%A4%9C%E6%99%AF%29.jpg"
- },
- "djy_portrait": {
-  "file": "djy_portrait.jpg",
-  "place": "Dujiangyan",
-  "commonsTitle": "36720-Dujiangyan_(49060101421).jpg",
-  "author": "xiquinhosilva",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:36720-Dujiangyan_%2849060101421%29.jpg"
- },
  "mosque1": {
   "file": "mosque1.jpg",
   "place": "Dujiangyan South Street Mosque",
@@ -113,14 +73,6 @@
   "author": "Kcx36",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%8D%97%E8%A1%97%E6%B8%85%E7%9C%9F%E5%AF%BA_2024-05-01_01.jpg"
- },
- "mosque2": {
-  "file": "mosque2.jpg",
-  "place": "Mosque in Dujiangyan",
-  "commonsTitle": "都江堰的清真寺.jpg",
-  "author": "shizhao",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%9A%84%E6%B8%85%E7%9C%9F%E5%AF%BA.jpg"
  },
  "wuhou1": {
   "file": "wuhou1.jpg",
@@ -130,22 +82,6 @@
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD_%E6%AD%A6%E4%BE%AF%E7%A5%A0_%2840187044201%29.jpg"
  },
- "wuhou2": {
-  "file": "wuhou2.jpg",
-  "place": "Wuhou Shrine",
-  "commonsTitle": "武侯祠_1.jpg",
-  "author": "Shizhao",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BE%AF%E7%A5%A0_1.jpg"
- },
- "wuhou3": {
-  "file": "wuhou3.jpg",
-  "place": "Wuhou Shrine",
-  "commonsTitle": "武侯祠_(45)_(31275380756).jpg",
-  "author": "ixmatex wu",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E4%BE%AF%E7%A5%A0_%2845%29_%2831275380756%29.jpg"
- },
  "jinli1": {
   "file": "jinli1.jpg",
   "place": "Jinli Ancient Street",
@@ -153,46 +89,6 @@
   "author": "Zairon",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Chengdu_Jinli-Stra%C3%9Fe_bei_Nacht_1.jpg"
- },
- "jinli2": {
-  "file": "jinli2.jpg",
-  "place": "Jinli Ancient Street",
-  "commonsTitle": "Jinli_Street_-_Chengdu,_China_-_DSC05404.jpg",
-  "author": "Daderot",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jinli_Street_-_Chengdu%2C_China_-_DSC05404.jpg"
- },
- "jinli3": {
-  "file": "jinli3.jpg",
-  "place": "Jinli Ancient Street",
-  "commonsTitle": "锦里古街_2011.jpg",
-  "author": "Shizhao",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E9%94%A6%E9%87%8C%E5%8F%A4%E8%A1%97_2011.jpg"
- },
- "kz1": {
-  "file": "kz1.jpg",
-  "place": "Kuanzhai Alley",
-  "commonsTitle": "Wide_and_Narrow_Alleys_(53691070141).jpg",
-  "author": "xiquinhosilva",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Wide_and_Narrow_Alleys_%2853691070141%29.jpg"
- },
- "kz2": {
-  "file": "kz2.jpg",
-  "place": "Kuanzhai Alley",
-  "commonsTitle": "Kuanzhaixiangzi_Alleys,_201907,_01.jpg",
-  "author": "Jimmyshjj",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Kuanzhaixiangzi_Alleys%2C_201907%2C_01.jpg"
- },
- "kz3": {
-  "file": "kz3.jpg",
-  "place": "Kuanzhai Alley",
-  "commonsTitle": "Chengdu_travel_028_(36150276366).jpg",
-  "author": "JianEn Yu",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chengdu_travel_028_%2836150276366%29.jpg"
  },
  "tfu1": {
   "file": "tfu1.jpg",
@@ -234,14 +130,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Red_Panda_in_Chengdu_Panda_Breeding_Research_Center_Dujiangyan_Breeding_Yefang_Research_Center.jpg"
  },
- "panda1": {
-  "file": "panda1.jpg",
-  "place": "Giant panda, Dujiangyan",
-  "commonsTitle": "Dujiangyan_Giant_Panda_Center_(24174164006).jpg",
-  "author": "Laika ac from UK",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Giant_Panda_Center_%2824174164006%29.jpg"
- },
  "panda2": {
   "file": "panda2.jpg",
   "place": "Giant panda, Dujiangyan",
@@ -265,14 +153,6 @@
   "author": "J.L. Cogburn",
   "license": "CC BY-SA 2.0",
   "source": "https://www.flickr.com/photos/193805610@N04/52726137915/"
- },
- "panda3": {
-  "file": "panda3.jpg",
-  "place": "Giant panda, Dujiangyan",
-  "commonsTitle": "Dujiangyan_Giant_Panda_Center_(23832434809).jpg",
-  "author": "Laika ac from UK",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Dujiangyan_Giant_Panda_Center_%2823832434809%29.jpg"
  },
  "xl_ridge": {
   "file": "xl_ridge.jpg",
@@ -322,14 +202,6 @@
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD-%E8%8C%B6%E5%BA%84.jpg"
  },
- "pp_gate": {
-  "file": "pp_gate.jpg",
-  "place": "People’s Park, Chengdu",
-  "commonsTitle": "成都人民公园.jpg",
-  "author": "Zfzf",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E6%88%90%E9%83%BD%E4%BA%BA%E6%B0%91%E5%85%AC%E5%9B%AD.jpg"
- },
  "gx_xijie": {
   "file": "gx_xijie.jpg",
   "place": "Guanxian Ancient Town",
@@ -337,22 +209,6 @@
   "author": "Kcx36",
   "license": "CC BY-SA 4.0",
   "source": "https://commons.wikimedia.org/wiki/File:%E7%81%8C%E5%8E%BF%E5%8F%A4%E5%9F%8E%E8%A5%BF%E8%A1%97_2024-05-01.jpg"
- },
- "gx_wall": {
-  "file": "gx_wall.jpg",
-  "place": "Guanxian Ancient Town walls",
-  "commonsTitle": "都江堰宣威门古城墙_2024-05-01_01.jpg",
-  "author": "Kcx36",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E5%AE%A3%E5%A8%81%E9%97%A8%E5%8F%A4%E5%9F%8E%E5%A2%99_2024-05-01_01.jpg"
- },
- "gx_yulei": {
-  "file": "gx_yulei.jpg",
-  "place": "Yulei Pass, Dujiangyan",
-  "commonsTitle": "都江堰玉垒关_2024-05-01_01.jpg",
-  "author": "Kcx36",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:%E9%83%BD%E6%B1%9F%E5%A0%B0%E7%8E%89%E5%9E%92%E5%85%B3_2024-05-01_01.jpg"
  },
  "sc_snow": {
   "file": "sc_snow.jpg",
@@ -362,5 +218,13 @@
   "license": "CC BY 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Snow_In_West_Sichuan_%28136704919%29.jpeg",
   "illustrative": true
+ },
+ "kz2": {
+  "file": "kz2.jpg",
+  "place": "Kuanzhai Alley",
+  "commonsTitle": "Kuanzhaixiangzi_Alleys,_201907,_01.jpg",
+  "author": "Jimmyshjj",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kuanzhaixiangzi_Alleys%2C_201907%2C_01.jpg"
  }
 }

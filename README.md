@@ -27,3 +27,9 @@ python3 scripts/make_audio.py public/audio
 python3 scripts/build_captions.py
 npm run render   # -> out/final.mp4
 ```
+
+---
+
+## Sichuan Winter Trip | Option B (separate project)
+Posters, PDF and vertical video for the Sichuan winter itinerary. Source is in `sichuan/` (see `sichuan/README.md`);
+finished files are in `deliverables/`.
