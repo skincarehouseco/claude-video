@@ -27,3 +27,33 @@ python3 scripts/make_audio.py public/audio
 python3 scripts/build_captions.py
 npm run render   # -> out/final.mp4
 ```
+
+---
+
+# Sichuan Winter Trip – route map video (Remotion)
+
+9:16 "route on a map" travel edit of the *Sichuan Winter Trip · Option B* itinerary (28 Dec 2026 – 4 Jan 2027):
+tilted 3D terrain map, red route line drawn behind a car, live km counter, a day chip per itinerary day,
+stop cards (time · place · what we do), a plane taking off on day 8, then a pull-back to the whole route with the total distance.
+
+- `src/sichuan/timeline.ts` – the itinerary as a timeline (drive legs, stops, cards, day labels, pacing)
+- `src/sichuan/camera.ts` – follow camera (smoothed), overview dive-in / pull-back, 3D projection for overlays
+- `src/sichuan/RouteVideo.tsx` – map plane, route, car, labels, pins, cards, snow, audio
+- `src/sichuan/route.json` – road geometry per leg (OSRM) in map-pixel space + English town labels
+- `scripts/sichuan_route.py` – builds `route.json` (OSRM demo server)
+- `scripts/sichuan_basemap.js` – renders the label-free vector basemap (OpenFreeMap / OpenStreetMap, MapLibre in headless Chromium)
+- `scripts/sichuan_map.py` – adds hillshade + snow tint from AWS Terrain Tiles → `public/sichuan/map/*.jpg`
+- `scripts/sichuan_music.py` – synthesizes the original afro-pop music bed (no samples)
+
+Map data © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles; elevation: Mapzen Terrain Tiles.
+
+## Rebuild
+```bash
+npm install
+python3 scripts/sichuan_route.py
+node scripts/sichuan_basemap.js /tmp/basemap && python3 scripts/sichuan_map.py /tmp/basemap
+python3 scripts/sichuan_music.py 52 && ffmpeg -i public/sichuan/music.wav -b:a 192k public/sichuan/music.mp3 && rm public/sichuan/music.wav
+npm run render:sichuan   # -> out/sichuan_route.mp4
+# smaller upload copy
+ffmpeg -i out/sichuan_route.mp4 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 192k out/sichuan_route_tiktok.mp4
+```

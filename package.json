@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render src/index.ts WhimsyEdit out/final.mp4 --codec h264 --crf 18 --audio-bitrate 192k --timeout 120000"
+    "render": "remotion render src/index.ts WhimsyEdit out/final.mp4 --codec h264 --crf 18 --audio-bitrate 192k --timeout 120000",
+    "render:sichuan": "remotion render src/index.ts SichuanRoute out/sichuan_route.mp4 --codec h264 --crf 18 --audio-bitrate 192k --timeout 120000"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",
@@ -15,6 +16,7 @@
   },
   "devDependencies": {
     "@types/react": "18.3.12",
+    "maplibre-gl": "^4.7.1",
     "typescript": "5.6.3"
   }
 }
