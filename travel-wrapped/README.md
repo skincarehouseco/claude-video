@@ -14,6 +14,7 @@ npm run render      # -> out/travel-wrapped-2026.mp4
 | `src/Scenes.tsx` | Title, stats, overview, monthly timeline, ending text |
 | `src/MapOverlay.tsx` | Arcs, plane, pins, city labels, country tint |
 | `src/Globe.tsx` | WebGL globe and colour grade |
+| `src/data/manual.json` | Trips added by hand (December, Chengdu) |
 | `src/data/travel.json` | Generated numbers (do not edit by hand) |
 
 Text stays inside x 120-960, y 160-1490, clear of TikTok/Reels captions and buttons.

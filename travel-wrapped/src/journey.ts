@@ -1,8 +1,16 @@
-import travel from './data/travel.json';
+import timeline from './data/travel.json';
+import manual from './data/manual.json';
 import {V3, View, angle, camera, norm, pchip, slerp, vec} from './geo';
 
 export const FPS = 30;
-export {travel};
+/** Google Timeline data plus the trips added by hand. Flight km, visits and unique places stay Timeline-only. */
+const destinations = [...timeline.destinations, ...manual.destinations];
+const isos = new Set(destinations.map((d) => d.iso));
+export const travel = {
+  ...timeline, destinations, tripsAbroad: [...timeline.tripsAbroad, ...manual.tripsAbroad],
+  totals: {...timeline.totals, countries: isos.size, countriesAbroad: isos.size - 1, cities: destinations.length, tripsAbroad: timeline.tripsAbroad.length + manual.tripsAbroad.length},
+};
+export const isManual = (n: string) => manual.destinations.some((d) => d.name === n);
 export const place = (n: string) => {
   const d = travel.destinations.find((x) => x.name === n);
   if (!d) throw new Error(`${n} is not a verified destination in travel.json`);
@@ -11,8 +19,9 @@ export const place = (n: string) => {
 const P = (n: string) => vec(place(n).lat, place(n).lon);
 
 // ---- scene clock (seconds)
-export const T = {journey: 3.2, countries: 23.4, flights: 25.6, trips: 28.0, overview: 30.3, timeline: 32.9, end: 36.1};
-export const DURATION = 40;
+export const T = {journey: 3.2, countries: 24.95, flights: 27.0, trips: 29.2, overview: 31.35, timeline: 33.8, end: 36.8};
+export const START = 0.4; // the clock starts here, so the very first frame already shows the title
+export const DURATION = 40.4;
 
 export type Leg = {
   from: string; to: string; dep: number; arr: number; month: string; color: string;
@@ -43,6 +52,7 @@ export const LEGS: Leg[] = [
   leg(KL, 'Penang', 20.5, 21.15, 'Sep', '#FFC95C', 'dot'),
   leg(KL, 'Melaka', 21.5, 21.95, 'Oct', '#5CE1C2', 'dot'),
   leg(KL, 'Da Lat', 22.25, 22.95, 'Nov', '#FF8A5C', 'plane'),
+  leg(KL, 'Chengdu', 23.45, 24.5, 'Dec', '#FF5F57', 'plane'),
 ];
 
 /** what the lower title says from each moment on */
@@ -84,6 +94,8 @@ const KEYS: Key[] = [
   at(21.2, 'Penang', 0.5),
   at(22.0, 'Melaka', 0.5),
   at(23.05, 'Da Lat', 0.75),
+  between(23.95, KL, 'Chengdu', 0.6, 1.25),
+  at(24.65, 'Chengdu', 0.95),
   // stats: whole globe, upper half of the frame
   key(T.countries + 0.9, {lat: 16, lon: 116, dist: 4.9, pitch: 0, cy: 640}),
   key(T.trips + 0.2, {lat: 16, lon: 122, dist: 4.9, pitch: 0, cy: 640}),

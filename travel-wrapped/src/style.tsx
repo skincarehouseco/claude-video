@@ -17,7 +17,7 @@ export const ramp = (t: number, a: number, b: number, easing = ease) => interpol
 export const inOut = (t: number, a: number, b: number, i = 0.35, o = 0.3) => Math.min(ramp(t, a, a + i), 1 - ramp(t, b - o, b, Easing.linear));
 export const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 
-const FILE: Record<string, string> = {MYS: 'my', JPN: 'jp', IDN: 'id', PHL: 'ph', THA: 'th', KOR: 'kr', VNM: 'vn'};
+const FILE: Record<string, string> = {MYS: 'my', JPN: 'jp', IDN: 'id', PHL: 'ph', THA: 'th', KOR: 'kr', VNM: 'vn', CHN: 'cn'};
 export const Flag: React.FC<{iso: string; h: number; style?: React.CSSProperties}> = ({iso, h, style}) => (
   <Img src={staticFile(`flags/${FILE[iso]}.svg`)} style={{height: h, width: (h * 4) / 3, borderRadius: h * 0.14, boxShadow: '0 0 0 1px rgba(255,255,255,.22)', flexShrink: 0, ...style}} />
 );

@@ -1,0 +1,5 @@
+{
+  "note": "Trips told to us by the traveller, not found in the Google Timeline export. Labelled as such on screen.",
+  "destinations": [{"name": "Chengdu", "iso": "CHN", "country": "China", "lat": 30.66, "lon": 104.063, "months": ["Dec"]}],
+  "tripsAbroad": [{"month": "Dec", "countries": ["CHN"], "stops": ["Chengdu"]}]
+}

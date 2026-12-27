@@ -120,8 +120,8 @@ const Pill: React.FC<{x: number; y: number; name: string; iso: string; o: number
 };
 
 const COUNTRY_LABEL: [string, string, string, number, number][] = [ // name, iso, anchor city, dx, dy
-  ['Japan', 'JPN', 'Tokyo', 10, 92], ['South Korea', 'KOR', 'Seoul', -60, 0], ['Vietnam', 'VNM', 'Da Lat', -30, -62],
-  ['Philippines', 'PHL', 'Cebu', 60, 0], ['Thailand', 'THA', 'Hat Yai', -100, 6], ['Malaysia', 'MYS', 'Melaka', -120, 70], ['Indonesia', 'IDN', 'Bali', -20, 100],
+  ['Japan', 'JPN', 'Tokyo', 10, 92], ['South Korea', 'KOR', 'Seoul', -60, 0], ['China', 'CHN', 'Chengdu', -20, 0], ['Vietnam', 'VNM', 'Da Lat', 24, 0],
+  ['Philippines', 'PHL', 'Cebu', 100, 92], ['Thailand', 'THA', 'Hat Yai', -100, 6], ['Malaysia', 'MYS', 'Melaka', -120, 70], ['Indonesia', 'IDN', 'Bali', -20, 100],
 ];
 
 export const MapOverlay: React.FC<{cam: Cam; t: number}> = ({cam, t}) => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing} from 'remotion';
-import {CHAPTERS, T, travel} from './journey';
+import {CHAPTERS, T, isManual, travel} from './journey';
 import {ACCENT, FONT, Flag, INK, SCRIPT, SOFT, fmt, inOut, ramp} from './style';
 
 const {totals} = travel;
@@ -73,7 +73,7 @@ export const Stats: React.FC<{t: number}> = ({t}) => {
       <Block o={a} top={1075}>
         <div style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 24}}><Num v={count(t, T.countries + 0.4, totals.countries, 0.9)} size={210} /><span style={{fontSize: 76, fontWeight: 680, letterSpacing: -3}}>countries</span></div>
         <div style={{color: SOFT, marginTop: 8}}><Label size={36}>{totals.countriesAbroad} abroad, plus Malaysia</Label></div>
-        <div style={{display: 'flex', justifyContent: 'center', gap: 18, marginTop: 34}}>{byCountry.map((x, i) => { const k = ramp(t, T.countries + 0.5 + i * 0.13, T.countries + 0.85 + i * 0.13); return <Flag key={x.iso} iso={x.iso} h={62} style={{opacity: k, transform: `translateY(${(1 - k) * 20}px)`}} />; })}</div>
+        <div style={{display: 'flex', justifyContent: 'center', gap: 16, marginTop: 34}}>{byCountry.map((x, i) => { const k = ramp(t, T.countries + 0.5 + i * 0.13, T.countries + 0.85 + i * 0.13); return <Flag key={x.iso} iso={x.iso} h={54} style={{opacity: k, transform: `translateY(${(1 - k) * 20}px)`}} />; })}</div>
       </Block>
       <Block o={b} top={1052}>
         <div><Num v={count(t, T.flights + 0.2, totals.recordedFlightKm)} size={148} /><span style={{fontSize: 56, fontWeight: 640, marginLeft: 14, color: SOFT}}>km</span></div>
@@ -92,8 +92,8 @@ export const Stats: React.FC<{t: number}> = ({t}) => {
           <div><Num v={count(t, T.trips + 0.2, totals.tripsAbroad, 0.9)} size={170} /><Label size={38}>trips abroad</Label></div>
           <div style={{borderLeft: '2px solid rgba(255,255,255,.18)'}}><Num v={count(t, T.trips + 0.35, totals.uniquePlaces, 0.9)} size={170} /><Label size={38}>unique places</Label></div>
         </div>
-        <div style={{display: 'flex', justifyContent: 'center', gap: 12, marginTop: 40}}>{travel.tripsAbroad.map((x, i) => { const k = ramp(t, T.trips + 0.4 + i * 0.07, T.trips + 0.7 + i * 0.07); return <Flag key={i} iso={x.countries[0]} h={40} style={{opacity: k, transform: `scale(${0.5 + 0.5 * k})`}} />; })}</div>
-        <div style={{color: SOFT, marginTop: 30}}><Label size={33}>{totals.visits} visits in total, {totals.visits - totals.uniquePlaces} of them return visits</Label></div>
+        <div style={{display: 'flex', justifyContent: 'center', gap: 10, marginTop: 40}}>{travel.tripsAbroad.map((x, i) => { const k = ramp(t, T.trips + 0.4 + i * 0.07, T.trips + 0.7 + i * 0.07); return <Flag key={i} iso={x.countries[0]} h={36} style={{opacity: k, transform: `scale(${0.5 + 0.5 * k})`}} />; })}</div>
+        <div style={{color: SOFT, marginTop: 30}}><Label size={31}>Places: {totals.visits} visits up to 1 Nov, {totals.visits - totals.uniquePlaces} of them repeats</Label></div>
       </Block>
     </>
   );
@@ -106,7 +106,7 @@ export const Overview: React.FC<{t: number}> = ({t}) => {
       <div style={{display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: 22}}><Num v={count(t, T.overview + 0.25, totals.cities, 0.8)} size={170} /><span style={{fontSize: 62, fontWeight: 680, letterSpacing: -2.4}}>cities &amp; islands</span></div>
       <div style={{marginTop: 48, textAlign: 'left'}}>
         {byCountry.map((x, i) => { const k = ramp(t, T.overview + 0.4 + i * 0.09, T.overview + 0.85 + i * 0.09); return (
-          <div key={x.iso} style={{display: 'flex', gap: 28, alignItems: 'center', height: 138, borderTop: i ? '1px solid rgba(255,255,255,.14)' : 'none', opacity: k, transform: `translateY(${(1 - k) * 26}px)`}}>
+          <div key={x.iso} style={{display: 'flex', gap: 28, alignItems: 'center', height: 128, borderTop: i ? '1px solid rgba(255,255,255,.14)' : 'none', opacity: k, transform: `translateY(${(1 - k) * 26}px)`}}>
             <Flag iso={x.iso} h={58} />
             <div><div style={{fontSize: 42, fontWeight: 700, letterSpacing: -1.2, lineHeight: 1.2}}>{x.country}</div><div style={{fontSize: 32, color: SOFT, fontWeight: 500, letterSpacing: -0.6, marginTop: 4}}>{x.cities.join(', ')}</div></div>
           </div>); })}
@@ -117,7 +117,7 @@ export const Overview: React.FC<{t: number}> = ({t}) => {
 
 export const Timeline: React.FC<{t: number}> = ({t}) => {
   const o = inOut(t, T.timeline + 0.2, T.end + 0.08);
-  const H = 91, grow = ramp(t, T.timeline + 0.35, T.timeline + 1.9, Easing.inOut(Easing.quad)) * 10;
+  const H = 91, grow = ramp(t, T.timeline + 0.35, T.timeline + 1.7, Easing.inOut(Easing.quad)) * 11;
   return (
     <Block o={o} top={205}>
       <div style={{fontSize: 76, fontWeight: 760, letterSpacing: -3.4, lineHeight: 1.1}}>Month by month</div>
@@ -127,15 +127,15 @@ export const Timeline: React.FC<{t: number}> = ({t}) => {
         {MONTHS.map((m, i) => {
           const here = travel.destinations.filter((d) => d.months.includes(m) && d.name !== 'Kuala Lumpur');
           const groups = [...new Set(here.map((d) => d.iso))].map((iso) => ({iso, names: here.filter((d) => d.iso === iso).map((d) => d.name)}));
-          const k = ramp(t, T.timeline + 0.3 + i * 0.15, T.timeline + 0.65 + i * 0.15), none = m === 'Dec';
+          const k = ramp(t, T.timeline + 0.3 + i * 0.115, T.timeline + 0.65 + i * 0.115), byHand = here.length > 0 && here.every((d) => isManual(d.name));
           return (
             <div key={m} style={{height: H, display: 'flex', alignItems: 'center', opacity: k}}>
-              <div style={{width: 94, fontSize: 36, fontWeight: 700, letterSpacing: -0.8, color: none ? SOFT : INK}}>{m}</div>
-              <div style={{width: 22, height: 22, borderRadius: 11, marginRight: 30, marginLeft: 12, zIndex: 1, background: none ? '#4a4c53' : ACCENT, boxShadow: none ? 'none' : `0 0 16px ${ACCENT}88`, transform: `scale(${k})`}} />
+              <div style={{width: 94, fontSize: 36, fontWeight: 700, letterSpacing: -0.8, color: INK}}>{m}</div>
+              <div style={{width: 22, height: 22, borderRadius: 11, marginRight: 30, marginLeft: 12, zIndex: 1, background: byHand ? '#17181c' : ACCENT, border: `5px solid ${ACCENT}`, boxSizing: 'border-box', boxShadow: `0 0 16px ${ACCENT}88`, transform: `scale(${k})`}} />
               <div style={{display: 'flex', gap: 26, fontSize: 32, fontWeight: 560, letterSpacing: -0.9}}>
-                {none ? <span style={{color: SOFT}}>Not in this export</span>
-                  : groups.length === 0 ? <span style={{display: 'flex', alignItems: 'center', gap: 13}}><Flag iso="MYS" h={27} />Malaysia</span>
+                {groups.length === 0 ? <span style={{display: 'flex', alignItems: 'center', gap: 13}}><Flag iso="MYS" h={27} />Malaysia</span>
                   : groups.map((g) => <div key={g.iso} style={{display: 'flex', alignItems: 'center', gap: 13, whiteSpace: 'nowrap'}}><Flag iso={g.iso} h={27} />{g.names.join(', ')}</div>)}
+                {byHand ? <span style={{color: SOFT, fontWeight: 480}}>added by me</span> : null}
               </div>
             </div>
           );
@@ -160,7 +160,7 @@ export const Ending: React.FC<{t: number}> = ({t}) => {
         </div>
       </Block>
       <Block o={s(1.1)} top={1408} style={{fontSize: 28, lineHeight: 1.4, color: SOFT, fontWeight: 500}}>
-        Google Timeline, {travel.coverage.from.replace(' 2026', '')} to {travel.coverage.to}.<br />Partial year with gaps. Routes are approximate.
+        Google Timeline, {travel.coverage.from.replace(' 2026', '')} to {travel.coverage.to}, with gaps.<br />December added by me. Routes are approximate.
       </Block>
     </>
   );
