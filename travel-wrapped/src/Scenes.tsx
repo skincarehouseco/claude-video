@@ -1,6 +1,6 @@
 import React from 'react';
 import {Easing} from 'remotion';
-import {CHAPTERS, T, isManual, travel} from './journey';
+import {CHAPTERS, T, travel} from './journey';
 import {ACCENT, FONT, Flag, INK, SCRIPT, SOFT, fmt, inOut, ramp} from './style';
 
 const {totals} = travel;
@@ -127,15 +127,14 @@ export const Timeline: React.FC<{t: number}> = ({t}) => {
         {MONTHS.map((m, i) => {
           const here = travel.destinations.filter((d) => d.months.includes(m) && d.name !== 'Kuala Lumpur');
           const groups = [...new Set(here.map((d) => d.iso))].map((iso) => ({iso, names: here.filter((d) => d.iso === iso).map((d) => d.name)}));
-          const k = ramp(t, T.timeline + 0.3 + i * 0.115, T.timeline + 0.65 + i * 0.115), byHand = here.length > 0 && here.every((d) => isManual(d.name));
+          const k = ramp(t, T.timeline + 0.3 + i * 0.115, T.timeline + 0.65 + i * 0.115);
           return (
             <div key={m} style={{height: H, display: 'flex', alignItems: 'center', opacity: k}}>
               <div style={{width: 94, fontSize: 36, fontWeight: 700, letterSpacing: -0.8, color: INK}}>{m}</div>
-              <div style={{width: 22, height: 22, borderRadius: 11, marginRight: 30, marginLeft: 12, zIndex: 1, background: byHand ? '#17181c' : ACCENT, border: `5px solid ${ACCENT}`, boxSizing: 'border-box', boxShadow: `0 0 16px ${ACCENT}88`, transform: `scale(${k})`}} />
+              <div style={{width: 22, height: 22, borderRadius: 11, marginRight: 30, marginLeft: 12, zIndex: 1, background: ACCENT, boxShadow: `0 0 16px ${ACCENT}88`, transform: `scale(${k})`}} />
               <div style={{display: 'flex', gap: 26, fontSize: 32, fontWeight: 560, letterSpacing: -0.9}}>
                 {groups.length === 0 ? <span style={{display: 'flex', alignItems: 'center', gap: 13}}><Flag iso="MYS" h={27} />Malaysia</span>
                   : groups.map((g) => <div key={g.iso} style={{display: 'flex', alignItems: 'center', gap: 13, whiteSpace: 'nowrap'}}><Flag iso={g.iso} h={27} />{g.names.join(', ')}</div>)}
-                {byHand ? <span style={{color: SOFT, fontWeight: 480}}>added by me</span> : null}
               </div>
             </div>
           );
@@ -160,7 +159,7 @@ export const Ending: React.FC<{t: number}> = ({t}) => {
         </div>
       </Block>
       <Block o={s(1.1)} top={1408} style={{fontSize: 28, lineHeight: 1.4, color: SOFT, fontWeight: 500}}>
-        Google Timeline, {travel.coverage.from.replace(' 2026', '')} to {travel.coverage.to}, with gaps.<br />December added by me. Routes are approximate.
+        Google Timeline data to {travel.coverage.to}, with gaps.<br />Routes are approximate.
       </Block>
     </>
   );

@@ -1,5 +1,36 @@
 {
-  "note": "Trips told to us by the traveller, not found in the Google Timeline export. Labelled as such on screen.",
-  "destinations": [{"name": "Chengdu", "iso": "CHN", "country": "China", "lat": 30.66, "lon": 104.063, "months": ["Dec"]}],
-  "tripsAbroad": [{"month": "Dec", "countries": ["CHN"], "stops": ["Chengdu"]}]
+ "note": "Trips told to us by the traveller, not found in the Google Timeline export.",
+ "destinations": [
+  {
+   "name": "Phu Quoc",
+   "iso": "VNM",
+   "country": "Vietnam",
+   "lat": 10.22,
+   "lon": 103.96,
+   "months": [
+    "Oct"
+   ]
+  },
+  {
+   "name": "Chengdu",
+   "iso": "CHN",
+   "country": "China",
+   "lat": 30.66,
+   "lon": 104.063,
+   "months": [
+    "Dec"
+   ]
+  }
+ ],
+ "tripsAbroad": [
+  {
+   "month": "Dec",
+   "countries": [
+    "CHN"
+   ],
+   "stops": [
+    "Chengdu"
+   ]
+  }
+ ]
 }

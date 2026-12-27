@@ -4,13 +4,13 @@ import {V3, View, angle, camera, norm, pchip, slerp, vec} from './geo';
 
 export const FPS = 30;
 /** Google Timeline data plus the trips added by hand. Flight km, visits and unique places stay Timeline-only. */
-const destinations = [...timeline.destinations, ...manual.destinations];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const destinations = [...timeline.destinations, ...manual.destinations].sort((a, b) => MON.indexOf(a.months[0]) - MON.indexOf(b.months[0]));
 const isos = new Set(destinations.map((d) => d.iso));
 export const travel = {
-  ...timeline, destinations, tripsAbroad: [...timeline.tripsAbroad, ...manual.tripsAbroad],
+  ...timeline, destinations, tripsAbroad: [...timeline.tripsAbroad, ...manual.tripsAbroad].sort((a, b) => MON.indexOf(a.month) - MON.indexOf(b.month)),
   totals: {...timeline.totals, countries: isos.size, countriesAbroad: isos.size - 1, cities: destinations.length, tripsAbroad: timeline.tripsAbroad.length + manual.tripsAbroad.length},
 };
-export const isManual = (n: string) => manual.destinations.some((d) => d.name === n);
 export const place = (n: string) => {
   const d = travel.destinations.find((x) => x.name === n);
   if (!d) throw new Error(`${n} is not a verified destination in travel.json`);
@@ -19,9 +19,11 @@ export const place = (n: string) => {
 const P = (n: string) => vec(place(n).lat, place(n).lon);
 
 // ---- scene clock (seconds)
-export const T = {journey: 3.2, countries: 24.95, flights: 27.0, trips: 29.2, overview: 31.35, timeline: 33.8, end: 36.8};
+export const T = {journey: 3.2, countries: 25.85, flights: 27.9, trips: 30.1, overview: 32.25, timeline: 34.7, end: 37.7};
 export const START = 0.4; // the clock starts here, so the very first frame already shows the title
-export const DURATION = 40.4;
+export const DURATION = 41.3;
+export const SECONDS = 40; // finished length; the clock runs a touch fast (about 2%) to fit
+export const PACE = (DURATION - START) / SECONDS;
 
 export type Leg = {
   from: string; to: string; dep: number; arr: number; month: string; color: string;
@@ -51,8 +53,9 @@ export const LEGS: Leg[] = [
   leg(KL, 'Seoul', 18.1, 19.35, 'Sep', '#7C9BFF', 'plane'),
   leg(KL, 'Penang', 20.5, 21.15, 'Sep', '#FFC95C', 'dot'),
   leg(KL, 'Melaka', 21.5, 21.95, 'Oct', '#5CE1C2', 'dot'),
-  leg(KL, 'Da Lat', 22.25, 22.95, 'Nov', '#FF8A5C', 'plane'),
-  leg(KL, 'Chengdu', 23.45, 24.5, 'Dec', '#FF5F57', 'plane'),
+  leg(KL, 'Phu Quoc', 22.25, 22.9, 'Oct', '#3FD0FF', 'plane'),
+  leg('Phu Quoc', 'Da Lat', 23.25, 23.85, 'Nov', '#FF8A5C', 'plane'),
+  leg(KL, 'Chengdu', 24.35, 25.4, 'Dec', '#FF5F57', 'plane'),
 ];
 
 /** what the lower title says from each moment on */
@@ -93,9 +96,10 @@ const KEYS: Key[] = [
   between(20.2, 'Seoul', KL, 0.55, 1.15),
   at(21.2, 'Penang', 0.5),
   at(22.0, 'Melaka', 0.5),
-  at(23.05, 'Da Lat', 0.75),
-  between(23.95, KL, 'Chengdu', 0.6, 1.25),
-  at(24.65, 'Chengdu', 0.95),
+  at(23.0, 'Phu Quoc', 0.6),
+  at(23.95, 'Da Lat', 0.65),
+  between(24.85, KL, 'Chengdu', 0.6, 1.25),
+  at(25.55, 'Chengdu', 0.95),
   // stats: whole globe, upper half of the frame
   key(T.countries + 0.9, {lat: 16, lon: 116, dist: 4.9, pitch: 0, cy: 640}),
   key(T.trips + 0.2, {lat: 16, lon: 122, dist: 4.9, pitch: 0, cy: 640}),
