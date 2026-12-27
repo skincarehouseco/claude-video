@@ -18,7 +18,7 @@ The preliminary figures check out: 101 visit records, 85 movement records, 4 rec
 - **Flights are undercounted.** Four more legs were labelled as driving but are 1,167 to 2,505 km across open sea (Kuala Lumpur to Jakarta, Jakarta to Ipoh, Bali to Kuala Lumpur, Cebu to Kuala Lumpur; 7,017 km together). They are drawn with a plane but **not** added to 17,229 km.
 - **Some legs have no record at all**: Tokyo to Sapporo, Kuala Lumpur to Hat Yai, and the journey to Vietnam. These arcs are dashed. Their start points are assumed.
 - For Bali and Cebu only the return was recorded, so the outbound hop shows no distance.
-- **Thin evidence**: Melaka (one 2-minute visit in October, plus movement in March), Da Lat (one 5-minute visit, then the export ends), Penang (47 minutes in total), Batam in April (one 5-minute visit).
+- **Thin evidence**: Melaka (one 2-minute visit in October, plus movement in March), Da Lat (one 5-minute visit, then the export ends), Penang (about 45 minutes in total), Batam in April (one 5-minute visit).
 - **Left out**: Ho Chi Minh City (only the start of an overnight ride), Pontian and Johor Bahru (brief stops), airports, the Thai border crossing.
 - Gaps of days to weeks exist, mostly in June, July, August and October. Trips Google missed are not in the video.
 - The map shows each destination once, in the month it first has a visit. Repeats appear in "Month by month".
