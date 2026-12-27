@@ -1,0 +1,25 @@
+{
+  "name": "travel-wrapped-2026",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render TravelWrapped out/travel-wrapped-2026.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/covered-by-your-grace": "^6.0.0",
+    "@fontsource/nothing-you-could-do": "^6.0.0",
+    "@fontsource/reenie-beanie": "^6.0.0",
+    "@types/react": "^19.3.4",
+    "flag-icons": "^7.10.0",
+    "typescript": "^5.9.3"
+  }
+}

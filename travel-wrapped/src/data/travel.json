@@ -1,0 +1,466 @@
+{
+ "year": 2026,
+ "coverage": {
+  "from": "1 Jan 2026",
+  "to": "1 Nov 2026"
+ },
+ "totals": {
+  "visitRecords": 101,
+  "movementRecords": 85,
+  "visits": 94,
+  "uniquePlaces": 76,
+  "recordedFlights": 4,
+  "recordedFlightKm": 17229,
+  "countries": 7,
+  "countriesAbroad": 6,
+  "cities": 15,
+  "tripsAbroad": 11,
+  "farthest": "Chitose",
+  "farthestKm": 5919
+ },
+ "flights": [
+  {
+   "month": "Jan",
+   "from": "Kuala Lumpur",
+   "to": "Tokyo",
+   "km": 5352
+  },
+  {
+   "month": "Jan",
+   "from": "Chitose",
+   "to": "Kuala Lumpur",
+   "km": 5944
+  },
+  {
+   "month": "Apr",
+   "from": "Malaysia",
+   "to": "Jakarta",
+   "km": 1267
+  },
+  {
+   "month": "Sep",
+   "from": "Kuala Lumpur",
+   "to": "Seoul",
+   "km": 4666
+  }
+ ],
+ "destinations": [
+  {
+   "name": "Kuala Lumpur",
+   "iso": "MYS",
+   "country": "Malaysia",
+   "lat": 3.139,
+   "lon": 101.687,
+   "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep"
+   ]
+  },
+  {
+   "name": "Tokyo",
+   "iso": "JPN",
+   "country": "Japan",
+   "lat": 35.682,
+   "lon": 139.759,
+   "months": [
+    "Jan"
+   ]
+  },
+  {
+   "name": "Sapporo",
+   "iso": "JPN",
+   "country": "Japan",
+   "lat": 43.062,
+   "lon": 141.354,
+   "months": [
+    "Jan"
+   ]
+  },
+  {
+   "name": "Chitose",
+   "iso": "JPN",
+   "country": "Japan",
+   "lat": 42.821,
+   "lon": 141.651,
+   "months": [
+    "Jan"
+   ]
+  },
+  {
+   "name": "Jakarta",
+   "iso": "IDN",
+   "country": "Indonesia",
+   "lat": -6.2,
+   "lon": 106.83,
+   "months": [
+    "Feb",
+    "Mar",
+    "Apr"
+   ]
+  },
+  {
+   "name": "Ipoh",
+   "iso": "MYS",
+   "country": "Malaysia",
+   "lat": 4.597,
+   "lon": 101.09,
+   "months": [
+    "Mar",
+    "Apr",
+    "May"
+   ]
+  },
+  {
+   "name": "Batam",
+   "iso": "IDN",
+   "country": "Indonesia",
+   "lat": 1.13,
+   "lon": 104.03,
+   "months": [
+    "Apr",
+    "May",
+    "Jul"
+   ]
+  },
+  {
+   "name": "Bali",
+   "iso": "IDN",
+   "country": "Indonesia",
+   "lat": -8.65,
+   "lon": 115.217,
+   "months": [
+    "May"
+   ]
+  },
+  {
+   "name": "Nusa Penida",
+   "iso": "IDN",
+   "country": "Indonesia",
+   "lat": -8.727,
+   "lon": 115.544,
+   "months": [
+    "May"
+   ]
+  },
+  {
+   "name": "Cebu",
+   "iso": "PHL",
+   "country": "Philippines",
+   "lat": 10.316,
+   "lon": 123.886,
+   "months": [
+    "Jun"
+   ]
+  },
+  {
+   "name": "Hat Yai",
+   "iso": "THA",
+   "country": "Thailand",
+   "lat": 7.008,
+   "lon": 100.475,
+   "months": [
+    "Sep"
+   ]
+  },
+  {
+   "name": "Seoul",
+   "iso": "KOR",
+   "country": "South Korea",
+   "lat": 37.566,
+   "lon": 126.978,
+   "months": [
+    "Sep"
+   ]
+  },
+  {
+   "name": "Penang",
+   "iso": "MYS",
+   "country": "Malaysia",
+   "lat": 5.414,
+   "lon": 100.329,
+   "months": [
+    "Sep"
+   ]
+  },
+  {
+   "name": "Melaka",
+   "iso": "MYS",
+   "country": "Malaysia",
+   "lat": 2.194,
+   "lon": 102.249,
+   "months": [
+    "Oct"
+   ]
+  },
+  {
+   "name": "Da Lat",
+   "iso": "VNM",
+   "country": "Vietnam",
+   "lat": 11.94,
+   "lon": 108.458,
+   "months": [
+    "Nov"
+   ]
+  }
+ ],
+ "recordedLegs": [
+  {
+   "month": "Jan",
+   "from": "Kuala Lumpur",
+   "to": "Ipoh",
+   "km": 194,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jan",
+   "from": "Ipoh",
+   "to": "Kuala Lumpur",
+   "km": 194,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jan",
+   "from": "Kuala Lumpur",
+   "to": "Tokyo",
+   "km": 5352,
+   "googleSaysFlying": true
+  },
+  {
+   "month": "Jan",
+   "from": "Sapporo",
+   "to": "Chitose",
+   "km": 35,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jan",
+   "from": "Chitose",
+   "to": "Kuala Lumpur",
+   "km": 5944,
+   "googleSaysFlying": true
+  },
+  {
+   "month": "Feb",
+   "from": "Kuala Lumpur",
+   "to": "Jakarta",
+   "km": 1167,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Mar",
+   "from": "Jakarta",
+   "to": "Ipoh",
+   "km": 1355,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Apr",
+   "from": "Kuala Lumpur",
+   "to": "Ipoh",
+   "km": 174,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Apr",
+   "from": "Kuala Lumpur",
+   "to": "Batam",
+   "km": 335,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Apr",
+   "from": "Batam",
+   "to": "Kuala Lumpur",
+   "km": 336,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "May",
+   "from": "Kuala Lumpur",
+   "to": "Ipoh",
+   "km": 194,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "May",
+   "from": "Bali",
+   "to": "Nusa Penida",
+   "km": 33,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "May",
+   "from": "Bali",
+   "to": "Kuala Lumpur",
+   "km": 1990,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jun",
+   "from": "Kuala Lumpur",
+   "to": "Ipoh",
+   "km": 171,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jun",
+   "from": "Cebu",
+   "to": "Kuala Lumpur",
+   "km": 2505,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jul",
+   "from": "Kuala Lumpur",
+   "to": "Batam",
+   "km": 337,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Jul",
+   "from": "Kuala Lumpur",
+   "to": "Ipoh",
+   "km": 194,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Aug",
+   "from": "Ipoh",
+   "to": "Penang",
+   "km": 120,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Sep",
+   "from": "Kuala Lumpur",
+   "to": "Seoul",
+   "km": 4666,
+   "googleSaysFlying": true
+  },
+  {
+   "month": "Sep",
+   "from": "Kuala Lumpur",
+   "to": "Penang",
+   "km": 300,
+   "googleSaysFlying": false
+  },
+  {
+   "month": "Sep",
+   "from": "Penang",
+   "to": "Kuala Lumpur",
+   "km": 296,
+   "googleSaysFlying": false
+  }
+ ],
+ "tripsAbroad": [
+  {
+   "month": "Jan",
+   "countries": [
+    "JPN"
+   ],
+   "stops": [
+    "Tokyo",
+    "Sapporo",
+    "Chitose"
+   ]
+  },
+  {
+   "month": "Feb",
+   "countries": [
+    "IDN"
+   ],
+   "stops": [
+    "Jakarta"
+   ]
+  },
+  {
+   "month": "Apr",
+   "countries": [
+    "IDN"
+   ],
+   "stops": [
+    "Jakarta"
+   ]
+  },
+  {
+   "month": "Apr",
+   "countries": [
+    "IDN"
+   ],
+   "stops": [
+    "Batam"
+   ]
+  },
+  {
+   "month": "May",
+   "countries": [
+    "IDN"
+   ],
+   "stops": [
+    "Batam"
+   ]
+  },
+  {
+   "month": "May",
+   "countries": [
+    "IDN"
+   ],
+   "stops": [
+    "Bali",
+    "Nusa Penida"
+   ]
+  },
+  {
+   "month": "Jun",
+   "countries": [
+    "PHL"
+   ],
+   "stops": [
+    "Cebu"
+   ]
+  },
+  {
+   "month": "Jul",
+   "countries": [
+    "IDN"
+   ],
+   "stops": [
+    "Batam"
+   ]
+  },
+  {
+   "month": "Sep",
+   "countries": [
+    "THA"
+   ],
+   "stops": [
+    "Hat Yai"
+   ]
+  },
+  {
+   "month": "Sep",
+   "countries": [
+    "KOR"
+   ],
+   "stops": [
+    "Seoul"
+   ]
+  },
+  {
+   "month": "Oct",
+   "countries": [
+    "VNM"
+   ],
+   "stops": [
+    "Da Lat"
+   ]
+  }
+ ]
+}
